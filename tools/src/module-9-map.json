@@ -1,0 +1,17 @@
+{
+  "files": {
+    "9.01": "lesson-9.01-equations-of-tangent-and-normal-lines",
+    "9.02": "lesson-9.02-vertical-tangents-and-cusps",
+    "9.03": "lesson-9.03-linear-approximation",
+    "9.04": "lesson-9.04-differentials-and-error-estimation"
+  },
+  "ask": {
+    "scope": "this module: tangent lines, vertical tangents, linear approximation, and differentials",
+    "quick": ["What is this module about?", "What do I turn in?", "How do I succeed this module?"],
+    "notes": [
+      {"k": ["module", "about", "overview"], "a": "Module 9 puts the derivative to work: tangent and normal lines, vertical tangents and cusps, linear approximation, and differentials with error estimation."},
+      {"k": ["turn in", "submit", "assignment", "problem set", "quiz", "challenge", "discussion"], "a": "You will turn in the Week 18 and Week 19 problem sets and quizzes, the Module 9 discussion (a post plus one reply), and the Module 9 challenge."},
+      {"k": ["succeed", "tip", "trust", "approximation"], "a": "Before you trust an estimate, ask how far your input is from the base point, and whether the curve bends toward the tangent line or away from it. Keep the exact value beside your estimate when you can check it."}
+    ]
+  }
+}

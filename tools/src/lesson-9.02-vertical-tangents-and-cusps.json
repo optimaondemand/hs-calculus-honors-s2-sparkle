@@ -1,0 +1,61 @@
+{
+  "clips": [
+    {
+      "part": 1, "slug": "infinite", "title": "When the Slope Is Infinite",
+      "steps": [
+        {"say": "The secant slope through a and a plus h is f of a plus h, minus f of a, all over h. Usually it settles toward a finite slope as h goes to zero.",
+         "show": "\\[ \\frac{f(a+h)-f(a)}{h} \\]"},
+        {"say": "But suppose the secant slopes grow without bound, steeper and steeper. Then the secant lines settle toward a vertical line instead.",
+         "show": "\\[ \\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}=+\\infty\\ \\text{ or }\\ -\\infty \\]"},
+        {"say": "If f is continuous at a and the quotient goes to the same infinity from both sides, the graph has a vertical tangent line, x equals a.",
+         "show": "vertical tangent line: \\( x=a \\)"},
+        {"say": "A vertical line has no slope, so f prime of a does not exist. Both statements are true at once, and keeping them straight is the discipline of this lesson.",
+         "show": "\\( f'(a) \\) does not exist, yet the tangent line \\( x=a \\) does"},
+        {"say": "For the cube root of x at zero, the quotient is one over the cube root of h squared. It is positive and grows without bound from both sides, so the graph has a vertical tangent line, x equals zero.",
+         "show": "\\( \\dfrac{h^{1/3}}{h}=h^{-2/3}\\to+\\infty \\)"}
+      ]
+    },
+    {
+      "part": 2, "slug": "cusps", "title": "Vertical Tangents, Cusps, and Corners",
+      "steps": [
+        {"say": "Now put the ways of failing side by side. Look at the two one-sided limits of the difference quotient.",
+         "show": "one-sided limits of the difference quotient"},
+        {"say": "For x to the two thirds at zero, the quotient is h to the negative one third. It goes to negative infinity on the left and positive infinity on the right.",
+         "show": "\\( \\dfrac{h^{2/3}}{h}=h^{-1/3}:\\ -\\infty\\text{ on the left},\\ +\\infty\\text{ on the right} \\)"},
+        {"say": "Opposite infinite slopes mean the curve reverses direction. That is a cusp, not a vertical tangent.",
+         "show": "opposite infinities: a cusp"},
+        {"say": "The exponent alone does not decide. For x to the four thirds, the quotient is h to the one third, which goes to zero from both sides. The graph is smooth and the tangent is horizontal.",
+         "show": "\\( \\dfrac{h^{4/3}}{h}=h^{1/3}\\to0 \\), so \\( f'(0)=0 \\)"},
+        {"say": "Common mistake: f prime of a does not exist does not mean vertical tangent. A vertical tangent needs continuity and an infinite quotient with the same sign on both sides.",
+         "show": "vertical tangent = continuous + same-sign infinite quotient"}
+      ]
+    },
+    {
+      "part": 3, "slug": "formula", "title": "Finding Vertical Tangents from a Formula",
+      "steps": [
+        {"say": "Write f prime of x as a single fraction. A horizontal tangent comes from a numerator of zero.",
+         "show": "numerator \\( =0 \\): horizontal tangent"},
+        {"say": "A candidate for a vertical tangent, or a cusp, comes from a denominator of zero where the numerator is not zero, at a point where f itself is defined and continuous.",
+         "show": "denominator \\( =0 \\), numerator \\( \\ne0 \\): vertical tangent or cusp"},
+        {"say": "Take f of x equals x times the square root of four minus x. The derivative is eight minus three x, over two times the square root of four minus x.",
+         "show": "\\[ f'(x)=\\frac{8-3x}{2\\sqrt{4-x}} \\]"},
+        {"say": "The numerator is zero at x equals eight thirds, a horizontal tangent. The denominator is zero at x equals four, where the numerator is negative four.",
+         "show": "\\( x=\\tfrac83 \\): horizontal &nbsp;&nbsp; \\( x=4 \\): denominator zero"},
+        {"say": "At x equals four, f prime goes to negative infinity from the left. That is the right endpoint of the domain, so the one-sided limit is enough: a vertical tangent line, x equals four.",
+         "show": "vertical tangent line \\( x=4 \\) at \\( (4,0) \\)"}
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "vertical tangents, cusps, corners, and finding them from a formula or an implicit curve",
+    "quick": ["What is a vertical tangent?", "What is a cusp?", "How do I find vertical tangents?"],
+    "notes": [
+      {"k": ["vertical tangent", "vertical", "infinite slope"], "w": 1.2, "a": "A graph has a vertical tangent line at x = a if f is continuous at a and the difference quotient goes to the same infinity (plus or minus) from both sides. The tangent line is the vertical line x = a, and f'(a) does not exist."},
+      {"k": ["cusp", "beak", "opposite"], "w": 1.2, "a": "A cusp happens when the slopes go to opposite infinities on the two sides, such as minus infinity on the left and plus infinity on the right. The curve reverses direction there, so it is a cusp and not a vertical tangent."},
+      {"k": ["does not exist", "dne", "corner", "jump"], "a": "f'(a) does not exist covers several different pictures: a corner, a jump, a vertical tangent and a cusp. A vertical tangent needs continuity and an infinite quotient with the same sign on both sides."},
+      {"k": ["asymptote"], "a": "A vertical tangent is not a vertical asymptote. At a vertical tangent, f(a) is an ordinary finite number and the curve passes through the point. At a vertical asymptote, f blows up."},
+      {"k": ["find", "formula", "denominator", "fraction"], "a": "Write f'(x) as a single fraction. A zero numerator gives a horizontal tangent. A zero denominator where the numerator is not zero, at a point where f is defined and continuous, gives a vertical tangent or a cusp. Check the sign of f' on each side."},
+      {"k": ["implicit", "circle", "ellipse"], "a": "For an implicit curve, solve for dy/dx as a fraction. Look for points where the denominator is zero and the numerator is not zero. When both are zero, the formula says 0/0 and decides nothing, so use another method."}
+    ]
+  }
+}

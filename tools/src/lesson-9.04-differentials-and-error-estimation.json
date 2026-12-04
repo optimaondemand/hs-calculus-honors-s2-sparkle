@@ -1,0 +1,60 @@
+{
+  "clips": [
+    {
+      "part": 1, "slug": "differential", "title": "The Differential: Predicting a Change",
+      "steps": [
+        {"say": "If x moves by a small amount, delta x, the function really changes by delta y, which is f of x plus delta x, minus f of x.",
+         "show": "\\[ \\Delta y=f(x+\\Delta x)-f(x) \\]"},
+        {"say": "The tangent line predicts a change of f prime of x times delta x. That prediction gets a name: the differential, d y.",
+         "show": "\\[ dy=f'(x)\\,dx \\]"},
+        {"say": "It is the change in y along the tangent line, and d y is approximately delta y when d x is small.",
+         "show": "\\( dy\\approx\\Delta y \\) when \\( dx \\) is small"},
+        {"say": "For y equals x squared at x equals three with d x equal to zero point one, d y is zero point six. The actual change is zero point six one.",
+         "show": "\\( dy=2(3)(0.1)=0.6 \\) &nbsp;&nbsp; \\( \\Delta y=0.61 \\)"},
+        {"say": "The gap is zero point oh one, which is d x squared. It is the error from Lesson nine point oh three, and it closes faster than d x does.",
+         "show": "gap \\( =0.01=(dx)^2 \\)"}
+      ]
+    },
+    {
+      "part": 2, "slug": "error", "title": "Propagated Error: How Wrong Could I Be?",
+      "steps": [
+        {"say": "Every measurement has uncertainty. If you measure x with error d x and then compute y equals f of x, the uncertainty travels into y. The differential estimates how much.",
+         "show": "error in \\( x \\) travels into \\( y=f(x) \\)"},
+        {"say": "A cube's edge is measured as ten centimeters, with possible error zero point one. The volume is x cubed, one thousand cubic centimeters.",
+         "show": "\\( V=x^3=1000\\text{ cm}^3 \\), \\( dx=0.1 \\)"},
+        {"say": "Then d V is three x squared times d x, which is thirty. So the volume is about one thousand, plus or minus thirty cubic centimeters.",
+         "show": "\\( dV=3(100)(0.1)=30 \\), \\( V\\approx1000\\pm30 \\)"},
+        {"say": "That is a relative error of three percent, while the edge was only one percent off.",
+         "show": "\\( \\dfrac{30}{1000}=3\\% \\) &nbsp;&nbsp; \\( \\dfrac{0.1}{10}=1\\% \\)"},
+        {"say": "The pattern: for y equals x to the n, the relative error in y is about n times the relative error in x. A square doubles it, and a cube triples it.",
+         "show": "\\[ \\frac{dy}{y}=n\\,\\frac{dx}{x} \\]"}
+      ]
+    },
+    {
+      "part": 3, "slug": "fineprint", "title": "The Fine Print: What a Differential Does Not Promise",
+      "steps": [
+        {"say": "A differential is a promise with fine print. First, it is an estimate, not a bound. In the cube example the true change was thirty point three oh one, a little more than thirty.",
+         "show": "\\( dV=30 \\) but \\( \\Delta V=30.301 \\)"},
+        {"say": "Second, the estimate fails when d x is not small. For y equals x squared at three, d x equal to two gives d y of twelve, but the real change is sixteen.",
+         "show": "\\( dx=2 \\): \\( dy=12 \\), \\( \\Delta y=16 \\), off by 25%"},
+        {"say": "Nothing in the formula warns you. The responsibility for asking whether d x is small is yours.",
+         "show": "is \\( dx \\) small compared to how \\( f \\) curves?"},
+        {"say": "Third, the inputs are only as honest as the measurement. If the ruler's true error is half a centimeter, then one thousand plus or minus thirty is false precision.",
+         "show": "\\( dx=0.1 \\) is a claim about the instrument"},
+        {"say": "Reporting one thousand plus or minus thirty is honest. Reporting one thousand thirty as if it were measured is not.",
+         "show": "\\( 1000\\pm30 \\) is honest; \\( 1030 \\) as measured is not"}
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "differentials, propagated error, relative error, and what a differential does not promise",
+    "quick": ["What is a differential?", "How do I estimate the error in a volume?", "When does dy stop being a good estimate?"],
+    "notes": [
+      {"k": ["differential", "dy", "dx", "change"], "w": 1.2, "a": "The differential of y = f(x) is dy = f'(x) dx. It is the change in y along the tangent line, and dy is approximately the actual change delta y when dx is small."},
+      {"k": ["error", "propagated", "measurement", "uncertainty", "volume", "area"], "w": 1.2, "a": "If you measure x with error dx and compute y = f(x), the error in y is estimated by |dy| = |f'(x)| dx. For a cube with edge 10 cm and dx = 0.1, dV = 3(100)(0.1) = 30, so the volume is about 1000 plus or minus 30 cubic centimeters."},
+      {"k": ["relative", "percent"], "a": "The relative error in y is about |dy/y|, and you multiply by 100 for a percent. For y = x^n, dy/y = n dx/x, so the relative error is about n times the relative error in x."},
+      {"k": ["bound", "exact", "promise", "fine print", "overclaim"], "a": "A differential is an estimate, not a bound. In the cube example dV = 30 but the true change was 30.301. It also fails when dx is not small, and it is only as honest as the measurement behind dx."},
+      {"k": ["fraction", "dy/dx", "leibniz"], "a": "From dy = f'(x) dx, dividing by dx gives dy/dx = f'(x). That is a definition we chose, not a proof that the derivative is secretly a quotient."}
+    ]
+  }
+}

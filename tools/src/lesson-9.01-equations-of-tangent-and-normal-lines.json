@@ -1,0 +1,61 @@
+{
+  "clips": [
+    {
+      "part": 1, "slug": "tangent", "title": "The Tangent Line and the Normal Line",
+      "steps": [
+        {"say": "Every tangent line problem is the same three steps. Find the point, find the slope, and substitute into point-slope form.",
+         "show": "1. the point \\((a,f(a))\\) &nbsp; 2. the slope \\(f'(a)\\) &nbsp; 3. point-slope form"},
+        {"say": "That gives the tangent line: y minus f of a equals f prime of a, times x minus a.",
+         "show": "\\[ y-f(a)=f'(a)\\,(x-a) \\]"},
+        {"say": "The normal line stands at a right angle to the tangent. Two non-vertical lines are perpendicular when their slopes multiply to negative one.",
+         "show": "\\( m\\cdot m_{\\perp}=-1 \\)"},
+        {"say": "So the normal slope is negative one over f prime of a. Flip the slope, and change its sign.",
+         "show": "\\[ m_{\\perp}=-\\frac{1}{f'(a)} \\]"},
+        {"say": "Check every normal line the same way: multiply your tangent slope by your normal slope. The product must be exactly negative one.",
+         "show": "tangent slope \\(\\times\\) normal slope \\(=-1\\)"}
+      ]
+    },
+    {
+      "part": 2, "slug": "horizontal", "title": "Where the Tangent Is Horizontal",
+      "steps": [
+        {"say": "A horizontal tangent has slope zero, so you find it by solving f prime of x equals zero.",
+         "show": "\\( f'(x)=0 \\)"},
+        {"say": "Take f of x equals x cubed minus three x squared plus four. The derivative is three x, times x minus two.",
+         "show": "\\( f'(x)=3x^2-6x=3x(x-2) \\)"},
+        {"say": "That is zero at x equals zero and at x equals two. There f is four, and f is zero.",
+         "show": "\\( x=0,\\ f(0)=4 \\) &nbsp;&nbsp; \\( x=2,\\ f(2)=0 \\)"},
+        {"say": "The horizontal tangent lines are y equals four and y equals zero. The matching normal lines are the vertical lines x equals zero and x equals two.",
+         "show": "\\( y=4,\\ y=0 \\) &nbsp;&nbsp; normals: \\( x=0,\\ x=2 \\)"},
+        {"say": "A point where f prime is zero is a candidate for a local maximum or minimum. It is a candidate, and not a guarantee.",
+         "show": "\\( f'(x)=0 \\): a candidate, not a guarantee"}
+      ]
+    },
+    {
+      "part": 4, "slug": "offcurve", "title": "A Point Off the Curve",
+      "steps": [
+        {"say": "Sometimes the point you are given is not on the curve. Then it cannot be the point of tangency, so give the point of tangency a name, t.",
+         "show": "tangency at \\( (t,\\,t^2) \\) on \\( y=x^2 \\)"},
+        {"say": "On y equals x squared, the slope at t is two t. So the tangent line there is y equals two t x, minus t squared.",
+         "show": "\\[ y=2tx-t^2 \\]"},
+        {"say": "Now require the line to pass through the point one, negative three. That gives t squared minus two t minus three equals zero.",
+         "show": "\\( -3=2t-t^2 \\ \\Rightarrow\\ t^2-2t-3=0 \\)"},
+        {"say": "So t is three, or t is negative one. There are two tangent lines: y equals six x minus nine, and y equals negative two x minus one.",
+         "show": "\\( y=6x-9 \\) &nbsp;&nbsp; \\( y=-2x-1 \\)"},
+        {"say": "Check both lines against the given point before you move on.",
+         "show": "\\( 6(1)-9=-3 \\) &nbsp;&nbsp; \\( -2(1)-1=-3 \\)"}
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "tangent and normal lines, horizontal tangents, implicit curves, and tangent lines through a point off the curve",
+    "quick": ["How do I write a tangent line?", "How do I find the normal line?", "What if the point is not on the curve?"],
+    "notes": [
+      {"k": ["tangent line", "equation", "point-slope", "write"], "w": 1.2, "a": "Every tangent-line problem is the same three steps: find the point (a, f(a)), find the slope f'(a), and substitute into point-slope form: y - f(a) = f'(a)(x - a)."},
+      {"k": ["normal", "perpendicular", "right angle"], "w": 1.2, "a": "The normal line is perpendicular to the tangent line at the point. If the tangent slope is m and not zero, the normal slope is -1/m. Check by multiplying the two slopes: the product must be exactly -1."},
+      {"k": ["horizontal", "zero", "flat"], "a": "A horizontal tangent occurs where the slope is zero, so solve f'(x) = 0. The tangent line is y = f(a) and the normal line is the vertical line x = a. Check that each solution is in the domain."},
+      {"k": ["implicit", "ellipse", "circle", "dy/dx"], "a": "For an implicit curve, differentiate both sides with respect to x and solve for dy/dx. Evaluate it at the given point to get the tangent slope. First confirm the point is on the curve."},
+      {"k": ["off the curve", "not on the curve", "outside", "through a point", "t"], "w": 1.2, "a": "If the point is not on the curve, it is not the point of tangency. Call the point of tangency (t, f(t)), write the tangent line there, and require it to pass through the given point. Solve for t. There may be two tangent lines, one, or none."},
+      {"k": ["mistake", "wrong", "common"], "a": "Two slips cause most wrong normal-line answers: writing the normal slope as -f'(a) (negating but forgetting to flip), and using f(a), the height, where f'(a), the slope, belongs."}
+    ]
+  }
+}

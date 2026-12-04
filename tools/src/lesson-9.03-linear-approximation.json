@@ -1,0 +1,60 @@
+{
+  "clips": [
+    {
+      "part": 1, "slug": "estimator", "title": "The Tangent Line as an Estimator",
+      "steps": [
+        {"say": "Zoom in on a smooth curve at a point, and zoom in again. The curve flattens toward a straight line, and that line is the tangent line.",
+         "show": "zoom in: the curve looks like its tangent line"},
+        {"say": "Written as a function, the tangent line is the linearization: L of x equals f of a, plus f prime of a, times x minus a.",
+         "show": "\\[ L(x)=f(a)+f'(a)(x-a) \\]"},
+        {"say": "To estimate the square root of four point one, use f of x equals the square root of x at a equals four. There f of four is two, and f prime of four is one fourth.",
+         "show": "\\( f(4)=2,\\quad f'(4)=\\tfrac14 \\)"},
+        {"say": "So L of x is one plus x over four, and L of four point one is two point oh two five. The calculator says two point oh two four eight five, so the estimate is off by about zero point zero zero zero one five.",
+         "show": "\\( L(4.1)=2+\\tfrac14(0.1)=2.025 \\)"},
+        {"say": "The skill is choosing a: pick a point near x where f of a and f prime of a are both easy to compute. And remember, the farther x is from a, the worse the estimate gets.",
+         "show": "near \\( a \\): good &nbsp;&nbsp; far from \\( a \\): \\( L(9)=3.25 \\), off by \\( 0.25 \\)"}
+      ]
+    },
+    {
+      "part": 2, "slug": "highlow", "title": "Too High or Too Low?",
+      "steps": [
+        {"say": "A useful estimate does not stop at a number. It also says which way it errs.",
+         "show": "the estimate, and the direction of its error"},
+        {"say": "A curve that bends downward, like a frown, falls below its tangent line, so the linearization overestimates.",
+         "show": "\\( f''(a)<0 \\): the estimate is too high"},
+        {"say": "A curve that bends upward, like a smile, rises above its tangent line, so the linearization underestimates.",
+         "show": "\\( f''(a)>0 \\): the estimate is too low"},
+        {"say": "For the square root of x at four, the second derivative is negative one thirty-second, so the estimate two point oh two five is too high.",
+         "show": "\\( f''(4)=-\\tfrac1{32}<0 \\), so \\( 2.025 \\) is too high"},
+        {"say": "For e to the x at zero, the second derivative is one, positive, so the linearization one plus x underestimates.",
+         "show": "\\( e^x \\) at \\( a=0 \\): \\( f''(0)=1>0 \\), too low"}
+      ]
+    },
+    {
+      "part": 3, "slug": "local", "title": "Local Linearity: What Differentiable Really Means",
+      "steps": [
+        {"say": "Why does the tangent line work so well near a? Because the error shrinks faster than the distance does.",
+         "show": "\\( E(x)=f(x)-L(x) \\)"},
+        {"say": "When h shrinks by a factor of ten, the error shrinks by a factor of about one hundred, so the ratio E over h shrinks too.",
+         "show": "\\( h \\) down by 10, \\( E \\) down by about 100"},
+        {"say": "That is what differentiable means. f is differentiable at a exactly when the limit of f of x minus L of x, over x minus a, is zero.",
+         "show": "\\[ \\lim_{x\\to a}\\frac{f(x)-L(x)}{x-a}=0 \\]"},
+        {"say": "A corner has no linearization. For the absolute value of x at zero, the ratio is one minus m on the right and negative one minus m on the left, and no single m makes both zero.",
+         "show": "\\( |x| \\) at \\( 0 \\): \\( 1-m \\) and \\( -1-m \\) cannot both be zero"},
+        {"say": "An honest approximation says three things: the estimate, its likely direction of error, and how close x was to a.",
+         "show": "estimate &nbsp;+&nbsp; direction of error &nbsp;+&nbsp; distance from \\( a \\)"}
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "linearization, estimating with the tangent line, the direction of the error, and local linearity",
+    "quick": ["What is the linearization?", "How do I choose a?", "Is my estimate too high or too low?"],
+    "notes": [
+      {"k": ["linearization", "linear approximation", "l(x)", "tangent line as a function"], "w": 1.2, "a": "The linearization of f at a is L(x) = f(a) + f'(a)(x - a). It is the tangent line at (a, f(a)) written as a function, and for x near a, f(x) is approximately L(x)."},
+      {"k": ["choose", "pick", "which a", "base point"], "a": "Pick a point a near x where f(a) and f'(a) are both easy to compute. For the square root of 4.1, a = 4 works because the square root of 4 is exactly 2 and 4.1 is close."},
+      {"k": ["too high", "too low", "overestimate", "underestimate", "direction", "second derivative", "concave"], "w": 1.2, "a": "If the curve bends downward (f'' < 0), it falls below its tangent line, so the linearization overestimates. If the curve bends upward (f'' > 0), it rises above its tangent line, so the linearization underestimates."},
+      {"k": ["far", "close", "distance", "trust", "how good"], "a": "The tangent line is a local tool. The farther x is from a, the less the line resembles the curve. In the lesson, the estimate of the square root of 9 from a = 4 gives 3.25, off by 0.25."},
+      {"k": ["differentiable", "locally linear", "local linearity", "corner"], "a": "f is differentiable at a exactly when the limit as x approaches a of (f(x) - L(x))/(x - a) is 0. A corner, like the absolute value of x at 0, has no linearization."}
+    ]
+  }
+}
