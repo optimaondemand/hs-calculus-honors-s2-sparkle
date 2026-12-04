@@ -406,8 +406,14 @@ def build_lesson(name, force=False):
   </div></div>
 </div></header>"""
     ask = {'scope': src['ask']['scope'], 'quick': src['ask']['quick'], 'practice': '__NEVER__', 'guide': 'That one is from your practice or problem set, so here are my questions instead of the answer.', 'notes': src['ask']['notes']}
+    clips_assets = {}
+    for c in src['clips']:
+        cid = f'{key}-{c["slug"]}'
+        wf = ROOT / 'tools' / 'audio_words' / (cid + '.json')
+        if wf.exists() and (ROOT / 'audio' / (cid + '.mp3')).exists():
+            clips_assets[cid] = {'audio': f'audio/{cid}.mp3', 'words': json.loads(wf.read_text(encoding='utf8'))}
     doc = assemble(page_title=f'{d["title"]} · Calculus Honors', key=key, cfg={'title': d['title']}, hero=hero, tabs=tabs,
-                   panels='\n'.join(panels), ask=ask, footer=f'Optima Academy Online · Calculus Honors · ' + ('Semester 2 Review' if d.get('review') else f'Lesson {num}'))
+                   panels='\n'.join(panels), ask=ask, clips_assets=clips_assets, footer=f'Optima Academy Online · Calculus Honors · ' + ('Semester 2 Review' if d.get('review') else f'Lesson {num}'))
     doc = re.sub(r'"practice":\s*"__NEVER__"', 'practice: /$^/', doc)
     out = stamp(doc, f'{name} + tools/src/{name}.json')
     path = ROOT / (name + '.html')
