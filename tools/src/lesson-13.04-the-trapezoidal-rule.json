@@ -1,0 +1,173 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "trapezoid",
+      "title": "Trapezoids Instead of Rectangles",
+      "steps": [
+        {
+          "say": "A rectangle pretends the function is flat across each small interval. But a curve that is climbing is not flat. A better pretense: draw a straight line from the curve's height at one end of the piece to its height at the other. The strip under that line is a trapezoid.",
+          "show": "a straight chord, not a flat top"
+        },
+        {
+          "say": "A trapezoid with parallel sides f of x i minus one and f of x i, and width delta x, has area the average of the two heights times delta x.",
+          "show": "\\( \\dfrac{f(x_{i-1})+f(x_i)}{2}\\,\\Delta x \\)"
+        },
+        {
+          "say": "Add all n trapezoids. Each interior height is the right side of one trapezoid and the left side of the next, so it is counted twice, then halved. The two end heights are counted once. That gives the Trapezoidal Rule.",
+          "show": "\\( T_n=\\dfrac{\\Delta x}{2}[f_0+2f_1+\\cdots+2f_{n-1}+f_n] \\)"
+        },
+        {
+          "say": "The cart, finished. Delta t is two, and the readings are zero, three, seven, twelve, twenty. The trapezoid estimate is two over two, times zero plus six plus fourteen plus twenty-four plus twenty, which is sixty-four feet.",
+          "show": "\\( T_4=64 \\) ft"
+        },
+        {
+          "say": "The left sum is forty-four and the right sum is eighty-four. The truth is trapped between them, and sixty-four is exactly their average. That is no coincidence: the trapezoid estimate is the average of the left and right sums.",
+          "show": "\\( T_n=\\dfrac{L_n+R_n}{2} \\)"
+        },
+        {
+          "say": "Three classic slips. Forgetting the one half in delta x over two. Doubling the endpoints too. And miscounting: n trapezoids use n plus one heights. Five readings means four trapezoids, so delta t is eight over four, which is two, not eight fifths.",
+          "show": "\\( n \\) trapezoids, \\( n+1 \\) heights"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "error",
+      "title": "Accuracy, Concavity and the Error Bound",
+      "steps": [
+        {
+          "say": "Let us test the rule on an integral we can compute exactly: x squared from zero to two is eight thirds, about two point six six six seven. With n equal to four, delta x is one half, and the trapezoid estimate is eleven fourths, two point seven five.",
+          "show": "\\( T_4=\\dfrac{11}{4}=2.75 \\)"
+        },
+        {
+          "say": "The estimate is too big by one twelfth. Why? The parabola bends upward, so a chord joining two points on it lies above the curve, and each trapezoid holds slightly more than the strip beneath the curve. This is concavity from Lesson eleven point oh one at work.",
+          "show": "chord above the curve: overestimate"
+        },
+        {
+          "say": "Concavity decides the direction of the error. If f is concave up, the trapezoid estimate is an overestimate. If f is concave down, it is an underestimate. If f is a straight line, it is exact.",
+          "show": "\\( f''>0\\Rightarrow T_n \\) over; \\( f''<0\\Rightarrow T_n \\) under"
+        },
+        {
+          "say": "The midpoint sum for comparison. With the same four strips it is twenty-one eighths, two point six two five, too small by one twenty-fourth. It errs in the opposite direction, and its error is half the size of the trapezoid error.",
+          "show": "\\( M_4=\\dfrac{21}{8} \\), error \\( \\dfrac1{24} \\)"
+        },
+        {
+          "say": "Those two errors point in opposite directions with sizes in the ratio two to one, so a weighted average cancels them. T four plus two M four, over three, is exactly eight thirds. That combination is Simpson's Rule, published by Thomas Simpson in seventeen forty-three. You are not asked to use it, but notice how a careful look at the errors leads to a better method.",
+          "show": "\\( \\dfrac{T_4+2M_4}{3}=\\dfrac83 \\)"
+        },
+        {
+          "say": "How big can the error be? The standard bound, stated without proof: the error is at most K times b minus a cubed, over twelve n squared, where K is at least the largest value of the absolute value of f double prime. Doubling n divides the bound by four.",
+          "show": "\\( \\text{error}\\le\\dfrac{K(b-a)^3}{12n^2} \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "read",
+      "title": "Reading the Error Before You Compute It",
+      "steps": [
+        {
+          "say": "The error is not random. It follows concavity, and that gives you something a calculator answer cannot: the direction of the error, without computing anything.",
+          "show": "direction from concavity"
+        },
+        {
+          "say": "Here is an integral with an exact value you will prove in Lesson fourteen point oh two: the integral of sine x from zero to pi is two, the area of one arch. With n equal to four, the trapezoid estimate is about one point eight nine six.",
+          "show": "\\( T_4=\\dfrac{\\pi}{8}(2+2\\sqrt2)\\approx1.896 \\)"
+        },
+        {
+          "say": "The sine arch is concave down, so the chords lie below the curve, and one point eight nine six is an underestimate of two, as predicted. The midpoint sum, about two point oh five two, is an overestimate, again on the opposite side.",
+          "show": "concave down \\( \\Rightarrow T_4 \\) under"
+        },
+        {
+          "say": "And the error bound? With K equal to one, it is pi cubed over one ninety-two, about zero point one six one, while the actual error is about zero point one oh four. The bound holds, but it is cautious.",
+          "show": "bound \\( \\approx 0.161 \\), actual \\( \\approx 0.104 \\)"
+        },
+        {
+          "say": "The over and under rule, and the bound, are guarantees only under their hypotheses. The rule needs f double prime to keep one sign across the whole interval. If f changes concavity inside the interval, the sign of the total error cannot be read from concavity alone.",
+          "show": "check the hypothesis first"
+        },
+        {
+          "say": "A calculator will happily compute T one thousand in a blink. It will not tell you whether the answer is an overestimate, and it will not tell you how many digits to trust. Use the tool to do the arithmetic and the mathematics to judge the answer.",
+          "show": "the tool computes; you judge"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the Trapezoidal Rule, how concavity predicts its error, and the error bound",
+    "quick": [
+      "What is the Trapezoidal Rule?",
+      "Over or under?",
+      "How many subintervals do I need?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "rule",
+          "formula",
+          "trapezoid",
+          "what is",
+          "coefficient",
+          "endpoints",
+          "twice"
+        ],
+        "a": "T_n = (Delta x / 2)[f(x_0) + 2f(x_1) + ... + 2f(x_(n-1)) + f(x_n)], with Delta x = (b - a)/n. Interior heights appear twice (right side of one trapezoid, left side of the next); the two end heights appear once. n trapezoids use n + 1 heights.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "average",
+          "left and right",
+          "l_n",
+          "r_n"
+        ],
+        "a": "T_n = (L_n + R_n)/2. Adding the left and right sums counts the end heights once and every interior height twice, which is the trapezoid rule with the 1/2 outside."
+      },
+      {
+        "k": [
+          "over",
+          "under",
+          "concave",
+          "concavity",
+          "direction",
+          "f double prime"
+        ],
+        "a": "If f is concave up (f'' > 0), T_n is an overestimate. If f is concave down (f'' < 0), T_n is an underestimate. If f is a line, T_n is exact. This needs f'' to keep one sign on the whole interval.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "midpoint",
+          "opposite",
+          "simpson",
+          "half"
+        ],
+        "a": "On a concave-up curve the midpoint sum underestimates, the opposite side from T_n, and its error is about half as big. For x^2 on [0, 2] with n = 4: T_4 = 2.75 (over by 1/12) and M_4 = 2.625 (under by 1/24). Simpson's Rule is (T + 2M)/3 and gives 8/3 here."
+      },
+      {
+        "k": [
+          "bound",
+          "error",
+          "how many",
+          "subintervals",
+          "accuracy",
+          "k"
+        ],
+        "a": "The error is at most K(b - a)^3 / (12 n^2), where K is at least the max of |f''| on [a, b]. Doubling n divides the bound by 4. For x^2 on [0, 2], K = 2, so the bound is 4/(3n^2). Requiring it to be at most 0.001 needs n >= 37.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "table",
+          "data",
+          "cart",
+          "sensor",
+          "flow",
+          "tank"
+        ],
+        "a": "For a table of equally spaced readings, five readings mean four trapezoids, so n = 4 and Delta t = (8 - 0)/4 = 2. For the cart, T_4 = 64 ft, the average of L_4 = 44 and R_4 = 84."
+      }
+    ]
+  }
+}

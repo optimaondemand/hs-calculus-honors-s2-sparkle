@@ -1,0 +1,154 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "distance",
+      "title": "The Area Under a Velocity Graph",
+      "steps": [
+        {
+          "say": "You already know how to find distance when speed is constant. Distance is speed times time. Draw that on a graph with time across the bottom and velocity up the side, and v times t is the area of a rectangle.",
+          "show": "\\( d=vt \\) is the area of a rectangle"
+        },
+        {
+          "say": "That picture does not break when the speed changes. It just gets harder to compute. Chop the time into short pieces. On each piece the speed is almost constant, so the distance is almost a rectangle's area.",
+          "show": "slice, pretend constant, add"
+        },
+        {
+          "say": "Add the rectangles and you have an estimate of the whole distance. Make the pieces thinner and the estimate should improve.",
+          "show": "thinner pieces, better estimate"
+        },
+        {
+          "say": "Lesson eight point oh two went from position to velocity by differentiating. This module runs the road in the other direction, from velocity back to total change, and it begins with rectangles.",
+          "show": "velocity \\( \\to \\) total change"
+        },
+        {
+          "say": "Archimedes, in the third century before the common era, filled a region bounded by a parabola with shapes whose areas he could compute. The rectangles in this module are the descendants of his method.",
+          "show": "Archimedes and the parabola"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "sums",
+      "title": "Left, Right and Midpoint Sums",
+      "steps": [
+        {
+          "say": "Every rectangle approximation needs the same three decisions: the interval from a to b, the number of pieces n, and which point of each piece sets the height.",
+          "show": "interval, number of pieces, which point"
+        },
+        {
+          "say": "Cut the interval into n pieces of equal width, delta x equals b minus a, over n. The left sum uses the heights at the left ends. The right sum shifts every reading one step to the right. The midpoint sum reads the middle of each piece. Each uses exactly n heights.",
+          "show": "\\( \\Delta x=\\dfrac{b-a}{n} \\)"
+        },
+        {
+          "say": "Take f of x equals x squared on zero to two, with n equal to four. The width is zero point five. The left heights add to three point five, so the left sum is one point seven five.",
+          "show": "\\( L_4=0.5(3.5)=1.75 \\)"
+        },
+        {
+          "say": "The right heights add to seven point five, so the right sum is three point seven five. The midpoint heights add to five point two five, so the midpoint sum is two point six two five.",
+          "show": "\\( R_4=3.75,\\quad M_4=2.625 \\)"
+        },
+        {
+          "say": "The true area is somewhere between one point seven five and three point seven five, and the midpoint sum is already close to eight thirds, about two point six six seven.",
+          "show": "\\( 1.75 < A < 3.75 \\)"
+        },
+        {
+          "say": "Two slips cost most of the points. The width is b minus a, over the number of pieces, not b minus a and not over n plus one. And a left sum and a right sum each use exactly n heights. Count your heights before you multiply.",
+          "show": "width: over \\( n \\). Heights: exactly \\( n \\)."
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "bracket",
+      "title": "Too Big or Too Small?",
+      "steps": [
+        {
+          "say": "For x squared on zero to two, the left sum was too small and the right sum was too big. That was not luck. The function is increasing, so the smallest height on every piece is at the left end and the largest is at the right end.",
+          "show": "increasing: left under, right over"
+        },
+        {
+          "say": "If f is increasing on a to b, the left sum is at most the true area, which is at most the right sum. If f is decreasing, the inequalities reverse. Either way the true area is trapped between the left sum and the right sum.",
+          "show": "\\( L_n\\le A\\le R_n \\) (increasing)"
+        },
+        {
+          "say": "A decreasing example. One over x on one to three with n equal to four. The left sum is about one point two eight three three and the right sum is zero point nine five. The area lies between them.",
+          "show": "\\( 0.95\\le A\\le 1.2833 \\)"
+        },
+        {
+          "say": "Why more pieces help. For x squared on zero to two, doubling to n equal to eight gives a left sum of two point one eight seven five and a right sum of three point one eight seven five. The errors fall to roughly half as large.",
+          "show": "\\( n=4\\to n=8 \\): errors cut in half"
+        },
+        {
+          "say": "One warning. The trapped-between guarantee needs f to be monotone on the whole interval. The midpoint sum carries no over or under guarantee, even for monotone functions. State a bracket only when you have checked the hypothesis.",
+          "show": "check monotone before you bracket"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "left, right and midpoint rectangle sums, whether a sum over- or underestimates, and sums from a table",
+    "quick": [
+      "How do I find the width?",
+      "When is a left sum too small?",
+      "How do I use a table?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "width",
+          "delta",
+          "pieces",
+          "how many"
+        ],
+        "a": "The width is Delta x = (b - a)/n, the length of the interval divided by the number of pieces. Not b - a, and not (b - a)/(n + 1). The endpoints are x_i = a + i Delta x for i = 0, 1, ..., n.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "left",
+          "right",
+          "midpoint",
+          "heights",
+          "count"
+        ],
+        "a": "Each sum uses exactly n heights. Left uses f(x_0) through f(x_{n-1}); right uses f(x_1) through f(x_n); midpoint uses f at the middle of each piece. Count your heights before you multiply by Delta x."
+      },
+      {
+        "k": [
+          "over",
+          "under",
+          "increasing",
+          "decreasing",
+          "monotone",
+          "bracket",
+          "too big",
+          "too small"
+        ],
+        "a": "If f is increasing on [a, b], then L_n <= area <= R_n. If f is decreasing, the inequalities reverse. This needs f monotone on the whole interval, and the midpoint sum has no over/under guarantee.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "table",
+          "data",
+          "velocity",
+          "cart",
+          "distance"
+        ],
+        "a": "From a table, the widths are the gaps between readings and the heights are the readings; meters per second times seconds gives meters. For the cart table, L = 56 m and R = 82 m, so the distance is at least 56 m and at most 82 m. A table supports a bracket, not a decimal place the data never contained."
+      },
+      {
+        "k": [
+          "x^2",
+          "square",
+          "0 to 2",
+          "example",
+          "1.75",
+          "3.75"
+        ],
+        "a": "For f(x) = x^2 on [0, 2] with n = 4, Delta x = 0.5. L_4 = 0.5(3.5) = 1.75, R_4 = 0.5(7.5) = 3.75, M_4 = 0.5(5.25) = 2.625. The exact area, 8/3, is about 2.667."
+      }
+    ]
+  }
+}

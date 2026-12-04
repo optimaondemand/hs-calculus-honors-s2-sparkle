@@ -1,0 +1,166 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "definition",
+      "title": "From Sums to the Definite Integral",
+      "steps": [
+        {
+          "say": "Suppose someone hands you a continuous function on a to b and asks for the number the Riemann sums close in on. For two thousand years that number was found one problem at a time, by cleverness. Today we name the whole idea once.",
+          "show": "the number the sums close in on"
+        },
+        {
+          "say": "Cut the interval into n pieces of width b minus a over n, pick a sample point in each piece, and add up the thin rectangle areas. Let n grow without bound. The definite integral is the limit, provided the limit exists and is the same no matter how the sample points are chosen. Then f is integrable.",
+          "show": "\\( \\displaystyle\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}f(x_i^*)\\,\\Delta x \\)"
+        },
+        {
+          "say": "Read the notation aloud, because every piece of it is a piece of the idea. The long S stands for summa, the Latin word for sum; Leibniz drew it that way in sixteen seventy-five. The numbers a and b are the limits of integration. The f of x is a height, and d x is the width. The letter x is a dummy variable: x or t gives the same number.",
+          "show": "\\( \\int_a^b f(x)\\,dx=\\int_a^b f(t)\\,dt \\)"
+        },
+        {
+          "say": "A worked limit, from the definition. The integral of x squared from zero to three. With right endpoints, the sum is twenty-seven over n cubed, times the sum of i squared, which simplifies to nine times n plus one times two n plus one, over two n squared.",
+          "show": "\\( \\dfrac{9(n+1)(2n+1)}{2n^2} \\)"
+        },
+        {
+          "say": "As n goes to infinity, n plus one times two n plus one, over n squared, goes to two. So the sum tends to nine times two over two, which is nine. The integral of x squared from zero to three is nine.",
+          "show": "\\( \\displaystyle\\int_0^3 x^2\\,dx=9 \\)"
+        },
+        {
+          "say": "Which functions are guaranteed to have such a limit? If f is continuous on a to b, then f is integrable. We state this without proof; it belongs to a later course in analysis. It does not say a discontinuous function can never be integrated, and it does not tell you how to compute the number. It only says the number exists.",
+          "show": "continuous \\( \\Rightarrow \\) integrable"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "signed",
+      "title": "Signed Area and Geometry",
+      "steps": [
+        {
+          "say": "A Riemann sum adds the quantities f of x star times delta x, and where f is negative those quantities are negative. So the integral is not simply the area under the curve. It is a signed area: above the axis counts as positive, below counts as negative.",
+          "show": "above the axis \\( + \\), below the axis \\( - \\)"
+        },
+        {
+          "say": "Evaluate the integral of x minus two from zero to five with geometry alone. The line crosses the axis at x equals two. From zero to two it lies below, a triangle of base two and height two, area two. From two to five it lies above, a triangle of base three and height three, area nine halves.",
+          "show": "\\( \\int_0^5 (x-2)\\,dx=\\dfrac92-2=\\dfrac52 \\)"
+        },
+        {
+          "say": "The total, unsigned area between the line and the axis is nine halves plus two, thirteen halves. That is a different number answering a different question. What is the integral, and how much area is enclosed, are not the same question whenever the graph dips below the axis.",
+          "show": "integral \\( \\ne \\) area enclosed"
+        },
+        {
+          "say": "When the graph is a line, a rectangle, a triangle, or part of a circle, you already know the area formula. The integral of x from zero to four is one half times four times four, eight. The integral of the square root of four minus x squared, from negative two to two, is a semicircle of radius two, so two pi.",
+          "show": "\\( \\displaystyle\\int_{-2}^{2}\\sqrt{4-x^2}\\,dx=2\\pi \\)"
+        },
+        {
+          "say": "A common mistake. The integral of x cubed from negative three to three is zero, because the area below the axis cancels the area above it. That does not mean there is no area between the curve and the axis. When a problem asks for area, split where the graph crosses the axis. When it asks for the integral, do not.",
+          "show": "\\( \\displaystyle\\int_{-3}^{3}x^3\\,dx=0 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "rules",
+      "title": "The Rules of the Integral",
+      "steps": [
+        {
+          "say": "Because the integral is a limit of sums, it inherits the rules of sums. The integral from a to a is zero: no width, no area. Reversing the limits reverses the sign. A constant multiple comes outside. The integral of a sum or difference is the sum or difference of the integrals.",
+          "show": "\\( \\int_a^a=0,\\quad \\int_b^a=-\\int_a^b \\)"
+        },
+        {
+          "say": "Additivity: the integral from a to c plus the integral from c to b is the integral from a to b. Cut the interval anywhere. And comparison: if f is at least g on the interval, then the integral of f is at least the integral of g.",
+          "show": "\\( \\int_a^c+\\int_c^b=\\int_a^b \\)"
+        },
+        {
+          "say": "Using only the rules. Suppose the integral of f from zero to two is three, from two to five is negative one, and the integral of g from zero to five is four. Additivity gives the integral of f from zero to five as two.",
+          "show": "\\( \\int_0^5 f=3+(-1)=2 \\)"
+        },
+        {
+          "say": "By linearity, the integral of two f minus g from zero to five is two times two, minus four, which is zero. Notice what we never did: we never needed to know what f or g is. The rules are enough.",
+          "show": "\\( 2(2)-4=0 \\)"
+        },
+        {
+          "say": "Bounding an integral without computing it. If m is at most f, which is at most M, on a to b, then the integral lies between m times b minus a, and M times b minus a. For one over one plus x squared on zero to one, f falls from one to one half, so the integral is trapped between zero point five and one.",
+          "show": "\\( m(b-a)\\le\\int_a^b f\\le M(b-a) \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the definite integral as a limit of sums, signed area, the rules of the integral, and when an integral does not exist",
+    "quick": [
+      "What is the definite integral?",
+      "Why can an integral be negative?",
+      "When does an integral not exist?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "definition",
+          "define",
+          "limit",
+          "riemann",
+          "what is",
+          "definite integral"
+        ],
+        "a": "The definite integral of f from a to b is the limit as n goes to infinity of the sum of f(x_i*) Delta x, with Delta x = (b - a)/n, provided the limit exists and is the same number however the sample points are chosen. Then f is integrable.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "notation",
+          "dx",
+          "dummy",
+          "symbol",
+          "leibniz",
+          "summa"
+        ],
+        "a": "The long S stands for summa, the Latin word for sum. a and b are the limits of integration, f(x) is a height, dx is the width. x is a dummy variable: the integral of f(x) dx and the integral of f(t) dt are the same number."
+      },
+      {
+        "k": [
+          "signed",
+          "negative",
+          "below",
+          "axis",
+          "area"
+        ],
+        "a": "The integral is a signed area: area above the x-axis counts as positive and area below counts as negative. When a problem asks for area, split where the graph crosses the axis; when it asks for the integral, do not.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "rules",
+          "properties",
+          "linearity",
+          "additivity",
+          "reverse",
+          "comparison",
+          "bounds"
+        ],
+        "a": "Same limits give 0; reversing limits flips the sign; constants come out; sums and differences split; additivity joins adjacent intervals; comparison keeps inequalities. If m <= f <= M on [a, b], then m(b - a) <= integral <= M(b - a)."
+      },
+      {
+        "k": [
+          "exist",
+          "exists",
+          "integrable",
+          "1/x^2",
+          "asymptote",
+          "continuous"
+        ],
+        "a": "A continuous function on [a, b] is integrable. The integral of 1/x^2 from -1 to 1 does not exist: f shoots up without bound near 0 and is not defined there, so the sums have no limit. A machine may still print a number, and that number is meaningless."
+      },
+      {
+        "k": [
+          "ai",
+          "tool",
+          "calculator",
+          "check",
+          "computer"
+        ],
+        "a": "Treat a tool's answer as a claim to check. Does it have the right sign for the picture? Is it between m(b - a) and M(b - a)? Does the integral exist at all?"
+      }
+    ]
+  }
+}

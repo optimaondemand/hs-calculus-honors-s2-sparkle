@@ -1,0 +1,164 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "sigma",
+      "title": "The Language of Sums",
+      "steps": [
+        {
+          "say": "Thirty-two rectangles, a hundred, a thousand: no one wants to write out that many heights. Mathematicians solved this with notation. Sigma notation takes its symbol from the Greek capital letter sigma, the first letter of the Greek word for sum.",
+          "show": "\\( \\displaystyle\\sum_{i=m}^{n} a_i=a_m+\\cdots+a_n \\)"
+        },
+        {
+          "say": "The letter i is the index. It starts at the lower limit, increases by one each time, and stops at the upper limit. The index is a placeholder, so the same sum written with k means the same thing.",
+          "show": "the index is a placeholder"
+        },
+        {
+          "say": "Two examples. The sum of i squared from one to five is one plus four plus nine plus sixteen plus twenty-five, which is fifty-five. The sum of two k plus one from zero to three is one plus three plus five plus seven, which is sixteen.",
+          "show": "\\( \\displaystyle\\sum_{i=1}^{5}i^2=55,\\quad \\sum_{k=0}^{3}(2k+1)=16 \\)"
+        },
+        {
+          "say": "Four sums to know. The sum of one, n times, is n. The sum of i is n times n plus one, over two. The sum of i squared is n times n plus one times two n plus one, over six. The sum of i cubed is n times n plus one over two, all squared.",
+          "show": "\\( n,\\ \\dfrac{n(n+1)}{2},\\ \\dfrac{n(n+1)(2n+1)}{6},\\ \\left[\\dfrac{n(n+1)}{2}\\right]^2 \\)"
+        },
+        {
+          "say": "Why the second one is true. Write the sum forwards and again backwards, and add the two lines term by term. Every pair adds to n plus one, and there are n pairs, so two S is n times n plus one.",
+          "show": "\\( 2S=n(n+1) \\)"
+        },
+        {
+          "say": "The formulas for squares and cubes are proved by induction, in a later course. For now we check them on a small case. With n equal to four, one plus four plus nine plus sixteen is thirty, and four times five times nine, over six, is thirty. We use these on trust from a verified pattern, and we say so.",
+          "show": "check \\( n=4 \\): 30 and 100"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "closed",
+      "title": "A Right Sum in Closed Form",
+      "steps": [
+        {
+          "say": "Return to x squared on zero to two and write the right sum for a general n. The width is two over n, and the right endpoints are two i over n. Then R n is eight over n cubed, times the sum of i squared.",
+          "show": "\\( R_n=\\dfrac{8}{n^3}\\displaystyle\\sum_{i=1}^{n}i^2 \\)"
+        },
+        {
+          "say": "Put in the formula for the sum of squares and simplify. R n equals eight thirds, plus four over n, plus four over three n squared.",
+          "show": "\\( R_n=\\dfrac83+\\dfrac4n+\\dfrac4{3n^2} \\)"
+        },
+        {
+          "say": "Check it against Lesson thirteen point oh one. At n equal to four it gives three point seven five, which agrees with the four right rectangles we computed by hand. One formula now gives the right sum for every n.",
+          "show": "\\( n=4:\\ R_4=3.75 \\)"
+        },
+        {
+          "say": "Now use limits at infinity. As n grows, four over n and four over three n squared both go to zero. The limit of R n is eight thirds. The left sums go to the same place: L n is eight thirds minus four over n plus four over three n squared.",
+          "show": "\\( \\displaystyle\\lim_{n\\to\\infty}R_n=\\dfrac83 \\)"
+        },
+        {
+          "say": "Now the argument. Because x squared is increasing, the left sum is at most the true area, which is at most the right sum, whatever n is. Both ends tend to eight thirds. By the Squeeze Theorem, there is only one number the area can be: eight thirds.",
+          "show": "\\( L_n\\le A\\le R_n\\ \\Rightarrow\\ A=\\dfrac83 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "recipe",
+      "title": "The Recipe on Other Functions",
+      "steps": [
+        {
+          "say": "The method is a recipe, and it works whenever you can sum the heights in closed form. Find the exact area under x cubed on zero to one. The width is one over n and the points are i over n.",
+          "show": "\\( \\displaystyle R_n=\\sum_{i=1}^{n}\\left(\\dfrac in\\right)^3\\dfrac1n \\)"
+        },
+        {
+          "say": "Pull out one over n to the fourth, use the formula for the sum of cubes, and simplify. R n is one fourth times, one plus one over n, squared. At n equal to four that is twenty-five sixty-fourths.",
+          "show": "\\( R_n=\\dfrac14\\left(1+\\dfrac1n\\right)^2 \\)"
+        },
+        {
+          "say": "As n goes to infinity, R n goes to one fourth. The function is increasing on zero to one, so the same squeeze applies, and the area is one fourth.",
+          "show": "\\( A=\\dfrac14 \\)"
+        },
+        {
+          "say": "The recipe, step by step. One: find delta x and the endpoints. Two: write R n as the sum of f of x i times delta x. Three: pull constants out and apply the sum formulas. Four: simplify to a rational expression in n. Five: take the limit as n goes to infinity.",
+          "show": "\\( \\Delta x,\\ x_i\\to R_n\\to \\text{formulas}\\to\\text{simplify}\\to\\lim \\)"
+        },
+        {
+          "say": "Your turn. Find the exact area under x squared plus one on zero to three, with a right sum and a limit, in your notebook first. Then open the check.",
+          "show": "try \\( f(x)=x^2+1 \\) on \\( [0,3] \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "sigma notation, the sum formulas, a right sum in closed form, and exact area as a limit",
+    "quick": [
+      "What are the sum formulas?",
+      "How do I find an exact area?",
+      "Why does the squeeze work?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "sigma",
+          "index",
+          "notation",
+          "summation"
+        ],
+        "a": "Sigma notation writes a long sum in one line: the sum from i = m to n of a_i is a_m + a_(m+1) + ... + a_n. The index is a placeholder, so i and k mean the same thing.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "formula",
+          "formulas",
+          "sum of",
+          "squares",
+          "cubes",
+          "gauss",
+          "1 to 100"
+        ],
+        "a": "Sum of 1, n times, is n. Sum of i is n(n+1)/2. Sum of i^2 is n(n+1)(2n+1)/6. Sum of i cubed is [n(n+1)/2]^2. The second comes from writing the sum forwards and backwards: 2S = n(n+1). The squares and cubes formulas are used on trust from a verified pattern at n = 4.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "recipe",
+          "steps",
+          "exact area",
+          "how do i find",
+          "limit"
+        ],
+        "a": "(1) Find Delta x and the endpoints x_i. (2) Write R_n = sum of f(x_i) Delta x. (3) Pull constants out and apply the sum formulas. (4) Simplify to a rational expression in n. (5) Take the limit as n goes to infinity.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "squeeze",
+          "left",
+          "right",
+          "both",
+          "why",
+          "equal"
+        ],
+        "a": "For x^2 on [0, 2] the function is increasing, so L_n <= A <= R_n for every n. Both L_n and R_n tend to 8/3, so by the Squeeze Theorem the area A must equal 8/3."
+      },
+      {
+        "k": [
+          "x^3",
+          "cube",
+          "0 to 1",
+          "1/4",
+          "one fourth"
+        ],
+        "a": "For x^3 on [0, 1], R_n = (1/n^4)(n^2(n+1)^2/4) = (1/4)(1 + 1/n)^2. As n goes to infinity this goes to 1/4, and since the function is increasing the area is 1/4."
+      },
+      {
+        "k": [
+          "calculator",
+          "tool",
+          "computer",
+          "ai",
+          "cas"
+        ],
+        "a": "A computer algebra system is a good way to check your work after you have done it by hand, not a way to skip it. If the tool and your hand work disagree, find the error rather than picking a winner."
+      }
+    ]
+  }
+}

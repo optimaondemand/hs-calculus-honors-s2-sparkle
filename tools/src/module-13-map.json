@@ -1,0 +1,52 @@
+{
+  "files": {
+    "13.01": "lesson-13.01-approximating-area-with-rectangles",
+    "13.02": "lesson-13.02-sigma-notation-and-riemann-sums",
+    "13.03": "lesson-13.03-the-definite-integral",
+    "13.04": "lesson-13.04-the-trapezoidal-rule"
+  },
+  "ask": {
+    "scope": "this module: Riemann sums, the definite integral, and the Trapezoidal Rule",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview",
+          "weeks"
+        ],
+        "a": "Module 13 runs two weeks: Riemann sums in Week 27 (Lessons 13.01 and 13.02) and the definite integral and the Trapezoidal Rule in Week 28 (Lessons 13.03 and 13.04). You gather instants back into a whole: rectangles first, then an exact area as a limit, then trapezoids.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 27 and Week 28 problem sets and quizzes, the Module 13 discussion (a post plus one reply), and the Module 13 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "count",
+          "heights",
+          "signed",
+          "hypothesis",
+          "bracket"
+        ],
+        "a": "Count your heights before you multiply. Keep the integral and the area enclosed apart whenever a graph dips below the axis. State a bracket or an over/under claim only after you have checked that the hypothesis (monotone, or one sign of f'') holds."
+      }
+    ]
+  }
+}

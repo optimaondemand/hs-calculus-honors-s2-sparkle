@@ -159,6 +159,14 @@ def conv_el(el, ctx):
     if el.name == 'div':
         if 'optima-widget' in cls:
             return conv_widget(el, ctx)
+        cells = [c for c in el.find_all('div', recursive=False) if c.find('svg')]
+        if len(cells) >= 2:   # side-by-side figures (13.01, 13.02)
+            figs = ''
+            for c in cells:
+                cp = [d for d in c.find_all('div', recursive=False)]
+                cap = f'<div class="cap">{inner(cp[0])}</div>' if cp else ''
+                figs += f'<figure class="figcard fig">{conv_color(str(c.find("svg")))}{cap}</figure>'
+            return f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0">{figs}</div>'
         if el.find('svg'):
             svg = el.find('svg')
             cap = [d for d in el.find_all('div', recursive=False)]
@@ -562,7 +570,9 @@ def build_assign(name, force=False):
     if kind == 'pset':
         inner_div = body.find('div', style=re.compile('padding: 18px 4px'))
         kids = [c for c in inner_div.children if isinstance(c, Tag)]
-        todo, focus_p, ol, credit, submit = kids
+        ol_i = next(i for i, c in enumerate(kids) if c.name == 'ol')
+        todo, focus_p, ol, credit, submit = kids[0], kids[1], kids[ol_i], kids[ol_i + 1], kids[ol_i + 2]
+        extra_notes = ''.join(f'<p>{inner(c)}</p>' for c in kids[2:ol_i])   # e.g. "A note on notation" (Week 27)
         todo_body = inner(todo.find_all('div', recursive=False)[1])
         credit_body = inner(credit.find_all('div', recursive=False)[1])
         _, focus = strip_label(focus_p)
@@ -584,7 +594,7 @@ def build_assign(name, force=False):
         start = ('<section class="panel" id="tab-start" role="tabpanel"><div class="pset">'
                  f'<div class="aside gold"><span class="label">What to do</span><p>{todo_body}</p></div>'
                  '<div class="sec"><div class="sec-h"><span class="num">&#9679;</span><h2>Focus</h2></div>'
-                 f'<div class="prose lead"><p>{focus}</p></div></div>'
+                 f'<div class="prose lead"><p>{focus}</p>{extra_notes}</div></div>'
                  '<div class="aside"><span class="label">On this page</span><p>Each problem has a box where you can type your work and final answer. What you type is saved in this browser. '
                  'When you finish, the Finish tab makes a PDF of your typed work that you can upload. If you work on paper instead, as the directions say, upload a scan or photo of your pages.</p></div>'
                  f'</div>{nb(0)}</section>')
