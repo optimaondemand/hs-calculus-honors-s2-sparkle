@@ -1,0 +1,151 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "separate",
+      "title": "Separating the Variables",
+      "steps": [
+        {
+          "say": "How do you solve an equation whose unknown, a function, appears on both sides? Last lesson you could only see the solutions. Today you compute them.",
+          "show": "from a picture of the answer to the answer"
+        },
+        {
+          "say": "A differential equation is separable if it can be written d y d x equals g of x times h of y: a product of a function of x alone and a function of y alone.",
+          "show": "\\( \\dfrac{dy}{dx}=g(x)\\,h(y) \\)"
+        },
+        {
+          "say": "Divide by h of y and multiply by d x, so all the y's sit on one side with d y and all the x's on the other with d x. Then integrate each side, with a single constant on one side.",
+          "show": "\\[ \\int \\frac{1}{h(y)}\\,dy=\\int g(x)\\,dx + C \\]"
+        },
+        {
+          "say": "Why is this legitimate? Write one over h of y times d y d x equals g of x, and integrate with respect to x. The substitution rule from Lesson fourteen point oh four turns the left side into the integral of one over h of y, d y. The method is the Chain Rule run backward.",
+          "show": "the Chain Rule, run backward"
+        },
+        {
+          "say": "Example one: d y d x equals x over y, with y of zero equal two. Separate: y d y equals x d x. Integrate: y squared over two equals x squared over two plus C, so y squared equals x squared plus K. The condition gives K equal four.",
+          "show": "\\( y^2=x^2+4 \\)"
+        },
+        {
+          "say": "Because y of zero is positive two, keep the positive square root: y equals the square root of x squared plus four. Check it: the derivative is x over that root, which is x over y, and y of zero is two.",
+          "show": "\\( y=\\sqrt{x^2+4} \\)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "slug": "logform",
+      "title": "When the Left Side Is a Logarithm",
+      "steps": [
+        {
+          "say": "Example two: d y d x equals two x y, with y of zero equal three. Separate: d y over y equals two x d x.",
+          "show": "\\( \\dfrac{dy}{y}=2x\\,dx \\)"
+        },
+        {
+          "say": "Integrate: the natural log of the absolute value of y equals x squared plus C. Exponentiate, and the absolute value becomes a plus or minus sign: y equals A e to the x squared.",
+          "show": "\\( \\ln|y|=x^2+C\\ \\Rightarrow\\ y=Ae^{x^2} \\)"
+        },
+        {
+          "say": "The step trades the additive constant C for a multiplicative constant A, plus or minus e to the C. You will do this every time the left side integrates to a logarithm.",
+          "show": "additive \\( C \\) becomes multiplicative \\( A \\)"
+        },
+        {
+          "say": "The initial condition gives A equal three, so y equals three e to the x squared. Check: the derivative is three e to the x squared times two x, which is two x y, and y of zero is three.",
+          "show": "\\( y=3e^{x^2} \\)"
+        },
+        {
+          "say": "This is the moment Lesson seven point oh three, that e to the x is its own derivative, turns into a solution method.",
+          "show": "\\( \\dfrac{d}{dx}e^x=e^x \\) becomes a method"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "hidden",
+      "title": "When It Fails and What It Hides",
+      "steps": [
+        {
+          "say": "A method is only as trustworthy as your knowledge of when it applies. Before you separate anything, ask: can the right side be written as something in x times something in y? The equation d y d x equals x plus y cannot. A sum is not a product.",
+          "show": "\\( x+y \\) is not a product"
+        },
+        {
+          "say": "Example three: d y d x equals y squared, with y of zero equal one. Separate: d y over y squared equals d x. Integrate: negative one over y equals x plus C. From the condition, C is negative one, and y equals one over one minus x.",
+          "show": "\\( y=\\dfrac{1}{1-x} \\)"
+        },
+        {
+          "say": "Two honest observations. First, this solution exists only for x less than one, the interval containing the starting point. As x approaches one from the left, y goes to infinity: the solution blows up in finite time. A solution should always be stated with the interval where it is valid.",
+          "show": "valid only for \\( x\\lt 1 \\)"
+        },
+        {
+          "say": "Second, look back at the step, divide by y squared. That division is only legal where y is not zero. The function y equals zero is a perfectly good solution, but no value of C produces it. It was lost when we divided.",
+          "show": "\\( y=0 \\) solves \\( y'=y^2 \\), but separation lost it"
+        },
+        {
+          "say": "Always solve h of y equals zero before you divide, and list those constant solutions separately. Sometimes the general formula absorbs them, as with two x y when A is zero. Sometimes, as with y squared, it does not.",
+          "show": "solve \\( h(y)=0 \\) first"
+        },
+        {
+          "say": "Last, a solution you cannot fully isolate. For d y d x equals e to the x minus y, rewrite it as e to the x times e to the negative y, separate, and integrate to get e to the y equals e to the x plus C. An implicit relation like that is a fully legitimate solution.",
+          "show": "\\( e^{y}=e^{x}+C \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "separable differential equations, checking a solution by substitution, the interval of validity, and constant solutions that division can lose",
+    "quick": [
+      "How do I separate variables?",
+      "How do I know if it is separable?",
+      "What does division hide?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "separate",
+          "separating",
+          "method",
+          "steps",
+          "integrate",
+          "how"
+        ],
+        "a": "Write dy/dx = g(x) h(y). Divide by h(y) and multiply by dx so the y's are with dy and the x's with dx, integrate both sides with one constant, apply the initial condition, and check by substituting back into the equation. The method is the Chain Rule run backward.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "separable",
+          "product",
+          "x+y",
+          "sum",
+          "not separable",
+          "factor"
+        ],
+        "a": "An equation is separable if the right side can be written as (a function of x alone) times (a function of y alone). A sum such as x + y cannot be written that way, so the method does not apply.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "division",
+          "lost",
+          "hide",
+          "constant solution",
+          "zero",
+          "y=0"
+        ],
+        "a": "Dividing by h(y) silently assumes h(y) is not zero. Each y0 with h(y0) = 0 gives a constant solution y = y0 that separation can miss. Solve h(y) = 0 before you divide and list those solutions separately. For dy/dx = y^2, the solution y = 0 is lost."
+      },
+      {
+        "k": [
+          "interval",
+          "valid",
+          "blow",
+          "check",
+          "branch",
+          "square root",
+          "log",
+          "absolute"
+        ],
+        "a": "State each solution with the interval where it is valid; for dy/dx = y^2 with y(0) = 1 the solution 1/(1 - x) lives on x < 1 and blows up as x approaches 1. The sign of the initial value picks the branch of a square root. When you exponentiate ln|y|, the absolute value becomes a plus or minus, absorbed into the constant A."
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "family",
+      "title": "Why Every Antiderivative Needs a Constant",
+      "steps": [
+        {
+          "say": "Suppose the derivative of an unknown function F is two x. The function could be x squared, or x squared plus five, or x squared minus one hundred. Infinitely many functions fit, so what is the most you can honestly say?",
+          "show": "\\( F'(x)=2x \\)"
+        },
+        {
+          "say": "A function F is an antiderivative of f on an interval if F prime of x equals f of x everywhere on that interval. Lesson eight point oh four proved that two functions with equal derivatives on an interval differ by a constant. So if F is one antiderivative, every antiderivative has the form F of x plus C.",
+          "show": "\\[ \\int f(x)\\,dx = F(x)+C \\]"
+        },
+        {
+          "say": "The curves y equals x squared plus C all have the same slope two x at any given x. They are vertical shifts of one another, and the constant C selects one curve from the family.",
+          "show": "\\( y=x^2+C \\): vertical shifts"
+        },
+        {
+          "say": "Every derivative formula you learned becomes an antiderivative formula when read backward. The integral of x to the n is x to the n plus one over n plus one, plus C, as long as n is not negative one.",
+          "show": "\\( \\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\ \\ (n\\neq-1) \\)"
+        },
+        {
+          "say": "The case n equals negative one is different. The integral of one over x is the natural log of the absolute value of x, plus C. The absolute value matters, because log of x is not defined for negative x while one over x is.",
+          "show": "\\( \\displaystyle\\int \\frac1x\\,dx=\\ln|x|+C \\)"
+        },
+        {
+          "say": "The honest test of any antiderivative is always the same: differentiate it. Two students can write different-looking answers and both be right, because they differ by a constant, which is a different value of C.",
+          "show": "always check by differentiating"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "initial",
+      "title": "An Initial Condition Picks One Curve",
+      "steps": [
+        {
+          "say": "An antiderivative family describes infinitely many functions. In applications you usually know one extra fact: the value of the function at one input. That fact is an initial condition, and a derivative equation together with an initial condition is an initial value problem.",
+          "show": "derivative equation + initial condition"
+        },
+        {
+          "say": "Find f with f prime of x equal to three x squared minus four, and f of one equal to five. Step one: the family is x cubed minus four x plus C.",
+          "show": "\\( f(x)=x^3-4x+C \\)"
+        },
+        {
+          "say": "Step two: substitute x equal one and f of one equal five. One minus four plus C equals five, so C is eight.",
+          "show": "\\( 1-4+C=5 \\Rightarrow C=8 \\)"
+        },
+        {
+          "say": "Step three: state the particular solution, x cubed minus four x plus eight, and check both things: the derivative is three x squared minus four, and f of one is five.",
+          "show": "\\( f(x)=x^3-4x+8 \\)"
+        },
+        {
+          "say": "When you know a second derivative, you antidifferentiate twice, which introduces two constants, and you need two conditions. Use the condition on f prime before you integrate again, so each constant is found one at a time.",
+          "show": "two derivatives, two conditions"
+        },
+        {
+          "say": "For f double prime equal six x plus two, with f prime of zero equal one and f of zero equal negative three, the first constant is one, the second is negative three, and f of x is x cubed plus x squared plus x minus three.",
+          "show": "\\( f(x)=x^3+x^2+x-3 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "motion",
+      "title": "Recovering Position from Acceleration",
+      "steps": [
+        {
+          "say": "The most important initial value problems in this course come from motion. In earlier lessons you started from position and differentiated. Now run the chain backward, with one constant at each step.",
+          "show": "\\( a(t)\\ \\xrightarrow{\\ \\int\\ }\\ v(t)\\ \\xrightarrow{\\ \\int\\ }\\ s(t) \\)"
+        },
+        {
+          "say": "Gravity gives an acceleration of negative thirty-two feet per second squared. A ball is thrown upward at sixty-four feet per second from a platform eighty feet high. Integrating once and using the initial velocity gives v of t equals negative thirty-two t plus sixty-four.",
+          "show": "\\( v(t)=-32t+64 \\)"
+        },
+        {
+          "say": "Integrating again and using the initial height gives s of t equals negative sixteen t squared plus sixty-four t plus eighty. That is exactly the formula from Lesson eight point oh two, now derived from the acceleration and two initial conditions instead of being handed to you.",
+          "show": "\\( s(t)=-16t^2+64t+80 \\)"
+        },
+        {
+          "say": "A car travels at twenty-five meters per second when the driver brakes with a constant acceleration of negative ten meters per second squared. Set s of zero equal zero at the moment of braking. Then v of t is negative ten t plus twenty-five, and s of t is negative five t squared plus twenty-five t.",
+          "show": "\\( v(t)=-10t+25,\\ \\ s(t)=-5t^2+25t \\)"
+        },
+        {
+          "say": "The car stops when v of t is zero, at two point five seconds. By then it has traveled thirty-one point two five meters.",
+          "show": "\\( s(2.5)=31.25\\text{ m} \\)"
+        },
+        {
+          "say": "A graphing tool may report the integral of one over x as the log of x, with no constant and no absolute value. That is one antiderivative, not the family. You are the one who knows the answer needs plus C and that an initial condition must fix it.",
+          "show": "a tool returns one antiderivative, not the family"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "antiderivatives, the constant of integration, initial value problems, and recovering velocity and position from acceleration",
+    "quick": [
+      "Why do I need +C?",
+      "How do I use an initial condition?",
+      "How do I get position from acceleration?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "why",
+          "+c",
+          "constant",
+          "family",
+          "mean value"
+        ],
+        "a": "If two functions have equal derivatives on an interval, they differ by a constant (Lesson 8.04). So once you have one antiderivative F, every other one is F(x) + C. The constant is information you do not yet have, and an initial condition supplies it.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "initial",
+          "condition",
+          "particular",
+          "general",
+          "solve",
+          "find c"
+        ],
+        "a": "Find the general antiderivative first, then substitute the given point to solve for C, then state the particular solution and check two things: its derivative and the condition. With a second derivative you integrate twice, so you need two conditions, and you use the one on f' before integrating again.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "position",
+          "velocity",
+          "acceleration",
+          "motion",
+          "braking",
+          "car",
+          "ball"
+        ],
+        "a": "Run the chain backward: integrate a(t) to get v(t) and use v(0) to fix the constant, then integrate v(t) to get s(t) and use s(0) to fix the second constant."
+      },
+      {
+        "k": [
+          "1/x",
+          "ln",
+          "absolute",
+          "power rule",
+          "n+1",
+          "check",
+          "differentiate"
+        ],
+        "a": "The power rule fails for 1/x because it would divide by n + 1 = 0. The answer is ln|x| + C, and the absolute value matters. Always check an antiderivative by differentiating it."
+      }
+    ]
+  }
+}

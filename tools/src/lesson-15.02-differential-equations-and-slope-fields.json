@@ -1,0 +1,143 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "whatis",
+      "title": "What a Differential Equation Is",
+      "steps": [
+        {
+          "say": "A population grows faster the larger it already is, so its growth rate depends on the very thing you are trying to find. An equation that ties an unknown function to its own derivative is called a differential equation.",
+          "show": "an unknown function and its derivative"
+        },
+        {
+          "say": "A solution is a function that makes the equation true for every x in some interval. The order of the equation is the order of the highest derivative that appears. The equation y prime equals two y is first-order.",
+          "show": "\\( y'=2y \\)"
+        },
+        {
+          "say": "To verify a solution you never have to solve anything. Substitute the proposed function and its derivative into the equation, and check that both sides agree.",
+          "show": "substitute, then compare both sides"
+        },
+        {
+          "say": "Take y equals C e to the two x. Its derivative is two C e to the two x, which is two y. So it is a whole family of solutions, the general solution, and an initial condition picks one: if y of zero is three, C is three.",
+          "show": "\\( y=Ce^{2x}\\ \\Rightarrow\\ y'=2y \\)"
+        },
+        {
+          "say": "Verifying is not the same as solving. Passing the test shows a function is a solution, not that it is the only one. And the test must work for every x. The function x squared agrees with y prime equals two y at x equal zero and at x equal one, yet fails at x equal two, where the sides are four and eight.",
+          "show": "\\( y=x^2 \\) fails at \\( x=2 \\): \\( 4\\neq 8 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "field",
+      "title": "Reading a Slope Field",
+      "steps": [
+        {
+          "say": "Suppose a first-order equation has the form d y d x equals f of x and y. You may have no way to solve it. But at any point the equation tells you the slope of a solution curve through that point: plug the coordinates into f.",
+          "show": "\\( \\dfrac{dy}{dx}=f(x,y) \\)"
+        },
+        {
+          "say": "So survey the plane, compute the slope at each point of a grid, and draw a tiny segment of that slope there. The result is a slope field, a map of the slopes of all the solution curves at once.",
+          "show": "slope at each grid point, drawn as a short segment"
+        },
+        {
+          "say": "Take d y d x equals x minus y. At the origin the slope is zero, so the segment is flat. At the point one, zero, the slope is one. At the point zero, two, the slope is negative two, falling steeply.",
+          "show": "\\( (0,0):0\\quad (1,0):1\\quad (0,2):-2 \\)"
+        },
+        {
+          "say": "Everywhere on the line y equals x, the slope x minus y is zero, so every segment there is horizontal. A solution curve simply follows the segments, always staying tangent to the one it passes through.",
+          "show": "\\( y=x \\): all segments horizontal"
+        },
+        {
+          "say": "The field also shows a straight-line solution, y equals x minus one. Its derivative is one, and x minus y is x minus x plus one, which is one. Every other solution approaches it but never touches it. Those long-term facts came from the field, not from a formula.",
+          "show": "\\( y=x-1 \\) is a solution"
+        },
+        {
+          "say": "A slope field shows slopes, not heights, and the segments are not solution curves. A solution curve is what you get by threading a smooth curve through the segments.",
+          "show": "slopes, not heights"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "build",
+      "title": "Build One Yourself",
+      "steps": [
+        {
+          "say": "Slope fields reward the commit-then-check habit: sketch first, think, then compare. Try d y d x equals x plus y, and compute the slope at the nine grid points where x and y are each negative one, zero, or one.",
+          "show": "\\( \\dfrac{dy}{dx}=x+y \\)"
+        },
+        {
+          "say": "The slope at negative one, negative one is negative two. At negative one, one it is zero. At zero, zero it is zero. At one, one it is two.",
+          "show": "\\( (-1,-1):-2\\quad (-1,1):0\\quad (0,0):0\\quad (1,1):2 \\)"
+        },
+        {
+          "say": "The segments are horizontal exactly where x plus y is zero, the line y equals negative x. And a straight-line solution y equals m x plus b forces m equal negative one and b equal negative one.",
+          "show": "\\( y=-x-1 \\)"
+        },
+        {
+          "say": "Check it: y prime is negative one, and x plus y is x minus x minus one, which is negative one. Solutions above that line curve upward without bound, and solutions below it curve downward.",
+          "show": "\\( y'=-1=x+y \\)"
+        },
+        {
+          "say": "Software can draw a slope field in a second. It will plot whatever equation you type, including one you typed wrong, so you are the one who asks whether the picture makes sense. Use the tool to check your reading, not to substitute for it.",
+          "show": "check the picture against slopes you computed by hand"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "differential equations, verifying solutions, and reading and building slope fields",
+    "quick": [
+      "What is a differential equation?",
+      "How do I verify a solution?",
+      "How do I read a slope field?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "what",
+          "differential equation",
+          "order",
+          "solution",
+          "general",
+          "particular"
+        ],
+        "a": "A differential equation involves an unknown function and one or more of its derivatives. A solution is a function that makes it true for every x in an interval, and the order is the order of the highest derivative. The general solution carries a constant (or two, for second order); an initial condition picks one particular solution.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "verify",
+          "check",
+          "substitute",
+          "is it a solution",
+          "test"
+        ],
+        "a": "Never solve to verify. Substitute the proposed function and its derivatives into the equation and check that both sides agree for every x, symbolically, not just at a couple of numbers. Passing shows it is a solution, not that it is the only one.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "slope field",
+          "direction field",
+          "segments",
+          "grid",
+          "read",
+          "horizontal",
+          "match"
+        ],
+        "a": "At each grid point, plug the coordinates into f(x, y) to get the slope and draw a short segment of that slope. Solution curves follow the segments. To match an equation to a field, look for where the segments are horizontal and whether the slope depends only on x or only on y."
+      },
+      {
+        "k": [
+          "height",
+          "cross",
+          "curve",
+          "isocline"
+        ],
+        "a": "A slope field shows slopes, not heights, and the segments are not solution curves. A solution curve is a smooth curve threaded through the segments; for the equations in this course two different solution curves never cross."
+      }
+    ]
+  }
+}

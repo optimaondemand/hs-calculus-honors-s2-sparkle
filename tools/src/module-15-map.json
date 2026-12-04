@@ -1,0 +1,53 @@
+{
+  "files": {
+    "15.01": "lesson-15.01-antiderivatives-and-initial-conditions",
+    "15.02": "lesson-15.02-differential-equations-and-slope-fields",
+    "15.03": "lesson-15.03-separable-differential-equations",
+    "15.04": "lesson-15.04-exponential-growth-and-decay"
+  },
+  "ask": {
+    "scope": "this module: antiderivatives, differential equations, slope fields, separable equations, and growth and decay",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview",
+          "weeks"
+        ],
+        "a": "Module 15 runs two weeks: antiderivatives, initial conditions, and slope fields in Week 31 (Lessons 15.01 and 15.02), and separable equations and exponential growth and decay in Week 32 (Lessons 15.03 and 15.04). You learn to recover a function from information about how it changes.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 31 and Week 32 problem sets and quizzes, the Module 15 discussion (a post plus one reply), and the Module 15 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "check",
+          "substitute",
+          "divide",
+          "zero",
+          "model",
+          "assume"
+        ],
+        "a": "Every answer here can be checked, and the checking is part of the work: differentiate an antiderivative, substitute a solution back into its equation and test the initial condition. When you separate variables, ask whether you divided by something that could be zero. When you use a growth or decay model, say what it assumes and where it stops being reliable."
+      }
+    ]
+  }
+}

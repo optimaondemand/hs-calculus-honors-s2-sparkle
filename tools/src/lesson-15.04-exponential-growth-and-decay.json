@@ -1,0 +1,148 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "ky",
+      "title": "The Equation dy/dt = ky",
+      "steps": [
+        {
+          "say": "What do populations, radioactive atoms, and a savings account have in common? All three change at a rate proportional to how much of them there is.",
+          "show": "\\( \\dfrac{dy}{dt}=ky \\)"
+        },
+        {
+          "say": "This is separable. Separate: d y over y equals k d t. Integrate: the natural log of the absolute value of y equals k t plus C. Exponentiate, and y equals A e to the k t. At t equal zero, A is the starting amount, y zero.",
+          "show": "\\( y=y_0e^{kt} \\)"
+        },
+        {
+          "say": "If k is positive, the quantity grows exponentially. If k is negative, it decays exponentially. Check it: the derivative of y zero e to the k t is k times y.",
+          "show": "\\( k>0 \\) growth, \\( k\\lt 0 \\) decay"
+        },
+        {
+          "say": "Lesson seven point oh three showed that e to the k t satisfies the equation. Today's derivation shows that nothing else does.",
+          "show": "the logic runs in both directions"
+        },
+        {
+          "say": "With base e, the constant k is exactly the relative rate of change: one over y times d y d t equals k. If k is zero point oh three, the quantity changes at three percent of its current value per unit time, at every instant.",
+          "show": "\\( \\dfrac{1}{y}\\dfrac{dy}{dt}=k \\)"
+        },
+        {
+          "say": "The doubling time comes from e to the k T equals two, so T is the natural log of two over k. It does not depend on the starting amount: a culture of one thousand and a culture of one million double in the same time.",
+          "show": "\\( T=\\dfrac{\\ln 2}{k} \\)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "slug": "doubling",
+      "title": "Doubling Time in Action",
+      "steps": [
+        {
+          "say": "A bacterial culture starts at one thousand cells and doubles every three hours. Set y equals one thousand e to the k t.",
+          "show": "\\( y=1000e^{kt} \\)"
+        },
+        {
+          "say": "Doubling at t equal three gives two thousand equals one thousand e to the three k. So e to the three k is two, and k is the natural log of two over three, about zero point two three one per hour.",
+          "show": "\\( k=\\dfrac{\\ln 2}{3}\\approx0.231 \\)"
+        },
+        {
+          "say": "So y of t equals one thousand times two to the t over three. At t equal ten, the culture has about ten thousand seventy-nine cells.",
+          "show": "\\( y(10)\\approx10{,}079 \\)"
+        },
+        {
+          "say": "The pattern: every equal time step of three hours multiplies the population by the same factor, two. One thousand, two thousand, four thousand, eight thousand, sixteen thousand.",
+          "show": "1000, 2000, 4000, 8000, 16000"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "decay",
+      "title": "Decay, Data, and the Limits of the Model",
+      "steps": [
+        {
+          "say": "Carbon fourteen has a half-life of fifty-seven hundred thirty years. Half-life gives one half equals e to the fifty-seven thirty k, so k is negative natural log of two over fifty-seven thirty.",
+          "show": "\\( k=-\\dfrac{\\ln 2}{5730}\\approx-1.21\\times10^{-4} \\)"
+        },
+        {
+          "say": "After ten thousand years, the fraction remaining is e to the ten thousand k, about zero point two nine eight, or twenty-nine point eight percent.",
+          "show": "\\( e^{10000k}\\approx0.298 \\)"
+        },
+        {
+          "say": "A bone that retains thirty percent of its carbon fourteen has an age that solves zero point three equals e to the k t. That is roughly ninety-nine fifty years. Notice what that is: a model-based estimate, resting on the assumption that the decay rate has been constant and that the starting level is known.",
+          "show": "\\( t\\approx9950 \\) years: a model-based estimate"
+        },
+        {
+          "say": "To fit the model to data, take a population of four hundred at time zero and five hundred twenty at two years. Then e to the two k is one point three, and k is about zero point one three one two per year. Two data points fixed the two unknowns.",
+          "show": "\\( k=\\dfrac{\\ln 1.3}{2}\\approx0.1312 \\)"
+        },
+        {
+          "say": "Do not confuse k with a yearly percentage. Three percent compounded once a year multiplies by one point oh three each year, which means k is the natural log of one point oh three, about zero point oh two nine five six, not zero point oh three. K equal zero point oh three means three percent continuously.",
+          "show": "\\( k=\\ln1.03\\approx0.02956\\ne0.03 \\)"
+        },
+        {
+          "say": "Where does the model stop being true? A culture that doubles every three hours would, after ten days, exceed any physical container. No real population grows exponentially forever. A good mathematician states the model, solves it exactly, and then says honestly where it can no longer be trusted.",
+          "show": "state the model, solve it, name its limits"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "exponential growth and decay, doubling time, half-life, fitting the model to data, and where the model stops being true",
+    "quick": [
+      "Where does y = y0 e^(kt) come from?",
+      "How do I find doubling time or half-life?",
+      "When does the model fail?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "derive",
+          "where",
+          "come from",
+          "dy/dt",
+          "ky",
+          "solution",
+          "formula"
+        ],
+        "a": "dy/dt = ky is separable: dy/y = k dt, so ln|y| = kt + C and y = A e^(kt). At t = 0, A = y0. If k > 0 the quantity grows; if k < 0 it decays. Check: the derivative of y0 e^(kt) is k y.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "doubling",
+          "half-life",
+          "half life",
+          "find k",
+          "data",
+          "two points",
+          "fit"
+        ],
+        "a": "Doubling time T comes from e^(kT) = 2, so T = ln 2 / k; half-life comes from e^(kT) = 1/2, so T = ln 2 / |k|. Neither depends on the starting amount. To fit the model, two data points fix y0 and k; everything else is prediction.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "percent",
+          "3%",
+          "continuous",
+          "compound",
+          "relative rate"
+        ],
+        "a": "k is the relative rate of change, (1/y) dy/dt, meaning continuous growth. A 3% yearly rate compounded once a year multiplies by 1.03, which corresponds to k = ln 1.03, about 0.02956, not 0.03."
+      },
+      {
+        "k": [
+          "fail",
+          "limit",
+          "assume",
+          "assumption",
+          "trust",
+          "carbon",
+          "realistic",
+          "forever"
+        ],
+        "a": "The model assumes the rate is always proportional to the amount. Real populations meet limits on food and space, so exponential growth fits the early stage of growth or undisturbed radioactive decay, and a carbon-14 age is a model-based estimate that assumes a constant decay rate and a known starting level."
+      }
+    ]
+  }
+}
