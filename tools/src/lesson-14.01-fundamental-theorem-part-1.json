@@ -1,0 +1,163 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "accumulate",
+      "title": "Letting the Endpoint Move",
+      "steps": [
+        {
+          "say": "A tank fills at a changing rate. Last module the definite integral gave you the area up to one fixed endpoint. Now let the endpoint move. Fix a starting point a, and for each x let F of x be the signed area under f from a out to x.",
+          "show": "\\( F(x)=\\int_a^{x} f(t)\\,dt \\)"
+        },
+        {
+          "say": "This is an accumulation function. For each input x it reports how much has piled up so far. The letter t is a dummy variable: it is the variable the integral runs through, and it disappears when the integral is finished, so x is free to be the upper limit.",
+          "show": "\\( t \\) is a dummy variable"
+        },
+        {
+          "say": "Use the graph with a equal to zero. From zero to two the region is a trapezoid with parallel sides one and three and width two, so F of two is four. From two to four it is a two by three rectangle, so F of four is ten. From four to six it is a triangle of base two and height three, so F of six is thirteen.",
+          "show": "\\( F(2)=4,\\; F(4)=10,\\; F(6)=13 \\)"
+        },
+        {
+          "say": "Look at how F behaves, not just its values. Between t equal two and four the graph sits at height three, and F climbs by three for each unit step. Between four and six, f is positive but shrinking, so F still climbs, but more and more slowly.",
+          "show": "F climbs by the height of \\( f \\)"
+        },
+        {
+          "say": "On the interval zero to two, f of t is one plus t, and a direct computation gives F of x equal to x plus x squared over two. Differentiate: one plus x. The derivative of the accumulated area is the height of the graph. That is not an accident of this one example.",
+          "show": "\\( F'(x)=1+x=f(x) \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "theorem",
+      "title": "The Fundamental Theorem, Part 1",
+      "steps": [
+        {
+          "say": "This is one of the great theorems of mathematics, and it is called, without exaggeration, the Fundamental Theorem of Calculus. Part 1 is the statement we have just noticed.",
+          "show": "Part 1"
+        },
+        {
+          "say": "Suppose f is continuous on the closed interval a to b, and define F of x as the integral of f of t from a to x. Then F is continuous, differentiable on the open interval, and F prime of x equals f of x.",
+          "show": "\\( F'(x)=f(x) \\)"
+        },
+        {
+          "say": "In words: accumulating and then differentiating gets you back where you started. Differentiation undoes integration, which is why slope and area, two ideas that began as separate problems, are the same subject.",
+          "show": "\\( \\dfrac{d}{dx}\\int_a^x f(t)\\,dt=f(x) \\)"
+        },
+        {
+          "say": "Why is it true? The difference quotient of F is one over h times the integral of f from x to x plus h, because the integral to x plus h minus the integral to x is the integral over the sliver. Since f is continuous there, the Extreme Value Theorem gives a smallest value m h and a largest value M h on the sliver.",
+          "show": "\\( \\dfrac{F(x+h)-F(x)}{h}=\\dfrac1h\\int_x^{x+h} f(t)\\,dt \\)"
+        },
+        {
+          "say": "The sliver's area is trapped between a rectangle of height m h and one of height M h, both of width h. Divide by h and the difference quotient is trapped between m h and M h.",
+          "show": "\\( m_h\\le\\dfrac{F(x+h)-F(x)}{h}\\le M_h \\)"
+        },
+        {
+          "say": "Now let h shrink to zero. The sliver collapses to the single point x, and since f is continuous at x, both m h and M h are squeezed to f of x. By the Squeeze Theorem the difference quotient has limit f of x. Notice exactly where continuity was used: it forces m h and M h to close in on f of x.",
+          "show": "continuity squeezes \\( m_h, M_h \\to f(x) \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "chain",
+      "title": "Differentiating an Integral",
+      "steps": [
+        {
+          "say": "Part 1 lets you differentiate a function defined by an integral, even when you cannot find a formula for the integral. The integral of the square root of one plus t cubed, from one to x, has no tidy closed form, yet the theorem says at once that its derivative is the square root of one plus x cubed. At x equal two that is three.",
+          "show": "\\( F'(x)=\\sqrt{1+x^3},\\; F'(2)=3 \\)"
+        },
+        {
+          "say": "Often the upper limit is not plain x but a function of x. Then you have a composition: the outer function is the integral up to u, and the inner function is u equal g of x. Differentiate by the Chain Rule.",
+          "show": "\\( \\dfrac{d}{dx}\\int_a^{g(x)} f(t)\\,dt=f(g(x))\\,g'(x) \\)"
+        },
+        {
+          "say": "Example one. The derivative of the integral of cosine t from zero to x squared is cosine of x squared, times two x. Swap t for the upper limit, then multiply by the derivative of the upper limit.",
+          "show": "\\( \\cos(x^2)\\cdot 2x \\)"
+        },
+        {
+          "say": "Example two, a variable lower limit. Reversing the limits flips the sign of an integral, so the derivative of the integral of t squared from x to five is negative x squared.",
+          "show": "\\( \\dfrac{d}{dx}\\int_x^5 t^2\\,dt=-x^2 \\)"
+        },
+        {
+          "say": "Try one yourself first: G of x is the integral of natural log t from one to x cubed. The upper limit is x cubed, with derivative three x squared, so G prime of x is the log of x cubed times three x squared, which is nine x squared log x. At x equal two, that is thirty-six log two, about twenty-four point nine five.",
+          "show": "\\( G'(x)=9x^2\\ln x \\)"
+        },
+        {
+          "say": "Two slips to avoid. Forgetting the Chain Rule factor when the upper limit is not plain x. And writing the answer in terms of t. The derivative of an integral from a to g of x is a function of x only; t never survives.",
+          "show": "no \\( t \\) in the answer"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "accumulation functions, the Fundamental Theorem of Calculus Part 1, and differentiating an integral with a variable limit",
+    "quick": [
+      "What is an accumulation function?",
+      "What does Part 1 say?",
+      "When do I need the Chain Rule?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "accumulation",
+          "accumulate",
+          "dummy",
+          "what is",
+          "f(x)=",
+          "moving"
+        ],
+        "a": "An accumulation function is F(x) = integral from a to x of f(t) dt: the signed area from a out to x. For each x it reports how much has piled up so far. The letter t is a dummy variable that disappears when the integral is finished, which frees x to be the upper limit.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "part 1",
+          "theorem",
+          "statement",
+          "says",
+          "fundamental",
+          "f prime",
+          "f'"
+        ],
+        "a": "FTC Part 1: if f is continuous on [a, b] and F(x) = integral from a to x of f(t) dt, then F is continuous on [a, b], differentiable on (a, b), and F'(x) = f(x). Accumulating and then differentiating gets you back where you started.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "chain",
+          "upper limit",
+          "g(x)",
+          "x^2",
+          "variable limit",
+          "factor"
+        ],
+        "a": "If the upper limit is g(x), then d/dx of the integral from a to g(x) of f(t) dt is f(g(x)) times g'(x). Swap t for the upper limit, then multiply by the derivative of the upper limit. A variable lower limit works by reversing the limits first, which flips the sign.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "hypothesis",
+          "continuous",
+          "jump",
+          "step",
+          "corner",
+          "fine print"
+        ],
+        "a": "The theorem asks that f be continuous. For the step function f(t) = 0 for t < 1 and 1 for t >= 1, the accumulation function from 0 is F(x) = 0 for x <= 1 and x - 1 for x >= 1. F is continuous but has a corner at x = 1, so F'(1) does not exist. At the jump the theorem makes no promise."
+      },
+      {
+        "k": [
+          "graph",
+          "increasing",
+          "decreasing",
+          "concave",
+          "maximum",
+          "minimum",
+          "read"
+        ],
+        "a": "Since F' = f: F increases where f > 0 and decreases where f < 0; F has a local max where f changes from positive to negative and a local min where it changes from negative to positive; and since F'' = f', F is concave up where f is increasing and concave down where f is decreasing."
+      }
+    ]
+  }
+}

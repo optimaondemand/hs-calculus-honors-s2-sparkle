@@ -1,0 +1,52 @@
+{
+  "files": {
+    "14.01": "lesson-14.01-fundamental-theorem-part-1",
+    "14.02": "lesson-14.02-fundamental-theorem-part-2",
+    "14.03": "lesson-14.03-net-change-and-analyzing-graphs",
+    "14.04": "lesson-14.04-integration-by-substitution"
+  },
+  "ask": {
+    "scope": "this module: the Fundamental Theorem of Calculus, net change, and integration by substitution",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview",
+          "weeks"
+        ],
+        "a": "Module 14 runs two weeks: the two parts of the Fundamental Theorem in Week 29 (Lessons 14.01 and 14.02) and net change and substitution in Week 30 (Lessons 14.03 and 14.04). Slope and area, the two great ideas of the course, become one idea seen from two sides.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 29 and Week 30 problem sets and quizzes, the Module 14 discussion (a post plus one reply), and the Module 14 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "continuous",
+          "check",
+          "conditions",
+          "limits",
+          "hypothesis"
+        ],
+        "a": "Before you integrate, ask what is being accumulated and whether the integrand is continuous on the whole interval. Check each answer a second way when you can: differentiate an antiderivative, or compare with a rough area estimate. Remember that the limits must change when the variable does."
+      }
+    ]
+  }
+}

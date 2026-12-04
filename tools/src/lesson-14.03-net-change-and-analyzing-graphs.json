@@ -1,0 +1,157 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "netchange",
+      "title": "The Net Change Theorem",
+      "steps": [
+        {
+          "say": "If you know how fast something is changing, how much has it changed? Read the second half of the Fundamental Theorem with a different eye. Suppose F is some quantity, a volume, a position, a population, and F prime is how fast it is changing. Then the integral of a rate is the total change.",
+          "show": "\\( \\displaystyle\\int_a^b F'(x)\\,dx=F(b)-F(a) \\)"
+        },
+        {
+          "say": "Rearranged, the final amount is the starting amount plus the net change. Whenever a problem hands you a rate and asks for a total, an integral is waiting.",
+          "show": "final = starting + net change"
+        },
+        {
+          "say": "The reservoir. The volume changes at twelve minus two t thousand liters per hour for the first eight hours. An antiderivative is twelve t minus t squared. The integral from zero to eight is ninety-six minus sixty-four, which is thirty-two thousand liters of change.",
+          "show": "\\( \\bigl[12t-t^2\\bigr]_0^8=32 \\)"
+        },
+        {
+          "say": "The reservoir held fifty thousand liters at the start, so the volume at hour eight is fifty plus thirty-two, eighty-two thousand liters.",
+          "show": "\\( V(8)=50+32=82 \\)"
+        },
+        {
+          "say": "Predict first: is the volume still rising at hour eight? The rate is positive before hour six and negative after, so the volume rises until hour six, to eighty-six, and then falls back to eighty-two. Over zero to six the change is thirty-six; over six to eight it is negative four; together, thirty-two.",
+          "show": "\\( 36+(-4)=32 \\)"
+        },
+        {
+          "say": "A common mistake. The integral of a rate gives the change, not the amount. If the problem asks for the volume at hour eight, finishing at thirty-two is a mistake. You still have to add the starting amount. Read the units and the question on your last line.",
+          "show": "change \\( \\ne \\) amount"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "distance",
+      "title": "Displacement and Total Distance",
+      "steps": [
+        {
+          "say": "Velocity is the rate of change of position, so the Net Change Theorem applies to motion immediately. The integral of velocity is displacement: net change in position, with motion in the positive direction counted positive and motion in the negative direction counted negative.",
+          "show": "\\( \\displaystyle\\int_a^b v\\,dt=s(b)-s(a) \\)"
+        },
+        {
+          "say": "A particle that walks three meters east and three meters back west has displacement zero. Total distance traveled counts every meter walked, no matter which way. For total distance you integrate the speed, the absolute value of v.",
+          "show": "\\( \\displaystyle\\int_a^b |v(t)|\\,dt \\)"
+        },
+        {
+          "say": "In practice you do not integrate the absolute value in one step. You find where v changes sign, split the interval there, and integrate each piece with the right sign.",
+          "show": "sign chart, then split"
+        },
+        {
+          "say": "A particle with velocity t squared minus four t plus three on zero to four. Factor: t minus one, times t minus three. So v is positive on zero to one, negative on one to three, and positive on three to four. The particle turns around at t equal one and t equal three.",
+          "show": "\\( v=(t-1)(t-3) \\)"
+        },
+        {
+          "say": "An antiderivative is t cubed over three, minus two t squared, plus three t. Its values at zero, one, three and four are zero, four thirds, zero, and four thirds. The displacement is S of four minus S of zero: four thirds meters.",
+          "show": "\\( S(0),S(1),S(3),S(4)=0,\\tfrac43,0,\\tfrac43 \\)"
+        },
+        {
+          "say": "For total distance, flip the sign on the piece where v is negative: four thirds, plus four thirds, plus four thirds, which is four meters. The particle ends only four thirds meters from where it started, yet it has traveled four. Words like displacement, net change and final position mean the plain integral; total distance and how far did it travel mean the integral of the absolute value.",
+          "show": "displacement \\( \\tfrac43 \\); distance \\( 4 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "readg",
+      "title": "Reading an Accumulation Function from a Graph",
+      "steps": [
+        {
+          "say": "The same ideas run in the opposite direction too. If g of x is the integral of f from zero to x, then g prime equals f. That one fact lets you read the shape of g straight off the graph of f, without ever finding a formula for g.",
+          "show": "\\( g'=f,\\; g''=f' \\)"
+        },
+        {
+          "say": "The rules, with a change of names. g increases where f is positive and decreases where f is negative. g has a local maximum where f crosses from positive to negative, and a local minimum where f crosses from negative to positive.",
+          "show": "sign of \\( f \\) tells direction of \\( g \\)"
+        },
+        {
+          "say": "g is concave up where f is increasing and concave down where f is decreasing, since g double prime is f prime. And g of zero is zero; the value of g of x is the signed area between the graph of f and the t axis from zero to x.",
+          "show": "\\( g(0)=0 \\)"
+        },
+        {
+          "say": "The example. f is a line from zero comma two down to four comma negative two, flat at negative two from four to six, then a line rising to eight comma zero. f is positive on zero to two and negative after, so g rises until x equal two and falls after: x equal two is the absolute maximum of g.",
+          "show": "maximum of \\( g \\) at \\( x=2 \\)"
+        },
+        {
+          "say": "g is concave down on zero to four, a straight line of slope negative two on four to six, and concave up on six to eight. The values are signed areas: g of two is two, g of four is zero, g of six is negative four, g of eight is negative six.",
+          "show": "\\( g(2)=2,\\; g(4)=0,\\; g(6)=-4,\\; g(8)=-6 \\)"
+        },
+        {
+          "say": "Commit first: estimate g of three, five and seven using areas. They come to three halves, negative two, and negative eleven halves. A graphing tool can draw g in a second. Use that second as a check, after you have predicted where g rises, falls, peaks and bends from the graph of f alone.",
+          "show": "\\( g(3)=\\tfrac32,\\; g(5)=-2,\\; g(7)=-\\tfrac{11}2 \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the Net Change Theorem, displacement versus total distance, and reading an accumulation function from the graph of its derivative",
+    "quick": [
+      "What is net change?",
+      "Displacement or distance?",
+      "How do I read g from f?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "net change",
+          "rate",
+          "total",
+          "amount",
+          "initial",
+          "starting",
+          "final"
+        ],
+        "a": "Net Change Theorem: if F' is continuous on [a, b], the integral from a to b of F'(x) dx equals F(b) - F(a). The integral of a rate is the total change, and final amount = starting amount + net change. Finishing at the change when the problem asks for the amount is a common mistake.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "displacement",
+          "distance",
+          "velocity",
+          "speed",
+          "sign chart",
+          "absolute",
+          "odometer"
+        ],
+        "a": "Displacement is the integral of v (net change in position). Total distance is the integral of |v|: find where v changes sign, split there, and integrate each piece with the right sign. For v = t^2 - 4t + 3 on [0, 4], displacement is 4/3 m and total distance is 4 m.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "read",
+          "graph",
+          "g",
+          "increasing",
+          "concave",
+          "maximum",
+          "minimum",
+          "accumulation"
+        ],
+        "a": "If g(x) = integral from 0 to x of f(t) dt, then g' = f and g'' = f'. g increases where f > 0 and decreases where f < 0; it has a local max where f goes positive to negative and a local min where f goes negative to positive; it is concave up where f is increasing and concave down where f is decreasing. g(x) is the signed area from 0 to x.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "reservoir",
+          "volume",
+          "example",
+          "82",
+          "32"
+        ],
+        "a": "The reservoir: V'(t) = 12 - 2t. The integral from 0 to 8 is [12t - t^2] from 0 to 8 = 32, so the volume rises by 32 thousand liters; with 50 thousand at t = 0, V(8) = 82. The rate is positive until t = 6 and negative after, so V peaks at 86 at hour 6."
+      }
+    ]
+  }
+}

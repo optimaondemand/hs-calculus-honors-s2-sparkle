@@ -1,0 +1,151 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "chainback",
+      "title": "Running the Chain Rule Backward",
+      "steps": [
+        {
+          "say": "Every derivative rule is an integration rule read backward. You want an antiderivative of two x times x squared plus one to the fifth. Expanding is possible but long. Is there something about this expression that makes the job shorter?",
+          "show": "\\( \\displaystyle\\int 2x\\,(x^2+1)^5\\,dx \\)"
+        },
+        {
+          "say": "Recall the Chain Rule: the derivative of F of g of x is F prime of g of x, times g prime of x. Read it backward. If you see an integrand of the form f of g of x times g prime of x, its antiderivative is F of g of x. That is the whole idea of integration by substitution.",
+          "show": "\\( \\displaystyle\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du \\)"
+        },
+        {
+          "say": "Take u equal x squared plus one, the inside of the power. Then du is two x dx, exactly the rest of the integrand. The integral becomes u to the fifth du, which is u to the sixth over six, plus C. Put x squared plus one back for u.",
+          "show": "\\( \\dfrac{(x^2+1)^6}{6}+C \\)"
+        },
+        {
+          "say": "Check by differentiating: six times x squared plus one to the fifth, times two x, over six, which is two x times x squared plus one to the fifth. An antiderivative is the one thing in calculus you can verify completely.",
+          "show": "always check by differentiating"
+        },
+        {
+          "say": "A constant factor is missing: the integral of x squared times the square root of x cubed plus five. Take u equal x cubed plus five, so du is three x squared dx. The integrand has x squared dx but not three. A constant can always be repaired: x squared dx is one third du. The answer is two ninths times x cubed plus five to the three halves, plus C.",
+          "show": "\\( \\tfrac29\\,(x^3+5)^{3/2}+C \\)"
+        },
+        {
+          "say": "Predict first: what substitution handles sine x cosine squared x? Take u equal cosine x, so du is negative sine x dx. The sign from du is where students slip; the derivative check catches it. The answer is negative cosine cubed over three, plus C.",
+          "show": "\\( -\\dfrac{\\cos^3x}{3}+C \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "limits",
+      "title": "Substitution with Definite Integrals",
+      "steps": [
+        {
+          "say": "For a definite integral you have two honest options, and you must not mix them. Option one: find the antiderivative in x, return to x, then plug in the original limits. Option two: change the limits to u values, and never go back to x.",
+          "show": "two options; do not mix them"
+        },
+        {
+          "say": "The rule for changing the limits: the new limits are u equal g of a at the bottom and u equal g of b at the top, even when g of b is less than g of a.",
+          "show": "\\( \\displaystyle\\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)} f(u)\\,du \\)"
+        },
+        {
+          "say": "Example three. The integral from zero to one of two x times x squared plus one cubed. Let u equal x squared plus one. When x is zero, u is one; when x is one, u is two. The integral becomes u cubed from one to two: sixteen minus one, over four, which is fifteen fourths.",
+          "show": "\\( \\displaystyle\\int_1^2 u^3\\,du=\\dfrac{15}{4} \\)"
+        },
+        {
+          "say": "Example four, limits that run backward. Sine x cosine squared x from zero to pi over two. Let u equal cosine x. At x equal zero, u is one; at pi over two, u is zero. The new lower limit is bigger than the new upper limit. That is fine: flipping the limits absorbs the minus sign from du. The answer is one third.",
+          "show": "\\( -\\displaystyle\\int_1^0 u^2\\,du=\\tfrac13 \\)"
+        },
+        {
+          "say": "The classic error is a hybrid: substituting u but keeping the old limits. In Example three, writing the integral from zero to one of u cubed gives one fourth, not fifteen fourths. A good habit: write x equals or u equals next to each limit while you convert.",
+          "show": "wrong: \\( \\tfrac14 \\); right: \\( \\tfrac{15}{4} \\)"
+        },
+        {
+          "say": "Example five, when you must solve for x. The integral from one to five of x times root of x minus one. Let u equal x minus one, so x is u plus one, and the limits are zero and four. Expand, integrate, and the value is two hundred seventy-two fifteenths.",
+          "show": "\\( \\displaystyle\\int_0^4(u+1)u^{1/2}\\,du=\\tfrac{272}{15} \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "edge",
+      "title": "When Substitution Applies, and When It Does Not",
+      "steps": [
+        {
+          "say": "Substitution is the most powerful single technique in this course, and it deserves an honest account of where it stops. It works when the integrand contains a function of g of x multiplied by g prime of x, up to a constant factor. It does not work just because a composite function is present.",
+          "show": "\\( f(g(x))\\cdot g'(x) \\), up to a constant"
+        },
+        {
+          "say": "Try the integral of x squared plus one to the fifth, the same integrand as before but without the two x. If you set u equal x squared plus one, then du is two x dx, and there is no x in the integrand to supply it. You cannot repair a missing variable factor; only a missing constant can be fixed.",
+          "show": "variable factor missing: cannot repair"
+        },
+        {
+          "say": "The tempting mistake is to claim the answer is x squared plus one to the sixth over six. Differentiate it and the Chain Rule gives two x times x squared plus one to the fifth, not x squared plus one to the fifth. The check fails, which is exactly what the check is for.",
+          "show": "the derivative check fails"
+        },
+        {
+          "say": "For others, such as the integral of e to the x squared, no amount of cleverness with the methods of this course will produce a formula. That function does have an antiderivative, because e to the x squared is continuous and the Fundamental Theorem guarantees it, but it is not one you can write with the functions you know.",
+          "show": "\\( \\displaystyle\\int e^{x^2}\\,dx \\) exists, but no formula"
+        },
+        {
+          "say": "Being able to say that clearly, instead of forcing a wrong answer, is part of mathematical honesty. Before choosing u, ask: where is the inside function, and is its derivative, up to a constant, sitting in the integrand?",
+          "show": "check before you choose \\( u \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "integration by substitution, changing limits, and when substitution does not apply",
+    "quick": [
+      "How do I choose u?",
+      "Do I change the limits?",
+      "When does it not work?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "choose",
+          "u",
+          "inside",
+          "pattern",
+          "chain rule",
+          "du",
+          "how"
+        ],
+        "a": "Look for an inside function g(x) whose derivative g'(x) (up to a constant) is also in the integrand. Set u = g(x), du = g'(x) dx, replace everything in x by u and du, integrate, then put g(x) back in for u. Check by differentiating.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "limits",
+          "definite",
+          "new limits",
+          "hybrid",
+          "old limits",
+          "bounds"
+        ],
+        "a": "Two honest options, never mixed: (1) find the antiderivative in x, return to x, and use the original limits; or (2) change the limits to u = g(a) and u = g(b) and never go back to x. The classic error is substituting u but keeping the old x limits. The new limits may run backward (g(b) < g(a)); that is fine.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "does not",
+          "not apply",
+          "missing",
+          "variable factor",
+          "constant factor",
+          "e^(x^2)",
+          "no formula",
+          "elementary"
+        ],
+        "a": "A missing constant factor can be repaired; a missing variable factor cannot. For the integral of (x^2 + 1)^5 dx there is no x to supply du = 2x dx, so you expand instead. The integral of e^(x^2) dx has an antiderivative (FTC Part 1 guarantees it) but none you can write with the functions of this course."
+      },
+      {
+        "k": [
+          "check",
+          "differentiate",
+          "verify",
+          "sign",
+          "cos"
+        ],
+        "a": "Always check an antiderivative by differentiating it: the derivative must return the integrand exactly. The sign from du = -sin x dx is a common slip, and the derivative check catches it."
+      }
+    ]
+  }
+}

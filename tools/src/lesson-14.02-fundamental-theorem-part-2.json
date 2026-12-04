@@ -1,0 +1,163 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "evaluate",
+      "title": "From Accumulation to Evaluation",
+      "steps": [
+        {
+          "say": "In Module thirteen you needed a page of sigma notation and a limit to find that the area under x squared from zero to three is nine. Part 1 has handed you a shortcut. How short can it get?",
+          "show": "\\( \\displaystyle\\int_0^3 x^2\\,dx=\\;? \\)"
+        },
+        {
+          "say": "Part 1 said that differentiating an accumulation function returns the integrand. That means the accumulation function is an antiderivative of f. So to compute a definite integral you need only find any antiderivative. Any one will do, because two functions with the same derivative on an interval differ by a constant.",
+          "show": "equal derivatives differ by a constant"
+        },
+        {
+          "say": "Part 2. Suppose f is continuous on a to b, and F is any antiderivative of f. Then the integral of f from a to b is F of b minus F of a.",
+          "show": "\\( \\displaystyle\\int_a^b f(x)\\,dx=F(b)-F(a) \\)"
+        },
+        {
+          "say": "Why is it true? Let G of x be the accumulation function. By Part 1, G is an antiderivative of f. So F and G have the same derivative, and F equals G plus a constant C. Then F of b minus F of a is G of b plus C, minus G of a plus C, and the constant cancels.",
+          "show": "\\( F(b)-F(a)=G(b)-G(a)=\\int_a^b f \\)"
+        },
+        {
+          "say": "That is why, when evaluating a definite integral, you do not write plus C: any antiderivative works, and they all give the same answer. Part 1 says integrate, then differentiate, and you return to the start. Part 2 says differentiate, then integrate, and you return too. Together: inverse processes.",
+          "show": "no \\( +C \\) in a definite integral"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "toolkit",
+      "title": "A Toolkit of Antiderivatives",
+      "steps": [
+        {
+          "say": "To use Part 2 you must be able to reverse derivatives. Every derivative formula you learned in Modules five through seven can be read backward. The Power Rule run backward: an antiderivative of x to the n is x to the n plus one, over n plus one, as long as n is not negative one.",
+          "show": "\\( x^n \\to \\dfrac{x^{n+1}}{n+1},\\; n\\ne-1 \\)"
+        },
+        {
+          "say": "One over x has antiderivative the natural log of the absolute value of x. E to the x is its own antiderivative. Cosine goes to sine, and sine goes to negative cosine.",
+          "show": "\\( \\tfrac1x\\to\\ln|x|,\\; e^x\\to e^x,\\; \\cos x\\to\\sin x,\\; \\sin x\\to-\\cos x \\)"
+        },
+        {
+          "say": "Secant squared goes to tangent. Secant tangent goes to secant. Cosecant squared goes to negative cotangent. And the two inverse trigonometric derivatives from Lesson six point oh four read backward: one over the square root of one minus x squared goes to arcsine, and one over one plus x squared goes to arctangent.",
+          "show": "\\( \\sec^2x\\to\\tan x,\\; \\tfrac1{1+x^2}\\to\\arctan x \\)"
+        },
+        {
+          "say": "Example one. The integral of x squared from zero to three is x cubed over three, from zero to three: twenty-seven thirds minus zero, which is nine. One line, and it matches the estimate.",
+          "show": "\\( \\Bigl[\\tfrac{x^3}{3}\\Bigr]_0^3=9 \\)"
+        },
+        {
+          "say": "Example three. The integral of sine x from zero to pi is negative cosine pi, minus negative cosine zero. That is one plus one, which is two. The area under one arch of the sine curve is exactly two.",
+          "show": "\\( \\bigl[-\\cos x\\bigr]_0^\\pi=2 \\)"
+        },
+        {
+          "say": "Try one yourself first: the integral from one to four of two x plus one over root x. Rewrite one over root x as x to the negative one half. An antiderivative is x squared plus two root x. At four that is twenty; at one, three. The answer is seventeen.",
+          "show": "\\( \\bigl[x^2+2\\sqrt x\\bigr]_1^4=17 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "signed",
+      "title": "Signed Area and the Fine Print",
+      "steps": [
+        {
+          "say": "Part 2 computes signed area: area above the axis counts positive, area below counts negative. So an integral can be zero even when plenty of area is present. The integral of sine x from zero to two pi is zero, because the arch above and the arch below cancel.",
+          "show": "\\( \\displaystyle\\int_0^{2\\pi}\\sin x\\,dx=0 \\)"
+        },
+        {
+          "say": "The unsigned area between the curve and the axis is twice the integral from zero to pi, which is four. To find unsigned area, split the interval wherever the function changes sign, integrate each piece, and add the absolute values.",
+          "show": "split at the zeros, add absolute values"
+        },
+        {
+          "say": "A worked example: f of x equals x cubed minus x on the interval from negative one to two. The zeros at negative one, zero and one split the interval. The three pieces are one fourth, negative one fourth, and nine fourths.",
+          "show": "\\( \\tfrac14,\\; -\\tfrac14,\\; \\tfrac94 \\)"
+        },
+        {
+          "say": "Add them with signs and you get the signed integral, nine fourths, which matches F of two minus F of negative one. Add the absolute values and you get the unsigned area, eleven fourths.",
+          "show": "signed \\( \\tfrac94 \\); unsigned \\( \\tfrac{11}{4} \\)"
+        },
+        {
+          "say": "The most dangerous misuse of Part 2 is applying it where its hypothesis fails. Try the integral of one over x squared from negative one to one. A careless evaluation gives negative two. But the integrand is positive everywhere, so no integral of it can be negative.",
+          "show": "\\( \\bigl[-\\tfrac1x\\bigr]_{-1}^{1}=-2 \\)?"
+        },
+        {
+          "say": "The error is that one over x squared is not continuous on the interval; it blows up at zero. So Part 2 does not apply. The honest answer is that this theorem does not apply, and the integral needs more careful treatment. Always check continuity on the whole interval before you subtract.",
+          "show": "check continuity first"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the Fundamental Theorem of Calculus Part 2, antiderivatives, and signed versus unsigned area",
+    "quick": [
+      "What does Part 2 say?",
+      "Why no +C?",
+      "Signed or unsigned?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "part 2",
+          "theorem",
+          "evaluate",
+          "f(b)",
+          "subtract",
+          "says",
+          "statement"
+        ],
+        "a": "FTC Part 2: if f is continuous on [a, b] and F is any antiderivative of f (F' = f), then the integral from a to b of f(x) dx equals F(b) - F(a), written [F(x)] from a to b.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "constant",
+          "+c",
+          "plus c",
+          "any antiderivative",
+          "cancel"
+        ],
+        "a": "Any antiderivative works because two antiderivatives of the same function differ by a constant (Lesson 8.04), and that constant cancels in F(b) - F(a). So you do not write +C in a definite integral."
+      },
+      {
+        "k": [
+          "signed",
+          "unsigned",
+          "area",
+          "zero",
+          "cancel",
+          "split",
+          "sign"
+        ],
+        "a": "The integral is signed area: above the axis counts positive, below counts negative. For unsigned area, split the interval at the zeros of f, integrate each piece, and add the absolute values. For example, the integral of sin x from 0 to 2*pi is 0, but the unsigned area is 4.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "1/x^2",
+          "continuous",
+          "hypothesis",
+          "blows up",
+          "does not apply",
+          "negative"
+        ],
+        "a": "The integral of 1/x^2 from -1 to 1 cannot be -2: the integrand is positive everywhere. 1/x^2 is not continuous on [-1, 1] (it blows up at 0), so Part 2 does not apply. Always check continuity on the whole interval before you subtract.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "table",
+          "antiderivative",
+          "power rule",
+          "ln",
+          "arctan",
+          "arcsin",
+          "trig"
+        ],
+        "a": "Read each derivative formula backward: x^n goes to x^(n+1)/(n+1) for n not -1; 1/x to ln|x|; e^x to e^x; cos x to sin x; sin x to -cos x; sec^2 x to tan x; sec x tan x to sec x; csc^2 x to -cot x; 1/sqrt(1 - x^2) to arcsin x; 1/(1 + x^2) to arctan x. Check any of them by differentiating."
+      }
+    ]
+  }
+}
