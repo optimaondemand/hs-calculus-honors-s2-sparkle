@@ -1,0 +1,148 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "method",
+      "title": "The Closed Interval Method",
+      "steps": [
+        {
+          "say": "Absolute extrema compare a point with every point of the set. The value is the extremum, and the input is the place where it occurs. A careful answer states both.",
+          "show": "value \\( f(c) \\) &nbsp;&nbsp; place \\( x=c \\)"
+        },
+        {
+          "say": "The Extreme Value Theorem says a continuous function on a closed interval has an absolute maximum and an absolute minimum. It says they exist. It does not say where they are.",
+          "show": "\\( f \\) continuous on \\( [a,b] \\) \\(\\Rightarrow\\) absolute max and min exist"
+        },
+        {
+          "say": "An absolute extremum can hide in only two kinds of places: a critical point inside the interval, or an endpoint.",
+          "show": "critical point in \\( (a,b) \\) &nbsp; or &nbsp; endpoint \\( a,\\,b \\)"
+        },
+        {
+          "say": "So the method has four steps. Check continuity. Find the critical points in the open interval. Evaluate f at those points and at both endpoints. The largest value is the maximum, and the smallest is the minimum.",
+          "show": "compare \\( f(a),\\ f(c_1),\\ \\ldots,\\ f(b) \\)"
+        },
+        {
+          "say": "For x cubed minus three x squared plus one on negative one to four, the values are negative three, one, negative three, and seventeen. The absolute maximum value is seventeen at x equals four. The minimum value is negative three, at both x equals negative one and x equals two.",
+          "show": "\\( -3,\\ 1,\\ -3,\\ 17 \\) at \\( x=-1,\\,0,\\,2,\\,4 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "guarantee",
+      "title": "When the Guarantee Fails",
+      "steps": [
+        {
+          "say": "The method rests on the Extreme Value Theorem, and that theorem has hypotheses. The function must be continuous, and the interval must be closed.",
+          "show": "continuous \\(+\\) closed interval"
+        },
+        {
+          "say": "Take x squared on the open interval from negative one to two. The smallest value is zero. But there is no largest value, because the function climbs toward four and x equals two is not allowed.",
+          "show": "\\( f(x)=x^2 \\) on \\( (-1,2) \\): min \\( 0 \\), no max"
+        },
+        {
+          "say": "Take tangent of x on zero to pi. The interval is closed, but there is an infinite discontinuity at pi over two, so there is no absolute maximum.",
+          "show": "\\( \\tan x \\) on \\( [0,\\pi] \\)"
+        },
+        {
+          "say": "A failed hypothesis cancels the guarantee, and not necessarily the result. When it fails, you must reason directly about what the function does.",
+          "show": "no guarantee \\(\\neq\\) no extremum"
+        },
+        {
+          "say": "For x squared minus four x plus five on all real numbers, f decreases down to x equals two, then increases. So the absolute minimum value is one, at x equals two, and there is no absolute maximum.",
+          "show": "\\( f(2)=1 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "context",
+      "title": "The Method in Context",
+      "steps": [
+        {
+          "say": "A particle has position s of t equals t cubed minus six t squared plus nine t metres, for t from zero to five seconds. What are its greatest and least positions?",
+          "show": "\\( s(t)=t^3-6t^2+9t,\\ 0\\le t\\le5 \\)"
+        },
+        {
+          "say": "The derivative is three times t minus one, times t minus three. The critical points are t equals one and t equals three.",
+          "show": "\\( s'(t)=3(t-1)(t-3) \\)"
+        },
+        {
+          "say": "Make the table. s of zero is zero. s of one is four. s of three is zero. s of five is twenty.",
+          "show": "\\( 0,\\ 4,\\ 0,\\ 20 \\) at \\( t=0,\\,1,\\,3,\\,5 \\)"
+        },
+        {
+          "say": "The greatest position is twenty metres, at t equals five. The least position is zero metres, reached at t equals zero and again at t equals three. The local maximum of four metres is not the farthest the particle gets.",
+          "show": "max \\( 20 \\) m at \\( t=5 \\) &nbsp;&nbsp; min \\( 0 \\) m at \\( t=0,\\,3 \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "absolute extrema, the Extreme Value Theorem, and the Closed Interval Method",
+    "quick": [
+      "What are the steps of the Closed Interval Method?",
+      "What is the difference between local and absolute?",
+      "What if the interval is not closed?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "closed interval",
+          "method",
+          "steps"
+        ],
+        "w": 1.2,
+        "a": "Closed Interval Method: (1) check that f is continuous on [a,b]; (2) find every critical point in the open interval (a,b); (3) evaluate f at those points and at both endpoints; (4) the largest value is the absolute maximum, the smallest is the absolute minimum."
+      },
+      {
+        "k": [
+          "local",
+          "absolute",
+          "difference",
+          "versus"
+        ],
+        "a": "A local extremum only beats nearby points. An absolute extremum beats every point of the set. A local maximum need not be the absolute maximum, and an absolute maximum may be at an endpoint."
+      },
+      {
+        "k": [
+          "not closed",
+          "open",
+          "fail",
+          "hypothes",
+          "guarantee"
+        ],
+        "w": 1.2,
+        "a": "If the interval is not closed or f is not continuous, the Extreme Value Theorem promises nothing. For x^2 on (-1, 2) there is an absolute minimum, 0, but no maximum. A failed hypothesis cancels the guarantee, not necessarily the result: reason directly about the function."
+      },
+      {
+        "k": [
+          "endpoint",
+          "forget",
+          "mistake",
+          "common",
+          "value",
+          "place"
+        ],
+        "a": "Two slips cost the most points: forgetting the endpoints, and reporting the place instead of the value. If the maximum is 17 at x = 4, then 17 is the value and 4 is the place. Write both and label them."
+      },
+      {
+        "k": [
+          "extreme value",
+          "evt",
+          "exist"
+        ],
+        "a": "The Extreme Value Theorem says a continuous function on a closed interval [a,b] has both an absolute maximum and an absolute minimum there. It says they exist; the derivative helps find where."
+      },
+      {
+        "k": [
+          "tie",
+          "both",
+          "more than one",
+          "twice"
+        ],
+        "a": "An extremum can be attained at more than one place. For x^3 - 3x^2 + 1 on [-1, 4], the absolute minimum value -3 occurs at both x = -1 and x = 2."
+      }
+    ]
+  }
+}

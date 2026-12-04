@@ -282,13 +282,14 @@ function studentFile(){
 }
 function stemText(el){ var s = $('.stem', el); if (!s) return ''; var c = s.cloneNode(true); $$('.qn', c).forEach(function(x){ x.remove(); }); return c.innerHTML.trim(); }
 function pdfHtml(){
-  var h = '<h2>Problem set</h2><table class="ps"><tr><th>#</th><th>Problem</th><th>My answer</th><th>Result</th></tr>';
-  psetItems().forEach(function(el, i){
+  var h = '', items = psetItems();
+  if (items.length) h = '<h2>Problem set</h2><table class="ps"><tr><th>#</th><th>Problem</th><th>My answer</th><th>Result</th></tr>';
+  items.forEach(function(el, i){
     var r = itemRec(el), a = !r || !r.v ? '<span class="missing">(not answered)</span>' : (el.classList.contains('mq') ? MATH.pretty(r.v) : esc(r.v));
     var res = !r ? '' : r.ok ? (r.first ? '✓ first try' : '✓ after ' + ((r.tries || (r.tried || []).length) - 1) + ' more') : '✗ not yet';
     h += '<tr><td>' + (i + 1) + '</td><td>' + stemText(el) + '</td><td>' + a + '</td><td>' + res + '</td></tr>';
   });
-  h += '</table>';
+  if (items.length) h += '</table>';
   var js = $$('textarea.jbox');
   if (js.length) {
     h += '<h2>Written answers</h2>';

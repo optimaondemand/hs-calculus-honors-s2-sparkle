@@ -3,6 +3,7 @@
 
   python tools/sparkle.py build lesson-9.01-equations-of-tangent-and-normal-lines   (or: build module-9-map, build all-9)
   python tools/sparkle.py check lesson-9.01-...      (fidelity: every TeX string and every word of the old page survives)
+  python tools/sparkle.py build graded-9 | week-18-problem-set | module-9-challenge   (problem sets and Challenges, from the Canvas assignment body)
 
 Source-driven: pages are built from (a) the OLD page in optimaondemand/hs-calculus-honors (read over `gh api`, cached in
 tools/cache, never committed) and (b) tools/src/<name>.json (hand-authored narration, stage steps, Ask notes).
@@ -218,9 +219,14 @@ def module_of(num):
     return int(num.split('.')[0])
 
 # ----------------------------------------------------------------------------- html assembly
+def tex_safe(h):
+    """a raw < or > inside TeX would be read as an HTML tag: write \\lt and \\gt instead"""
+    return re.sub(r'\\\((.+?)\\\)|\\\[(.+?)\\\]',
+                  lambda m: m.group(0).replace('<', '\\lt ').replace('>', '\\gt '), h, flags=re.S)
+
 def vo_card(clip, key, idx, cfg):
     steps = clip['steps']
-    stage = ''.join(f'<div class="vs-i" data-step="{i}">{s["show"]}</div>' for i, s in enumerate(steps))
+    stage = ''.join(f'<div class="vs-i" data-step="{i}">{tex_safe(s["show"])}</div>' for i, s in enumerate(steps))
     script = json.dumps({'steps': [s['say'] for s in steps]}, ensure_ascii=False, indent=1)
     cid = f'{key}-{clip["slug"]}'
     return (f'<div class="vo" data-clip="{cid}">\n'
@@ -495,6 +501,185 @@ def check(name):
     print(f'check {name}: TeX old {sum(ot.values())} / new {sum(nt.values())}; words old {sum(ow.values())}; problems {problems}')
     return problems
 
+# ----------------------------------------------------------------------------- graded items: problem sets and Challenges (decision D1)
+TOKEN_FILE = r'C:\Users\Patrick\Desktop\Files for Claude\Rreed Current Tokens.txt'
+CANVAS_ASSIGN = 'https://optimaoaoteam.instructure.com/api/v1/courses/376/assignments/'
+
+def fetch_assign(aid):
+    import urllib.request
+    p = CACHE / 'canvas' / f'{aid}.json'
+    if not p.exists():
+        tok = re.search(r'\d{3,6}~[A-Za-z0-9]+', open(TOKEN_FILE, encoding='utf8', errors='ignore').read()).group(0)
+        req = urllib.request.Request(CANVAS_ASSIGN + str(aid), headers={'Authorization': 'Bearer ' + tok})
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(urllib.request.urlopen(req).read())
+    return json.loads(p.read_text(encoding='utf8'))
+
+ASSIGN_CSS = """
+/* ---- problem sets and challenges (generator) ---- */
+.pset h3.ph{font:700 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.pset .prompt{font:18px/1.65 var(--serif);margin:0 0 14px}
+.pset .card .field{margin:0}
+.pset textarea.jbox{min-height:120px}
+"""
+
+def strip_label(p_el):
+    """inner html of a <p> without its leading <strong>label</strong>"""
+    c = BeautifulSoup(str(p_el), 'lxml').find('p')
+    s = c.find('strong')
+    label = txt(s) if s else ''
+    if s:
+        s.decompose()
+    return label, inner(c)
+
+def checks_html(key, checks):
+    return '<ul class="checks">' + ''.join(f'<li data-ck="{key}-ck{i}">{html.escape(c)}</li>' for i, c in enumerate(checks)) + '</ul>'
+
+def box(key, ident, label, lead):
+    return (f'<div class="field"><p class="q">{html.escape(lead)}</p>'
+            f'<textarea class="jbox" id="{key}-{ident}" data-label="{html.escape(label, quote=True)}" aria-label="{html.escape(label, quote=True)}"></textarea></div>')
+
+def nav(prev, nxt):
+    p = f'<button class="btn ghost" data-go="{prev[0]}" type="button">&larr; {html.escape(prev[1])}</button>' if prev else '<span></span>'
+    n = f'<button class="btn" data-go="{nxt[0]}" type="button">Next: {html.escape(nxt[1])} &rarr;</button>' if nxt else '<span></span>'
+    return f'<div class="next">{p}{n}</div>'
+
+def build_assign(name, force=False):
+    src = json.loads((SRC / (name + '.json')).read_text(encoding='utf8'))
+    d = fetch_assign(src['canvas_id'])
+    body = BeautifulSoup(d['description'], 'lxml').body
+    kind = src['kind']
+    key = src['key']
+    mod = src['module']
+    kick = f'Calculus Honors &middot; Module {mod}: {html.escape(src["module_title"])}'
+    pdfname = d['name']
+    tabs, panels = [], []
+    if kind == 'pset':
+        inner_div = body.find('div', style=re.compile('padding: 18px 4px'))
+        kids = [c for c in inner_div.children if isinstance(c, Tag)]
+        todo, focus_p, ol, credit, submit = kids
+        todo_body = inner(todo.find_all('div', recursive=False)[1])
+        credit_body = inner(credit.find_all('div', recursive=False)[1])
+        _, focus = strip_label(focus_p)
+        _, submit_html = strip_label(submit)
+        submit_lab = 'Submit'
+        items = [inner(li) for li in ol.find_all('li', recursive=False)]
+        groups = [list(range(i, min(i + 4, len(items)))) for i in range(0, len(items), 4)]
+        title = d['name']; kicker_extra = ''
+        tabs.append(('start', 'Start'))
+        for gi, g in enumerate(groups):
+            lab = f'Problem {g[0] + 1}' if len(g) == 1 else f'Problems {g[0] + 1} to {g[-1] + 1}'
+            tabs.append((f'g{gi + 1}', lab))
+        tabs.append(('fin', 'Finish'))
+        order = [t[0] for t in tabs]
+        def nb(i):
+            prev = (order[i - 1], tabs[i - 1][1]) if i else None
+            nxt = (order[i + 1], tabs[i + 1][1]) if i + 1 < len(order) else None
+            return nav(prev, nxt)
+        start = ('<section class="panel" id="tab-start" role="tabpanel"><div class="pset">'
+                 f'<div class="aside gold"><span class="label">What to do</span><p>{todo_body}</p></div>'
+                 '<div class="sec"><div class="sec-h"><span class="num">&#9679;</span><h2>Focus</h2></div>'
+                 f'<div class="prose lead"><p>{focus}</p></div></div>'
+                 '<div class="aside"><span class="label">On this page</span><p>Each problem has a box where you can type your work and final answer. What you type is saved in this browser. '
+                 'When you finish, the Finish tab makes a PDF of your typed work that you can upload. If you work on paper instead, as the directions say, upload a scan or photo of your pages.</p></div>'
+                 f'</div>{nb(0)}</section>')
+        panels.append(start)
+        for gi, g in enumerate(groups):
+            cards = ''.join(f'<div class="card"><h3 class="ph">Problem {n + 1}</h3><p class="prompt">{items[n]}</p>'
+                            + box(key, f'p{n + 1}', f'Problem {n + 1}: work and final answer', 'Your work and final answer') + '</div>' for n in g)
+            panels.append(f'<section class="panel" id="tab-g{gi + 1}" role="tabpanel"><div class="pset">{cards}</div>{nb(gi + 1)}</section>')
+        fin = ('<section class="panel" id="tab-fin" role="tabpanel"><div class="pset">'
+               '<div class="pset-top"><label class="field" style="margin:0"><span class="label">Your name</span><br><input class="name" type="text" autocomplete="name" placeholder="First and last name"></label></div>'
+               f'<div class="aside"><span class="label">To earn full credit</span><p>{credit_body}</p></div>'
+               f'<div class="card">{checks_html(key, src["checks"])}</div>'
+               '<div class="pdfbar"><button class="btn" data-pdf type="button">Download my work (PDF)</button><span class="hint">Lists each problem and what you typed, and your checklist.</span><span class="print-note"></span></div>'
+               f'<div class="aside" style="margin-top:22px"><span class="label">{submit_lab}</span><p>{submit_html}</p></div>'
+               f'</div>{nb(len(order) - 1)}</section>')
+        panels.append(fin)
+        hero_q = ('Focus', focus[:1].upper() + focus[1:])
+        h1 = title
+    else:   # challenge
+        ps = [c for c in body.children if isinstance(c, Tag) and c.name == 'p']
+        intro = inner(ps[0])
+        parts = [p for p in ps[1:] if p.find('strong') and txt(p.find('strong')).startswith('Part ')]
+        rest = [p for p in ps[1:] if p not in parts]
+        tabs.append(('begin', 'Begin'))
+        pl = []
+        for p in parts:
+            lab, b = strip_label(p)
+            lab = lab.rstrip(':')
+            m = re.match(r'Part ([A-Z]) — (.*)', lab)
+            pl.append((m.group(1), lab, b))
+            tabs.append((m.group(1).lower(), f'Part {m.group(1)}: {m.group(2)}'))
+        tabs.append(('fin', 'Finish'))
+        order = [t[0] for t in tabs]
+        def nb(i):
+            prev = (order[i - 1], tabs[i - 1][1]) if i else None
+            nxt = (order[i + 1], tabs[i + 1][1]) if i + 1 < len(order) else None
+            return nav(prev, nxt)
+        how = ''.join(f'<p>{inner(p)}</p>' for p in rest)
+        panels.append('<section class="panel" id="tab-begin" role="tabpanel"><div class="pset">'
+                      '<div class="sec"><div class="sec-h"><span class="num">&#9679;</span><h2>Your Task</h2></div>'
+                      f'<div class="prose lead"><p>{intro}</p></div></div>'
+                      f'<div class="aside gold"><span class="label">How to work, and how it is graded</span>{how}</div>'
+                      '<div class="aside"><span class="label">On this page</span><p>Each part has a box where you can type your solution. What you type is saved in this browser. '
+                      'When you finish, the Finish tab makes a PDF of your typed work that you can upload. If you work on paper, upload a scan or photo.</p></div>'
+                      f'</div>{nb(0)}</section>')
+        for i, (letter, lab, b) in enumerate(pl, 1):
+            panels.append(f'<section class="panel" id="tab-{letter.lower()}" role="tabpanel"><div class="pset"><div class="card"><h3 class="ph">{html.escape(lab)}</h3>'
+                          f'<p class="prompt">{b}</p>' + box(key, f'part{letter.lower()}', f'{lab}: my solution', 'Your solution: every step, with your reasoning in words') + f'</div></div>{nb(i)}</section>')
+        panels.append('<section class="panel" id="tab-fin" role="tabpanel"><div class="pset">'
+                      '<div class="pset-top"><label class="field" style="margin:0"><span class="label">Your name</span><br><input class="name" type="text" autocomplete="name" placeholder="First and last name"></label></div>'
+                      f'<div class="card">{checks_html(key, src["checks"])}</div>'
+                      '<div class="pdfbar"><button class="btn" data-pdf type="button">Download my work (PDF)</button><span class="hint">Lists each part and what you typed, and your checklist.</span><span class="print-note"></span></div>'
+                      f'</div>{nb(len(order) - 1)}</section>')
+        hero_q = ('The task', intro)
+        h1 = d['name']
+    hero = f"""<header class="hero"><div class="wrap">
+  <div class="brand"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="">Optima Academy Online</div>
+  <div class="hero-g one"><div>
+    <div class="kicker">{kick}</div>
+    <h1>{html.escape(h1)}</h1>
+    <div class="focusq"><div class="label">{hero_q[0]}</div><p>{hero_q[1]}</p></div>
+  </div></div>
+</div></header>"""
+    a = src['ask']
+    ask = {'scope': a['scope'], 'quick': a['quick'], 'practice': '__PRACTICE__', 'guide': 'That is one of your graded problems, so I will not give the answer. Here are my questions instead. What is the problem asking for? Which lesson shows a worked example like it? What is your first step?', 'notes': a['notes']}
+    doc = assemble(page_title=f'{d["name"]} · Calculus Honors', key=key, cfg={'title': d['name']}, hero=hero, tabs=tabs, panels='\n'.join(panels), ask=ask,
+                   footer=f'Optima Academy Online · Calculus Honors · {d["name"]}')
+    doc = doc.replace('</style>', ASSIGN_CSS + '</style>', 1)
+    doc = re.sub(r'"practice":\s*"__PRACTICE__"', r'practice: /\\b(problem|question|number|part)\\b|\\bsolve\\b|\\banswer\\b|\\d/i', doc)
+    out = stamp(doc, f'{name} + Canvas assignment {src["canvas_id"]} + tools/src/{name}.json')
+    path = ROOT / (name + '.html')
+    guard(path, out, force)
+    path.write_text(out, encoding='utf8')
+    print(f'built {path.name}: {len(out) // 1024} KB, {len(tabs)} tabs')
+
+def check_assign(name):
+    src = json.loads((SRC / (name + '.json')).read_text(encoding='utf8'))
+    d = fetch_assign(src['canvas_id'])
+    old = BeautifulSoup(d['description'], 'lxml').body
+    old_text = visible(old)
+    new = BeautifulSoup((ROOT / (name + '.html')).read_text(encoding='utf8'), 'lxml').find('body')
+    for sel in ('nav.tabs', 'footer'):
+        for e in new.select(sel):
+            e.decompose()
+    new_text = visible(new)
+    problems = 0
+    def tex(s):
+        return collections.Counter(re.sub(r'\s+', '', (a or b)) for a, b in TEX.findall(s))
+    ot, nt = tex(old_text), tex(new_text)
+    for k, v in (ot - nt).items():
+        print('  TeX MISSING x%d: %s' % (v, k[:90])); problems += 1
+    def words(s):
+        s = TEX.sub(' ', s)
+        return collections.Counter(w.lower().rstrip('.-') for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.\-]*", s))
+    ow, nw = words(old_text), words(new_text)
+    for w, c in sorted((ow - nw).items()):
+        print('  word missing x%d: %s' % (c, w)); problems += 1
+    print(f'check {name}: TeX old {sum(ot.values())} / new {sum(nt.values())}; words old {sum(ow.values())}; problems {problems}')
+    return problems
+
 # ----------------------------------------------------------------------------- cli
 def main(argv):
     force = '--force' in argv
@@ -506,14 +691,18 @@ def main(argv):
     if name.startswith('all-'):
         m = name[4:]
         names = sorted(p.stem for p in SRC.glob(f'lesson-{m}.*.json')) + [f'module-{m}-map']
+    elif name.startswith('graded-'):
+        m = int(name[7:])
+        names = sorted(p.stem for p in SRC.glob('*.json') if json.loads(p.read_text(encoding='utf8')).get('module') == m and json.loads(p.read_text(encoding='utf8')).get('canvas_id'))
     bad = 0
     for n in names:
+        graded = n.startswith('week-') or n.endswith('-challenge')
         if cmd == 'build':
-            (build_map if n.endswith('-map') else build_lesson)(n, force)
+            (build_assign if graded else build_map if n.endswith('-map') else build_lesson)(n, force)
         elif cmd == 'check':
             if n.endswith('-map'):
                 continue
-            bad += check(n)
+            bad += (check_assign if graded else check)(n)
     return 1 if bad else 0
 
 if __name__ == '__main__':

@@ -1,0 +1,48 @@
+{
+  "files": {
+    "10.01": "lesson-10.01-critical-points-and-local-extrema",
+    "10.02": "lesson-10.02-increasing-decreasing-and-the-first-derivative-test",
+    "10.03": "lesson-10.03-absolute-extrema-on-a-closed-interval",
+    "10.04": "lesson-10.04-reading-extrema-from-graphs-of-f-and-f-prime"
+  },
+  "ask": {
+    "scope": "this module: critical points, the sign of the derivative, absolute extrema, and reading graphs of f and f-prime",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview"
+        ],
+        "a": "Module 10 asks the derivative to describe a whole graph: critical points, increasing and decreasing, the First Derivative Test, absolute extrema on a closed interval, and reading graphs of f and f-prime."
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 20 and Week 21 problem sets and quizzes, the Module 10 discussion (a post plus one reply), and the Module 10 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "sign",
+          "chart",
+          "endpoint"
+        ],
+        "a": "Ask what the derivative does on both sides of a critical point, and work with a sign chart in front of you. On a closed interval, check the endpoints every time, and watch for corners and cusps."
+      }
+    ]
+  }
+}

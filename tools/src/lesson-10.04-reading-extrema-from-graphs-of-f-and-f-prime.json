@@ -1,0 +1,148 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "fprime",
+      "title": "From the Graph of f′ to f",
+      "steps": [
+        {
+          "say": "Everything in this module comes down to one fact. The sign of f prime controls the direction of f, and critical points are the only places the direction can switch.",
+          "show": "sign of \\( f' \\) \\(\\to\\) direction of \\( f \\)"
+        },
+        {
+          "say": "Here the graph of f prime crosses the axis at negative three and four, and touches it at one. It is positive for x less than negative three, negative from negative three to four, and positive after four.",
+          "show": "zeros of \\( f' \\): \\( -3,\\ 1,\\ 4 \\)"
+        },
+        {
+          "say": "So f is increasing on negative infinity to negative three, and on four to infinity. It is decreasing from negative three to four. The touch at x equals one does not interrupt that interval.",
+          "show": "\\( f \\) decreasing on \\( (-3,4) \\)"
+        },
+        {
+          "say": "At negative three the sign goes from plus to minus, a local maximum. At four it goes from minus to plus, a local minimum. At one the sign does not change, so there is no extremum.",
+          "show": "\\( x=-3 \\): max &nbsp; \\( x=4 \\): min &nbsp; \\( x=1 \\): neither"
+        },
+        {
+          "say": "The graph of f prime tells you the direction of f, and not its heights. Many functions share one derivative graph, and they differ only by a constant.",
+          "show": "same \\( f' \\), different heights"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "fgraph",
+      "title": "From the Graph of f to f′",
+      "steps": [
+        {
+          "say": "Now reverse the direction. Where the graph of f rises, f prime is positive. Where it falls, f prime is negative. At a smooth peak or valley, f prime is zero.",
+          "show": "rises: \\( f'>0 \\) &nbsp; falls: \\( f'<0 \\) &nbsp; smooth turn: \\( f'=0 \\)"
+        },
+        {
+          "say": "Take f of x equals the absolute value of x squared minus four. For x greater than two in size, f prime is two x. For x less than two in size, f prime is negative two x.",
+          "show": "\\( |x|>2:\\ f'(x)=2x \\) &nbsp;&nbsp; \\( |x|<2:\\ f'(x)=-2x \\)"
+        },
+        {
+          "say": "At x equals two, the slope from the left is negative four and from the right is positive four. So f prime does not exist at two, or at negative two. Those are corners.",
+          "show": "\\( f'(\\pm2) \\) does not exist"
+        },
+        {
+          "say": "The sign chart reads decreasing, increasing, decreasing, increasing. So f has a local minimum at negative two, a local maximum at zero, and a local minimum at two.",
+          "show": "min \\( f(-2)=0 \\), &nbsp; max \\( f(0)=4 \\), &nbsp; min \\( f(2)=0 \\)"
+        },
+        {
+          "say": "On negative three to three, the absolute maximum value is five, at both endpoints. The absolute minimum value is zero, at negative two and at two.",
+          "show": "\\( 5,\\ 0,\\ 4,\\ 0,\\ 5 \\) at \\( x=-3,-2,0,2,3 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "traps",
+      "title": "Three Traps",
+      "steps": [
+        {
+          "say": "Trap one. The peak of f prime is not a peak of f. Take f of x equals x cubed minus three x squared. Its derivative has its lowest point at x equals one, where f prime is negative three.",
+          "show": "\\( f'(x)=3x(x-2) \\), lowest at \\( x=1 \\)"
+        },
+        {
+          "say": "But f of one is negative two, which is neither a maximum nor a minimum. There, f is falling as steeply as it ever does. The extrema of f are where f prime crosses the axis.",
+          "show": "max \\( f(0)=0 \\) &nbsp;&nbsp; min \\( f(2)=-4 \\)"
+        },
+        {
+          "say": "Trap two. A sign change needs a continuous function. Let f of x equal x for x less than zero, and negative one minus x for x at least zero. The derivative goes from one to negative one, but f of zero is neither a maximum nor a minimum, because the graph jumps.",
+          "show": "\\( f(0)=-1 \\), but the graph jumps"
+        },
+        {
+          "say": "Trap three. Not every critical point is smooth. List both kinds, where f prime is zero and where f prime does not exist but f is defined, then test each by the sign on both sides.",
+          "show": "\\( f'=0 \\) &nbsp; and &nbsp; \\( f' \\) does not exist"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "reading extrema from graphs of f and f-prime, corners and cusps, and common traps",
+    "quick": [
+      "How do I read the graph of f'?",
+      "What happens at a corner?",
+      "What are the three traps?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "graph of f'",
+          "f prime",
+          "derivative graph",
+          "read"
+        ],
+        "w": 1.2,
+        "a": "Read the graph of f' this way: where it is above the axis, f is increasing; below the axis, f is decreasing. Where it crosses the axis from + to -, f has a local maximum; from - to +, a local minimum. If it touches and turns back, there is no extremum."
+      },
+      {
+        "k": [
+          "corner",
+          "cusp",
+          "absolute value",
+          "|x|",
+          "does not exist"
+        ],
+        "w": 1.2,
+        "a": "At a corner or cusp, f' does not exist, but f can still have an extremum there. For f(x) = |x| the graph has a local minimum at 0 with no derivative. Extrema do not always have a horizontal tangent."
+      },
+      {
+        "k": [
+          "trap",
+          "traps",
+          "mistake",
+          "wrong",
+          "common"
+        ],
+        "a": "Three traps: (1) a peak of f' is not a peak of f, because extrema of f are where f' crosses the axis; (2) a sign change of f' needs f to be continuous; (3) list both kinds of critical points, where f' = 0 and where f' does not exist but f is defined."
+      },
+      {
+        "k": [
+          "heights",
+          "constant",
+          "shift",
+          "same derivative"
+        ],
+        "a": "The graph of f' tells you the direction of f, not its heights. Many functions share one derivative graph; they differ only by a constant that moves the graph of f up or down."
+      },
+      {
+        "k": [
+          "absolute",
+          "endpoint",
+          "10.03"
+        ],
+        "a": "Local extrema come from the sign chart; for absolute extrema on a closed interval, also compare the endpoints with the critical points, as in Lesson 10.03."
+      },
+      {
+        "k": [
+          "touch",
+          "turn back",
+          "1",
+          "no extremum"
+        ],
+        "a": "If the graph of f' touches the axis and turns back, f' does not change sign, so f has a horizontal tangent there but neither a maximum nor a minimum."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "canvas_id": 18662,
+  "kind": "challenge",
+  "key": "calch-m10-ch",
+  "module": 10,
+  "module_title": "Increasing, Decreasing, and Extrema",
+  "checks": [
+    "I attempted every part, A through D.",
+    "I showed every step and labeled each final answer.",
+    "I justified my reasoning in words where a part asked.",
+    "I said clearly where I am certain and where I am not."
+  ],
+  "ask": {
+    "scope": "the Module 10 Challenge (I can point you to the right lesson, but I will not give answers)",
+    "quick": [
+      "How do I submit this?",
+      "How is it graded?",
+      "Where do I start?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "submit",
+          "upload",
+          "turn in",
+          "pdf",
+          "scan",
+          "type"
+        ],
+        "a": "You may upload a scan or photo of your handwritten work as a PDF or image, or type your solution. If you typed it on this page, use the Finish tab to download a PDF."
+      },
+      {
+        "k": [
+          "grade",
+          "rubric",
+          "points",
+          "score"
+        ],
+        "a": "The Challenge is graded on the Module Challenge Rubric: understanding, quality of reasoning, clarity and precision, and intellectual honesty (16 points)."
+      },
+      {
+        "k": [
+          "start",
+          "stuck",
+          "help",
+          "lesson"
+        ],
+        "a": "Reread the Module 10 lessons, find the example closest to each part, and work Part A first. State clearly where you are certain and where you are not."
+      }
+    ]
+  }
+}

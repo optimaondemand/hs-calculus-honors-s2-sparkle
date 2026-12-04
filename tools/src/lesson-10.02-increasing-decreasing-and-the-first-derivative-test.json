@@ -1,0 +1,146 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "sign",
+      "title": "What the Sign of f′ Tells You",
+      "steps": [
+        {
+          "say": "A function is increasing on an interval if f of x one is less than f of x two whenever x one is less than x two. Decreasing is the reverse.",
+          "show": "increasing: \\( x_1<x_2 \\Rightarrow f(x_1)<f(x_2) \\)"
+        },
+        {
+          "say": "If f prime is positive at every interior point of an interval, f is increasing there. If f prime is negative at every interior point, f is decreasing.",
+          "show": "\\( f'>0 \\Rightarrow \\) increasing &nbsp;&nbsp; \\( f'<0 \\Rightarrow \\) decreasing"
+        },
+        {
+          "say": "The reason is the Mean Value Theorem. The difference f of x two minus f of x one equals f prime of c, times x two minus x one. The last factor is positive, so the difference has the sign of f prime of c.",
+          "show": "\\[ f(x_2)-f(x_1)=f'(c)\\,(x_2-x_1) \\]"
+        },
+        {
+          "say": "The test goes one way. The function x cubed is increasing everywhere, even though f prime of zero is zero.",
+          "show": "\\( f(x)=x^3 \\): increasing, yet \\( f'(0)=0 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "chart",
+      "title": "The Sign Chart",
+      "steps": [
+        {
+          "say": "A sign chart has four steps. Find f prime. Mark the critical points on a number line. Test one point in each interval. Read off the signs.",
+          "show": "derivative \\(\\to\\) critical points \\(\\to\\) test points \\(\\to\\) signs"
+        },
+        {
+          "say": "For x cubed minus three x squared minus nine x plus five, f prime is three times x minus three, times x plus one. The critical points are negative one and three.",
+          "show": "\\( f'(x)=3(x-3)(x+1) \\)"
+        },
+        {
+          "say": "Test one point in each interval. f prime of negative two is fifteen. f prime of zero is negative nine. f prime of four is fifteen.",
+          "show": "\\( f'(-2)=15>0,\\ f'(0)=-9<0,\\ f'(4)=15>0 \\)"
+        },
+        {
+          "say": "So f increases on negative infinity to negative one, decreases from negative one to three, and increases from three onward.",
+          "show": "\\( + \\) on \\( (-\\infty,-1) \\), &nbsp; \\( - \\) on \\( (-1,3) \\), &nbsp; \\( + \\) on \\( (3,\\infty) \\)"
+        },
+        {
+          "say": "Do not guess that the signs alternate. For x to the fourth minus four x cubed, the sign is negative on both sides of zero, because x squared is positive on both sides.",
+          "show": "\\( f'(x)=4x^2(x-3) \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "test",
+      "title": "The First Derivative Test",
+      "steps": [
+        {
+          "say": "The First Derivative Test: if f prime changes from positive to negative at c, f has a local maximum there. From negative to positive, a local minimum. If the sign does not change, there is no extremum.",
+          "show": "\\( + \\to - \\): max &nbsp;&nbsp; \\( - \\to + \\): min &nbsp;&nbsp; no change: none"
+        },
+        {
+          "say": "Take f of x equals x to the fourth minus four x cubed. The critical points are zero and three. Test values at negative one, one, and four are negative sixteen, negative eight, and sixty-four.",
+          "show": "\\( f'(-1)=-16,\\ f'(1)=-8,\\ f'(4)=64 \\)"
+        },
+        {
+          "say": "At zero the sign is negative on both sides, so there is no extremum. At three the sign changes from negative to positive, so f has a local minimum, and its value is negative twenty-seven.",
+          "show": "\\( x=0 \\): none &nbsp;&nbsp; \\( x=3 \\): min, \\( f(3)=-27 \\)"
+        },
+        {
+          "say": "For x to the five-thirds minus five x to the two-thirds, the critical points are x equals two, and x equals zero, where f prime does not exist. The signs are plus, minus, plus. So zero is a local maximum at a cusp, and two is a local minimum.",
+          "show": "\\( f'(x)=\\dfrac{5(x-2)}{3\\sqrt[3]{x}} \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "increasing and decreasing functions, sign charts, and the First Derivative Test",
+    "quick": [
+      "What does the sign of f' tell me?",
+      "How do I make a sign chart?",
+      "How does the First Derivative Test work?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "sign",
+          "increasing",
+          "decreasing",
+          "positive",
+          "negative"
+        ],
+        "w": 1.2,
+        "a": "If f' > 0 on an interval, f is increasing there. If f' < 0, f is decreasing. The reason is the Mean Value Theorem: f(x2) - f(x1) = f'(c)(x2 - x1), and x2 - x1 is positive."
+      },
+      {
+        "k": [
+          "sign chart",
+          "chart",
+          "test point",
+          "number line"
+        ],
+        "w": 1.2,
+        "a": "Sign chart: (1) find f'; (2) mark every critical point, and any x where f is not defined, on a number line; (3) test one point in each interval; (4) read the sign of f' there, and so whether f increases or decreases."
+      },
+      {
+        "k": [
+          "first derivative",
+          "test",
+          "max",
+          "min",
+          "classify"
+        ],
+        "a": "At a critical point c where f is continuous: if f' changes from + to -, local maximum; from - to +, local minimum; if f' does not change sign, no extremum."
+      },
+      {
+        "k": [
+          "alternate",
+          "guess",
+          "x^4",
+          "x^2",
+          "mistake",
+          "common"
+        ],
+        "a": "Do not guess that signs alternate. For f(x) = x^4 - 4x^3, f'(x) = 4x^2(x - 3) is negative on both sides of x = 0, so there is no extremum at 0. Test one point per interval."
+      },
+      {
+        "k": [
+          "cusp",
+          "does not exist",
+          "5/3"
+        ],
+        "a": "A critical point where f' does not exist can still be an extremum. For x^(5/3) - 5x^(2/3), the sign of f' goes +, -, + around x = 0 and x = 2: a local maximum at the cusp x = 0, and a local minimum at x = 2."
+      },
+      {
+        "k": [
+          "graph",
+          "calculator",
+          "tool",
+          "desmos"
+        ],
+        "a": "A graph is a check, not a proof: a small hill or a cusp can hide outside the window. The sign chart is the argument; the picture is the check."
+      }
+    ]
+  }
+}

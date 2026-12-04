@@ -1,0 +1,145 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "suspects",
+      "title": "Suspects: Critical Points",
+      "steps": [
+        {
+          "say": "A local maximum or local minimum only has to beat its neighbors. It does not have to be the highest point of the whole graph.",
+          "show": "local: it beats the points \\(\\textit{near}\\) it"
+        },
+        {
+          "say": "A critical point is a number c in the domain of f where f prime of c is zero, or where f prime of c does not exist.",
+          "show": "\\( f'(c)=0 \\) &nbsp; or &nbsp; \\( f'(c) \\) does not exist"
+        },
+        {
+          "say": "Fermat's Theorem says that if f has a local maximum or minimum at an interior point c, then c is a critical point.",
+          "show": "local extremum at interior \\(c\\) \\(\\Rightarrow\\) \\(c\\) is a critical point"
+        },
+        {
+          "say": "It runs one way only. Every local extremum sits at a critical point, but not every critical point is a local extremum. A critical point is a suspect, and not a verdict.",
+          "show": "a critical point: a suspect, not a verdict"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "finding",
+      "title": "Finding Critical Points",
+      "steps": [
+        {
+          "say": "To find critical points, do two separate jobs. First, solve f prime of x equals zero. Second, look for any x in the domain where f prime fails to exist.",
+          "show": "1. solve \\( f'(x)=0 \\) &nbsp; 2. find where \\( f'(x) \\) does not exist"
+        },
+        {
+          "say": "Take f of x equals x cubed minus three x squared minus nine x plus five. The derivative is three times x minus three, times x plus one.",
+          "show": "\\( f'(x)=3x^2-6x-9=3(x-3)(x+1) \\)"
+        },
+        {
+          "say": "So the critical points are x equals negative one and x equals three. The points on the graph are negative one, ten, and three, negative twenty-two.",
+          "show": "\\( (-1,10) \\) &nbsp;&nbsp; \\( (3,-22) \\)"
+        },
+        {
+          "say": "Now f of x equals x to the two-thirds. No x makes the derivative zero, but f prime does not exist at zero, and zero is in the domain. So x equals zero is a critical point.",
+          "show": "\\( f'(x)=\\dfrac{2}{3\\sqrt[3]{x}} \\), &nbsp; critical point at \\( x=0 \\)"
+        },
+        {
+          "say": "For f of x equals one over x, zero is not in the domain, so zero is not a critical point. That function has no critical points at all.",
+          "show": "\\( 0 \\) is not in the domain of \\( \\dfrac1x \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "verdict",
+      "title": "Suspects, Not Verdicts",
+      "steps": [
+        {
+          "say": "Take f of x equals x cubed. Its derivative, three x squared, is zero at x equals zero, so zero is a critical point.",
+          "show": "\\( f'(x)=3x^2 \\), &nbsp; \\( f'(0)=0 \\)"
+        },
+        {
+          "say": "But f of x is less than f of zero for every x to the left, and greater than f of zero for every x to the right. The point is neither a peak nor a valley.",
+          "show": "\\( x<0:\\ f(x)<f(0) \\) &nbsp;&nbsp; \\( x>0:\\ f(x)>f(0) \\)"
+        },
+        {
+          "say": "A critical point shows only that an extremum is possible there. To say more, you need more evidence.",
+          "show": "possible \\(\\neq\\) proved"
+        },
+        {
+          "say": "A friend who says a zero derivative means a peak or a valley has reversed Fermat's Theorem. Use x cubed as your evidence.",
+          "show": "\\( f'(c)=0 \\ \\not\\Rightarrow\\ \\) extremum"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "critical points, local extrema, and Fermat's Theorem",
+    "quick": [
+      "What is a critical point?",
+      "What is Fermat's Theorem?",
+      "Is every critical point a peak or a valley?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "critical point",
+          "critical number",
+          "define"
+        ],
+        "w": 1.2,
+        "a": "A number c in the domain of f is a critical point if f'(c) = 0 or f'(c) does not exist. To find them, do two separate jobs: solve f'(x) = 0, then look for places in the domain where f'(x) fails to exist."
+      },
+      {
+        "k": [
+          "fermat",
+          "theorem",
+          "search rule"
+        ],
+        "a": "Fermat's Theorem for Local Extrema: if f has a local maximum or local minimum at c in the interior of its domain, then c is a critical point. It runs one way: every local extremum is at a critical point."
+      },
+      {
+        "k": [
+          "every",
+          "peak",
+          "valley",
+          "suspect",
+          "verdict",
+          "x^3",
+          "cubed"
+        ],
+        "w": 1.2,
+        "a": "No. A critical point is a suspect, not a verdict. For f(x) = x^3, f'(0) = 0, so 0 is a critical point, but the graph keeps rising through it: neither a peak nor a valley."
+      },
+      {
+        "k": [
+          "local",
+          "neighbors",
+          "nearby"
+        ],
+        "a": "A local maximum only has to beat the points near it. It does not have to be the highest point of the whole graph. Comparing against the whole domain is a different question, absolute extrema, in Lesson 10.03."
+      },
+      {
+        "k": [
+          "does not exist",
+          "cusp",
+          "corner",
+          "x^(2/3)",
+          "domain",
+          "1/x"
+        ],
+        "a": "A point where f'(x) does not exist is a critical point only if it is in the domain of f. For x^(2/3), f'(0) does not exist but f(0) = 0, so 0 is a critical point. For 1/x, 0 is not in the domain, so it is not."
+      },
+      {
+        "k": [
+          "mistake",
+          "wrong",
+          "common",
+          "miss"
+        ],
+        "a": "Skipping the second job is the most common way to lose a critical point: solving f'(x) = 0 only, and forgetting the places where f' does not exist."
+      }
+    ]
+  }
+}
