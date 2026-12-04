@@ -1,0 +1,130 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "joints",
+      "title": "The Semester as One Chain",
+      "steps": [
+        {
+          "say": "Slope and area look like two subjects. This semester they turned out to be one subject, read in two directions. Here is the chain, one module handing something to the next.",
+          "show": "slope \\(\\longleftrightarrow\\) area"
+        },
+        {
+          "say": "Modules nine to twelve put the derivative to work: tangent lines and linear approximation, extrema, the shape of a curve, optimization, motion, and related rates. Modules thirteen to sixteen built the integral from rectangles, tied it to the derivative, and then measured area, average value, and volume.",
+          "show": "derivative side \\(\\to\\) integral side"
+        },
+        {
+          "say": "Joint one. Accumulate the area under t squared from zero to x and you get x cubed over three. Differentiate that and you get x squared, the height you started with. That is Part 1 of the Fundamental Theorem.",
+          "show": "\\( \\dfrac{d}{dx}\\int_0^x t^2\\,dt=x^2 \\)"
+        },
+        {
+          "say": "Joint two. If F of x is the integral of f from zero to x, then F prime is f and F double prime is f prime. So the graph of f is the slope graph of F, and the graph reading you learned in Module eleven runs in reverse.",
+          "show": "\\( F'=f,\\quad F''=f' \\)"
+        },
+        {
+          "say": "Joint three. The Mean Value Theorem says some point inside an interval has the average rate. The integral version says a continuous function takes its average value somewhere. For x squared on zero to three, the average value is three, reached at root three.",
+          "show": "\\( f(\\sqrt3)=3 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "tool",
+      "title": "Which Tool Does This Call For?",
+      "steps": [
+        {
+          "say": "A problem on the final will not say disk method at the top. It will hand you a situation, and recognizing the tool is part of the work.",
+          "show": "name the tool before you solve"
+        },
+        {
+          "say": "Ask three questions in order. First: am I given a function and asked how it changes, or where it is largest or smallest? That is the derivative side.",
+          "show": "1. how it changes, largest, smallest"
+        },
+        {
+          "say": "Second: am I given a rate or a shape and asked for a total, an area, an average, or a volume? That is the integral side.",
+          "show": "2. total, area, average, volume"
+        },
+        {
+          "say": "Third: am I given an equation about rates and asked for the function? That is a differential equation. Asking these in order before you pick up the pencil is a habit, not a trick.",
+          "show": "3. an equation about rates, find the function"
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "slug": "honest",
+      "title": "What Are You Entitled to Claim?",
+      "steps": [
+        {
+          "say": "Honesty in mathematics has a precise meaning. You may claim only what a theorem's hypotheses, a model's units, and your own justification entitle you to claim.",
+          "show": "hypotheses, units, justification"
+        },
+        {
+          "say": "When a hypothesis fails, the theorem has made no promise. The integral of one over x squared from negative one to one is not negative two, because the function is not continuous on that interval.",
+          "show": "\\( \\displaystyle\\int_{-1}^{1}\\frac1{x^2}\\,dx\\ne-2 \\)"
+        },
+        {
+          "say": "A critical point is only a candidate. For x cubed, the derivative is zero at zero, but the sign of the derivative does not change, so it is neither a maximum nor a minimum.",
+          "show": "\\( f'(0)=0 \\) is not enough"
+        },
+        {
+          "say": "And in an optimization problem, one critical point is not yet a maximum. You owe a justification, such as a sign change of the derivative, or a negative second derivative.",
+          "show": "justify the maximum"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the Semester 2 review: how the semester's ideas connect, choosing the right tool for an unlabeled problem, and checking what a theorem actually promises",
+    "quick": [
+      "How do slope and area connect?",
+      "How do I pick the right tool?",
+      "What does honest reasoning mean here?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "connect",
+          "inverse",
+          "fundamental",
+          "slope",
+          "area",
+          "one subject"
+        ],
+        "a": "The Fundamental Theorem says differentiating and accumulating undo each other. For f(t) = t^2, the accumulated area from 0 to x is x^3/3, and differentiating it returns x^2. Part 2 runs it the other way: find an antiderivative F and compute F(b) - F(a).",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "tool",
+          "which",
+          "choose",
+          "pick",
+          "label",
+          "start"
+        ],
+        "a": "Ask three questions in order. Is the problem about how a function changes or where it is largest or smallest (derivative side)? A total, area, average or volume from a rate or shape (integral side)? An equation about rates where you want the function (differential equation)?"
+      },
+      {
+        "k": [
+          "honest",
+          "hypothes",
+          "entitled",
+          "claim",
+          "justify",
+          "continuous"
+        ],
+        "a": "You may claim only what a theorem's hypotheses, a model's units, and your own justification support. When a hypothesis fails, as with 1/x^2 on [-1, 1], the theorem has made no promise."
+      },
+      {
+        "k": [
+          "final",
+          "exam",
+          "review activity",
+          "prepare"
+        ],
+        "a": "The Review Activity is the dress rehearsal for the final: a mixed set with no unit labels, and a one-page field guide you build yourself. Ask me about a concept; I will not give answers to the activity or the exam."
+      }
+    ]
+  }
+}
