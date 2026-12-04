@@ -1,0 +1,149 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "average",
+      "title": "The Average of Infinitely Many Values",
+      "steps": [
+        {
+          "say": "The average of a few numbers is easy: add them up and divide by how many. But a temperature, a velocity, or a rate of flow takes infinitely many values over an interval. What is the average of infinitely many?",
+          "show": "average of infinitely many values"
+        },
+        {
+          "say": "Divide the interval from a to b into n pieces of width delta x, and sample the function in each piece. The average of the samples equals one over b minus a, times a Riemann sum.",
+          "show": "\\( \\dfrac{1}{b-a}\\sum f(x_i)\\Delta x \\)"
+        },
+        {
+          "say": "As n grows, the Riemann sum approaches the integral. So the average value of f on a to b is one over b minus a, times the integral from a to b of f of x, d x.",
+          "show": "\\( f_{\\text{avg}}=\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx \\)"
+        },
+        {
+          "say": "Example: the average value of x squared on zero to three. The integral is nine, divided by three, is three. That is less than the largest value, nine, and more than the smallest, zero, as an average must be.",
+          "show": "\\( f_{\\text{avg}}=3 \\)"
+        },
+        {
+          "say": "Rewrite the definition: average times b minus a equals the integral. The right side is the area under the curve. The left side is a rectangle with height equal to the average. The average value levels the hills into the valleys.",
+          "show": "same-area rectangle"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "mvt",
+      "title": "The Mean Value Theorem for Integrals",
+      "steps": [
+        {
+          "say": "Does a continuous function always attain its own average value somewhere? Yes, and the reason is a meeting of two earlier theorems.",
+          "show": "\\( f(c)=f_{\\text{avg}} \\)"
+        },
+        {
+          "say": "Because f is continuous on a closed interval, the Extreme Value Theorem gives a minimum m and a maximum M. Integrating the inequality gives m times b minus a, at most the integral, at most M times b minus a. Dividing by b minus a puts the average between m and M.",
+          "show": "\\( m\\le f_{\\text{avg}}\\le M \\)"
+        },
+        {
+          "say": "The Intermediate Value Theorem says a continuous function takes every value between its minimum and its maximum. So f takes the value of the average at some c in the interval.",
+          "show": "Extreme Value + Intermediate Value"
+        },
+        {
+          "say": "Example: f of x equals three x squared minus two x on one to three. The integral is eighteen, so the average is nine. Solving three c squared minus two c equals nine gives two roots, and only the plus root, about two point one oh, lies in the interval. Discard the other.",
+          "show": "\\( c=\\dfrac{1+2\\sqrt7}{3}\\approx2.10 \\)"
+        },
+        {
+          "say": "A common mistake: the average value is not the average of the endpoint values. For x squared on zero to three, the endpoints give four and a half, but the true average is three. Only the integral accounts for how long the curve spends low.",
+          "show": "\\( 4.5\\ne3 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "rate",
+      "title": "Average Value of a Rate",
+      "steps": [
+        {
+          "say": "Average value matters most when the function is a rate. The integral of a rate is the total change, so dividing by the time gives the average rate. For velocity, that is net displacement over time.",
+          "show": "\\( v_{\\text{avg}}=\\dfrac{s(b)-s(a)}{b-a} \\)"
+        },
+        {
+          "say": "A particle has velocity t squared minus four t plus three on zero to four. It moves forward, then backward, then forward. The three integrals are four thirds, negative four thirds, and four thirds.",
+          "show": "\\( \\tfrac43,\\;-\\tfrac43,\\;\\tfrac43 \\)"
+        },
+        {
+          "say": "Average velocity uses the signed total: one fourth of four thirds, which is one third. Backward motion subtracts.",
+          "show": "\\( v_{\\text{avg}}=\\tfrac13 \\)"
+        },
+        {
+          "say": "Average speed uses the absolute value: one fourth of four thirds plus four thirds plus four thirds, which is one. All motion counts. They differ because the particle turned around.",
+          "show": "\\( \\dfrac14\\int_0^4|v|\\,dt=1 \\)"
+        },
+        {
+          "say": "From data, a rover's speed is measured every two seconds: zero, ten, fourteen, twelve, four. The Trapezoidal Rule gives seventy-six meters. Divide by eight seconds: an average speed of about nine point five meters per second.",
+          "show": "\\( \\dfrac{76}{8}=9.5 \\) m/s"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "average value of a function, the Mean Value Theorem for Integrals, and average velocity versus average speed",
+    "quick": [
+      "What is the average value formula?",
+      "Why must a continuous function reach its average?",
+      "Average velocity or average speed?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "formula",
+          "average value",
+          "define",
+          "definition",
+          "mean"
+        ],
+        "a": "The average value of a continuous f on [a, b] is f_avg = (1/(b - a)) times the integral of f from a to b. Equivalently, f_avg times (b - a) equals the area under the curve: it is the height of the rectangle with the same area.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "theorem",
+          "attain",
+          "reach",
+          "prove",
+          "proof",
+          "guarantee",
+          "c"
+        ],
+        "a": "The Mean Value Theorem for Integrals says a continuous f takes its average value at some c in [a, b]. Proof idea: the Extreme Value Theorem puts the average between the minimum m and the maximum M, and the Intermediate Value Theorem says f takes every value between m and M.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "find c",
+          "solve",
+          "outside",
+          "discard",
+          "two roots"
+        ],
+        "a": "To find c, solve f(c) = f_avg. Solving can return extra solutions, so keep only those that lie inside [a, b]."
+      },
+      {
+        "k": [
+          "endpoint",
+          "average of",
+          "two ends",
+          "mistake"
+        ],
+        "a": "The average value is not the average of the endpoint values. For x^2 on [0, 3] the endpoints give 4.5 but the true average is 3. The shortcut only works for a straight line."
+      },
+      {
+        "k": [
+          "velocity",
+          "speed",
+          "displacement",
+          "distance",
+          "absolute",
+          "turn"
+        ],
+        "a": "Average velocity is (1/(b - a)) times the integral of v, which is net displacement over time, so backward motion subtracts. Average speed uses |v|, which is total distance over time. They differ when the object turns around."
+      }
+    ]
+  }
+}

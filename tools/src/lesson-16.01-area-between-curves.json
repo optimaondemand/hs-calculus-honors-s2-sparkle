@@ -1,0 +1,154 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "topbottom",
+      "title": "Top Minus Bottom",
+      "steps": [
+        {
+          "say": "You can find the area under one curve. What if a region is trapped between two? The idea is nothing more than subtraction: the area under the top curve minus the area under the bottom curve.",
+          "show": "area between = top \\(-\\) bottom"
+        },
+        {
+          "say": "Take the region between y equals the square root of x and y equals x squared, from x equal zero to x equal one. A thin vertical strip at x has height the square root of x minus x squared, and width d x.",
+          "show": "\\( \\sqrt x-x^2 \\)"
+        },
+        {
+          "say": "Add the strips: the integral from zero to one of x to the one half minus x squared, d x. That is two thirds x to the three halves, minus one third x cubed, from zero to one. Two thirds minus one third is one third.",
+          "show": "\\( A=\\tfrac23-\\tfrac13=\\tfrac13 \\)"
+        },
+        {
+          "say": "Check it the other way. The area under the square root of x is two thirds, the area under x squared is one third, and the difference is one third. The two routes agree.",
+          "show": "\\( \\tfrac23-\\tfrac13=\\tfrac13 \\)"
+        },
+        {
+          "say": "The formula needs the curves in the right order, but it does not need either curve to be above the x axis. Shift both curves by the same amount and every strip keeps the same height. The only thing that matters is which curve is higher.",
+          "show": "which curve is higher?"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "limits",
+      "title": "Finding the Limits, and Sketching First",
+      "steps": [
+        {
+          "say": "Often a problem says only: the region enclosed by these curves. The limits are the x values where the curves cross. The method has three steps, and the first one is a drawing.",
+          "show": "sketch, intersect, integrate"
+        },
+        {
+          "say": "Sketch both curves and shade the region. Find the intersections by setting the two expressions equal and solving. Then integrate top minus bottom between the limits.",
+          "show": "sketch \\(\\to\\) limits \\(\\to\\) top \\(-\\) bottom"
+        },
+        {
+          "say": "Example: y equals x squared and y equals x plus two. Setting x squared equal to x plus two gives x equals negative one and x equals two. At x equal zero the line gives two and the parabola gives zero, so the line is on top.",
+          "show": "\\( x=-1,\\;x=2 \\)"
+        },
+        {
+          "say": "The area is the integral from negative one to two of x plus two minus x squared, d x. That comes to nine halves.",
+          "show": "\\( A=\\tfrac92 \\)"
+        },
+        {
+          "say": "Sometimes the curves cross inside the interval and the roles swap. One integral of top minus bottom is then wrong, because positive and negative pieces cancel. Split at each crossing.",
+          "show": "split at every crossing"
+        },
+        {
+          "say": "For y equals x and y equals x cubed, the curves cross at negative one, zero, and one. Integrating x minus x cubed from negative one to one in one go gives zero, because the function is odd. But the region has area one half. The sketch is what warns you.",
+          "show": "\\( \\int_{-1}^{1}(x-x^3)\\,dx=0 \\), but \\( A=\\tfrac12 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "ydir",
+      "title": "When y Is the Better Variable",
+      "steps": [
+        {
+          "say": "Everything so far sliced the region into vertical strips. Some regions are easier to slice into horizontal strips. The rule is the same, turned a quarter turn: right minus left, integrated with respect to y.",
+          "show": "right \\(-\\) left, \\( dy \\)"
+        },
+        {
+          "say": "Take the region above the x axis, bounded above by y equals the square root of x, and on the right by the line y equals x minus two. The curves meet only at the point four, two. The root x equals one is extraneous, from squaring.",
+          "show": "meet at \\( (4,2) \\)"
+        },
+        {
+          "say": "With vertical strips the bottom boundary changes, so you need two integrals. With horizontal strips, solve each curve for x: the left boundary is y squared and the right boundary is y plus two. One integral does it.",
+          "show": "\\( \\int_0^2\\left[(y+2)-y^2\\right]dy \\)"
+        },
+        {
+          "say": "Both routes give ten thirds. Same area, one integral instead of two. Choosing the direction is a matter of looking at the sketch and asking where the boundary curves change.",
+          "show": "\\( A=\\tfrac{10}{3} \\)"
+        },
+        {
+          "say": "A graphing tool will shade the region and evaluate the integral in a moment. It will not tell you which curve is on top, or whether you needed two integrals. Use a tool to check an answer you have set up by hand, never to decide the setup.",
+          "show": "tools check; you decide the setup"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "area between curves: top minus bottom, finding limits, splitting where curves cross, and integrating in y",
+    "quick": [
+      "How do I know which curve is on top?",
+      "When do I split the integral?",
+      "When should I integrate in y?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "top",
+          "bottom",
+          "formula",
+          "area between",
+          "subtract"
+        ],
+        "a": "The area between two curves is the integral of top minus bottom, A = the integral from a to b of [f(x) - g(x)] dx, where f is at or above g on [a, b]. It does not matter whether the curves are above the x-axis; only which is higher.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "on top",
+          "which",
+          "sketch",
+          "order",
+          "test",
+          "negative"
+        ],
+        "a": "Sketch both curves, then test one x-value between the limits in both expressions: the larger output is the top curve. If you get a negative area, you subtracted in the wrong order, so swap."
+      },
+      {
+        "k": [
+          "limit",
+          "intersect",
+          "intersection",
+          "cross",
+          "enclosed",
+          "equal"
+        ],
+        "a": "When a problem says 'the region enclosed by', the limits are the x-values where the curves meet. Set the two expressions equal and solve. If you squared during solving, check each root in the original equation for extraneous ones."
+      },
+      {
+        "k": [
+          "split",
+          "switch",
+          "cancel",
+          "odd",
+          "inside",
+          "zero"
+        ],
+        "a": "If the curves cross inside your interval, the top and bottom swap there. Find every intersection and write one integral of (top minus bottom) for each piece. One integral across the crossing lets positive and negative pieces cancel."
+      },
+      {
+        "k": [
+          "y",
+          "horizontal",
+          "right",
+          "left",
+          "dy",
+          "two integrals"
+        ],
+        "a": "Integrate in y when the curves are easier to write as x in terms of y, or when the top or bottom boundary changes formula partway across so vertical strips need two integrals. Then the area is the integral of (right minus left) dy, between the lowest and highest y."
+      }
+    ]
+  }
+}

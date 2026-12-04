@@ -1,0 +1,52 @@
+{
+  "canvas_id": 18676,
+  "kind": "pset",
+  "key": "calch-w34-ps",
+  "module": 16,
+  "module_title": "Area, Average Value, and Volume",
+  "checks": [
+    "I attempted every problem.",
+    "I sketched the region and one typical slice for each problem and labeled the slice.",
+    "I said in words why the integrand is a difference of squares on problems 6 and 7.",
+    "I showed my algebra step by step, kept my work neat and vertical, and labeled each final answer.",
+    "My work is ready to upload as one PDF or image file with all pages."
+  ],
+  "ask": {
+    "scope": "the Week 34 problem set (I can point you to the right lesson, but I will not give answers)",
+    "quick": [
+      "How do I submit this?",
+      "Where do I start?",
+      "What counts for full credit?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "submit",
+          "upload",
+          "turn in",
+          "pdf",
+          "scan"
+        ],
+        "a": "Finish the Finish tab and download your PDF if you typed your work here, or work on paper and upload one PDF or image file with all pages through the Canvas assignment."
+      },
+      {
+        "k": [
+          "start",
+          "stuck",
+          "help",
+          "lesson"
+        ],
+        "a": "If you get stuck, revisit Lessons 16.03 and 16.04 and bring your question to office hours. Find the lesson example that looks most like your problem and copy its steps with your own numbers."
+      },
+      {
+        "k": [
+          "credit",
+          "grade",
+          "score",
+          "points"
+        ],
+        "a": "This set is scored on completion and good-faith effort. Attempt every problem, sketch the region and one typical slice for each, label each final answer, and say in words why the integrand is a difference of squares on problems 6 and 7."
+      }
+    ]
+  }
+}

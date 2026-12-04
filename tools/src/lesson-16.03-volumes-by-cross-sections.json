@@ -1,0 +1,147 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "slabs",
+      "title": "Slicing a Solid into Known Cross-Sections",
+      "steps": [
+        {
+          "say": "If you know the area of every slice of a solid, you can find the volume of the whole thing, even when the solid has no name. Think of a loaf of bread, sliced thin.",
+          "show": "slice, measure, add"
+        },
+        {
+          "say": "Suppose a solid lies between x equals a and x equals b, and the slice at x has area A of x. A slab of thickness delta x has volume about A of x times delta x. Add the slabs and let delta x shrink.",
+          "show": "\\( V=\\int_a^b A(x)\\,dx \\)"
+        },
+        {
+          "say": "The hard part is never the integral. It is finding A of x from a picture. Sketch the base region and a typical slice. Find the slice length s. Write the area in terms of s. Then integrate between the limits.",
+          "show": "sketch, find \\(s\\), write \\(A\\), integrate"
+        },
+        {
+          "say": "Squares: the base is the region under y equals x squared from zero to two. The slice length is s equals x squared, the area is s squared, which is x to the fourth. The volume is thirty-two fifths.",
+          "show": "\\( V=\\int_0^2x^4\\,dx=\\tfrac{32}{5} \\)"
+        },
+        {
+          "say": "Semicircles: the slice across the base is the diameter, so the radius is s over two. The area is pi over eight times s squared. A common mistake is to treat s as the radius. Decide whether the base length is a side, a diameter, or a radius before you write A.",
+          "show": "\\( A=\\tfrac{\\pi}{8}s^2 \\)"
+        },
+        {
+          "say": "Equilateral triangles on the disk x squared plus y squared at most four: the chord has length two times the square root of four minus x squared, and the area is root three over four times s squared. The volume is thirty-two root three over three.",
+          "show": "\\( V=\\dfrac{32\\sqrt3}{3} \\)"
+        },
+        {
+          "say": "A sanity check: use disks with the same chord as diameter and the volume is thirty-two pi over three, exactly four thirds pi r cubed for a sphere of radius two. The method recovers a result Archimedes was proud of.",
+          "show": "\\( \\tfrac43\\pi r^3 \\) with \\( r=2 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "directions",
+      "title": "Slicing in Other Directions",
+      "steps": [
+        {
+          "say": "Slices do not have to be perpendicular to the x axis. When the base region is described more naturally as x in terms of y, slice perpendicular to the y axis and integrate A of y, d y. The routine is identical; only the variable changes.",
+          "show": "\\( V=\\int_c^d A(y)\\,dy \\)"
+        },
+        {
+          "say": "Example: the base is bounded by y equals x squared, the y axis, and the line y equals four. Cross-sections perpendicular to the y axis are squares. At height y the slice runs from zero out to x equals the square root of y.",
+          "show": "\\( s=\\sqrt y \\)"
+        },
+        {
+          "say": "So A of y equals y, and y runs from zero to four. The integral of y d y is y squared over two, from zero to four, which is eight.",
+          "show": "\\( V=\\int_0^4 y\\,dy=8 \\)"
+        },
+        {
+          "say": "The slice direction told us which variable to use, and the limits came from the range of that variable, zero to four for y. A typical error is to integrate A of y using the x limits.",
+          "show": "limits come from the slicing variable"
+        },
+        {
+          "say": "Choosing the cross-section area: squares with side s have area s squared. Semicircles with diameter s have pi over eight s squared. Isosceles right triangles with legs s have s squared over two. Equilateral triangles with side s have root three over four s squared.",
+          "show": "\\( s^2,\\ \\tfrac{\\pi}{8}s^2,\\ \\tfrac{s^2}{2},\\ \\tfrac{\\sqrt3}{4}s^2 \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "thinking",
+      "title": "Where the Thinking Lives",
+      "steps": [
+        {
+          "say": "Graphing software and computer algebra systems can integrate A of x in a moment, and can even draw the solid. They cannot decide whether the slice length is a side, a diameter, or a radius, because that decision lives in the wording of the problem.",
+          "show": "the decision is in the wording"
+        },
+        {
+          "say": "A tool handed the wrong A of x will integrate it flawlessly and return a confident, wrong volume. If an assistant or a calculator gives you a volume, treat it as a claim to be checked.",
+          "show": "a claim to be checked"
+        },
+        {
+          "say": "Ask for the setup, not only the answer: what is s, what is A, what are the limits? Then test the setup with a special case. Replace the base by a shape whose volume you know, as we did with the sphere.",
+          "show": "test with a special case"
+        },
+        {
+          "say": "The discipline is the same as in optimization and related rates: sketch first, name s, write A, then integrate. The calculus is the easy part. The honest work is turning a picture or a sentence into a function.",
+          "show": "picture \\(\\to\\) function \\(\\to\\) integral"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "volumes by cross-sections: A(x), side versus diameter versus radius, slicing in x or y, and checking a setup with a special case",
+    "quick": [
+      "How do I find A(x)?",
+      "Side, diameter, or radius?",
+      "Which limits do I use?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "a(x)",
+          "area of slice",
+          "cross-section",
+          "cross section",
+          "formula",
+          "volume",
+          "find"
+        ],
+        "a": "V = the integral of A(x) dx, where A(x) is the area of the cross-section at x. Routine: sketch the base and a typical slice, find the slice length s across the base, write A in terms of s, then integrate between the limits where slices begin and end.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "side",
+          "diameter",
+          "radius",
+          "semicircle",
+          "pi/8",
+          "triangle"
+        ],
+        "a": "Decide what the slice length s is before writing A. Squares: A = s^2. Semicircle with diameter s: A = (pi/8)s^2, since the radius is s/2. Isosceles right triangle with legs s: A = s^2/2. Equilateral triangle with side s: A = (sqrt(3)/4)s^2."
+      },
+      {
+        "k": [
+          "limit",
+          "y",
+          "x",
+          "perpendicular",
+          "direction",
+          "range"
+        ],
+        "a": "The slices are perpendicular to the axis you integrate along, and the limits come from the range of that variable. Slices perpendicular to the y-axis mean A(y) dy with y-limits; do not use the x-limits there."
+      },
+      {
+        "k": [
+          "check",
+          "test",
+          "sanity",
+          "sphere",
+          "special case",
+          "ai",
+          "calculator",
+          "tool"
+        ],
+        "a": "Test a setup with a special case: put the method on a base whose volume you already know. A circular base with disk cross-sections gives (4/3) pi r^3 for a sphere. A tool will integrate whatever A(x) you give it, even a wrong one, so the setup has to be your own work."
+      }
+    ]
+  }
+}

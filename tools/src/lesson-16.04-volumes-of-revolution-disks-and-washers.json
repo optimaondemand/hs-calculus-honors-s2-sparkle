@@ -1,0 +1,151 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "disks",
+      "title": "Spinning a Region into Disks",
+      "steps": [
+        {
+          "say": "Spin any flat region around a line and the solid you make has circles for cross-sections, so its volume is nearly written for you. A solid of revolution is what a potter's wheel or a lathe produces.",
+          "show": "every slice is a circle or a ring"
+        },
+        {
+          "say": "Spin the region between y equals f of x and the x axis, from a to b, about the x axis. The slice at x is a disk of radius f of x, with area pi times f of x squared.",
+          "show": "\\( V=\\pi\\int_a^b [f(x)]^2\\,dx \\)"
+        },
+        {
+          "say": "Example: spin the region under the square root of x on zero to four about the x axis. The radius is root x, the area is pi x, and the volume is pi times x squared over two from zero to four: eight pi.",
+          "show": "\\( V=8\\pi \\)"
+        },
+        {
+          "say": "Check the method on known solids. The upper half of a circle of radius r gives a sphere, four thirds pi r cubed. The line y equals r over h times x gives a cone, one third pi r squared h.",
+          "show": "\\( \\tfrac43\\pi r^3,\\quad \\tfrac13\\pi r^2h \\)"
+        },
+        {
+          "say": "About the y axis, slice perpendicular to the y axis and integrate in y. Spin the region bounded by y equals x squared, the y axis, and y equals four. At height y the radius is root y, and the volume is pi times the integral of y, d y, which is eight pi.",
+          "show": "\\( V=\\pi\\int_0^4y\\,dy=8\\pi \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "washers",
+      "title": "Washers, and Other Axes of Rotation",
+      "steps": [
+        {
+          "say": "When the region does not touch the axis of rotation, the solid has a hole, and each cross-section is a washer: a disk with a smaller disk removed. With outer radius R and inner radius r, the area is pi R squared minus pi r squared.",
+          "show": "\\( V=\\pi\\int_a^b (R^2-r^2)\\,dx \\)"
+        },
+        {
+          "say": "R is the distance from the axis to the far edge of the region, and r is the distance to the near edge. Example: the region between y equals x and y equals x squared on zero to one, spun about the x axis. R is x and r is x squared. The volume is two pi over fifteen.",
+          "show": "\\( V=\\dfrac{2\\pi}{15} \\)"
+        },
+        {
+          "say": "A common mistake: the washer area is pi R squared minus pi r squared, not pi times R minus r, squared. That wrong version gives pi over thirty, the volume of a solid whose radius is the gap between the curves. Square each radius first, then subtract.",
+          "show": "square each radius first, then subtract"
+        },
+        {
+          "say": "Spin the same region about the y axis, and it gives pi over six, not two pi over fifteen. The axis of rotation changed what R and r mean. This is why the sketch comes first.",
+          "show": "\\( \\tfrac{\\pi}{6}\\ne\\tfrac{2\\pi}{15} \\)"
+        },
+        {
+          "say": "About a line that is not a coordinate axis, measure distances from that line. Spin the region under the square root of x on zero to four about y equals two. The far edge is the x axis, at distance two, and the near edge is at distance two minus root x. The volume is forty pi over three.",
+          "show": "\\( V=\\dfrac{40\\pi}{3} \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "routine",
+      "title": "The Setup Routine",
+      "steps": [
+        {
+          "say": "A full setup for any solid of revolution follows one routine. First, sketch the region and the axis. Second, draw one typical slice perpendicular to the axis, and ask whether it is a disk or a washer.",
+          "show": "sketch, then slice"
+        },
+        {
+          "say": "Third, label the radii as distances from the axis, not from the origin. Fourth, choose the variable that runs along the axis, so the slice is perpendicular to it, and find its limits. Fifth, integrate pi R squared, or pi times R squared minus r squared.",
+          "show": "radii from the axis, not the origin"
+        },
+        {
+          "say": "There is another method, cylindrical shells, which you may meet in later study. It is not needed here. Disks and washers, together with cross-sections, find every volume you will be asked for in this course.",
+          "show": "disks, washers, cross-sections"
+        },
+        {
+          "say": "Look back over the module. Area between curves, average value, and volume are the same move: a quantity spread out and changing from place to place is cut into pieces small enough to be nearly constant, and the pieces are added back together exactly. That is what the integral is.",
+          "show": "cut, add, let the pieces shrink"
+        },
+        {
+          "say": "A graphing tool can draw a solid of revolution and a computer algebra system can integrate. Neither can tell whether the region lies above or below the axis, so neither can choose R and r for you. Next week is Semester 2 Finals.",
+          "show": "make the setup your own work"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "volumes of revolution: the disk method, the washer method, rotating about other axes, and the setup routine",
+    "quick": [
+      "Disk or washer?",
+      "How do I find R and r?",
+      "What if the axis is y = 2?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "disk",
+          "washer",
+          "formula",
+          "which",
+          "hole",
+          "method"
+        ],
+        "a": "Use disks when the region touches the axis of rotation: V = pi times the integral of R^2. Use washers when it does not and the solid has a hole: V = pi times the integral of (R^2 - r^2), where R is the outer radius and r the inner radius.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "radius",
+          "radii",
+          "R",
+          "far",
+          "near",
+          "distance",
+          "outer",
+          "inner"
+        ],
+        "a": "R and r are distances from the axis of rotation, not from the origin. R is the distance to the far edge of the region and r to the near edge. Draw one slice perpendicular to the axis and label both."
+      },
+      {
+        "k": [
+          "mistake",
+          "(R-r)",
+          "square",
+          "gap",
+          "subtract"
+        ],
+        "a": "The washer area is pi R^2 - pi r^2, not pi (R - r)^2. Square each radius first, then subtract; the wrong version measures a solid whose radius is the gap between the curves."
+      },
+      {
+        "k": [
+          "y = 2",
+          "y=2",
+          "other axis",
+          "line",
+          "y = -1",
+          "about"
+        ],
+        "a": "For an axis such as y = 2 or y = -1, measure each radius from that line. For the region under the square root of x about y = 2, the far edge is the x-axis (distance 2) and the near edge is the curve (distance 2 - sqrt(x))."
+      },
+      {
+        "k": [
+          "different",
+          "x-axis",
+          "y-axis",
+          "same region",
+          "answer"
+        ],
+        "a": "The same region spun about different axes gives different solids, so different volumes. That does not mean either calculation is wrong: the axis changes what R and r mean."
+      }
+    ]
+  }
+}

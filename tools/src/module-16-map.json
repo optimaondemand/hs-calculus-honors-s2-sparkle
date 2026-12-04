@@ -1,0 +1,52 @@
+{
+  "files": {
+    "16.01": "lesson-16.01-area-between-curves",
+    "16.02": "lesson-16.02-average-value-of-a-function",
+    "16.03": "lesson-16.03-volumes-by-cross-sections",
+    "16.04": "lesson-16.04-volumes-of-revolution-disks-and-washers"
+  },
+  "ask": {
+    "scope": "this module: area between curves, average value, volumes by cross-sections, and volumes of revolution",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview",
+          "weeks"
+        ],
+        "a": "Module 16 runs two weeks: area between curves and average value in Week 33 (Lessons 16.01 and 16.02), and volumes by cross-sections and by rotation in Week 34 (Lessons 16.03 and 16.04). The integral adds up area, averages, and volumes. Week 35 is Semester 2 Finals.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 33 and Week 34 problem sets and quizzes, the Module 16 discussion (a post plus one reply), and the Module 16 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "draw",
+          "sketch",
+          "slice",
+          "setup",
+          "axis"
+        ],
+        "a": "Before you write an integral, draw the region and one typical slice, and say what the slice measures. Then ask where it starts and stops, what its area or thickness is, and whether it is measured in x or in y. Almost every mistake in this module is a setup mistake, so check each radius against the axis of rotation."
+      }
+    ]
+  }
+}
