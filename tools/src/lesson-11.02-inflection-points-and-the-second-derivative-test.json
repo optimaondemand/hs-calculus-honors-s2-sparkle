@@ -1,0 +1,152 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "inflection",
+      "title": "Where the Bend Changes",
+      "steps": [
+        {
+          "say": "A point c, f of c on the graph is an inflection point if f is defined at c and the concavity changes there: up on one side, down on the other. So f double prime must change sign at c.",
+          "show": "inflection point: \\( f \\) defined at \\( c \\) and \\( f'' \\) changes sign at \\( c \\)"
+        },
+        {
+          "say": "The candidates are the points in the domain where f double prime is zero or does not exist. A candidate is only a candidate. You confirm it with a sign chart.",
+          "show": "candidates: \\( f''(c)=0 \\) or \\( f''(c) \\) undefined"
+        },
+        {
+          "say": "Here is the trap. Both x cubed and x to the fourth have a horizontal tangent at the origin, and f double prime of zero is zero. For x cubed the sign changes, so it is an inflection point. For x to the fourth the sign does not change, so it is not.",
+          "show": "\\( x^3:\\ f''=6x \\): changes &nbsp;&nbsp; \\( x^4:\\ f''=12x^2 \\): does not"
+        },
+        {
+          "say": "For x to the fourth minus six x squared, f double prime is twelve times x minus one, times x plus one. The sign changes at both zeros, so there are two inflection points, and the y-coordinate of each is negative five.",
+          "show": "\\( (-1,-5) \\) and \\( (1,-5) \\)"
+        },
+        {
+          "say": "Where f double prime is undefined can also work. The cube root of x has an inflection point at the origin, with a vertical tangent. But for x to the two-thirds, the concavity never changes, and for one over x there is no point on the curve at zero. Neither has an inflection point.",
+          "show": "\\( x^{1/3} \\): yes &nbsp;&nbsp; \\( x^{2/3} \\): no &nbsp;&nbsp; \\( \\dfrac1x \\): no"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "second",
+      "title": "The Second Derivative Test",
+      "steps": [
+        {
+          "say": "Suppose f prime of c is zero, so the tangent is horizontal. If the curve is concave up there, c is the bottom of a bowl, a local minimum. If it is concave down, c is the top of a dome, a local maximum.",
+          "show": "\\( f'(c)=0,\\ f''(c)>0 \\Rightarrow \\) local min &nbsp;&nbsp; \\( f''(c)<0 \\Rightarrow \\) local max"
+        },
+        {
+          "say": "If f double prime of c is zero, the test gives no information. The reason is the limit definition: f double prime of c is the limit of f prime of x over x minus c. A positive limit forces f prime to be negative to the left and positive to the right.",
+          "show": "\\( f''(c)=\\lim_{x\\to c}\\dfrac{f'(x)}{x-c} \\)"
+        },
+        {
+          "say": "For x cubed minus three x, f prime is three times x minus one, times x plus one. Then f double prime is six x. At negative one it is negative six, a local maximum at negative one, two. At one it is six, a local minimum at one, negative two.",
+          "show": "\\( f''(-1)=-6 \\Rightarrow \\) max at \\( (-1,2) \\); &nbsp; \\( f''(1)=6 \\Rightarrow \\) min at \\( (1,-2) \\)"
+        },
+        {
+          "say": "When the test is silent, behavior differs. Take x to the fourth, negative x to the fourth, and x cubed. All three have f prime zero and f double prime zero at the origin. The first is a minimum, the second a maximum, and the third neither.",
+          "show": "\\( x^4 \\): min &nbsp; \\( -x^4 \\): max &nbsp; \\( x^3 \\): neither"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "choose",
+      "title": "Choosing the Right Test",
+      "steps": [
+        {
+          "say": "You now own two tests. The First Derivative Test needs the sign of f prime on both sides, and works at any critical point, including cusps and corners. The Second Derivative Test needs only f prime of c equal to zero and the value of f double prime.",
+          "show": "first: sign of \\( f' \\) &nbsp;&nbsp; second: \\( f'(c)=0 \\) and \\( f''(c) \\)"
+        },
+        {
+          "say": "A sensible strategy: try the Second Derivative Test first for a quick answer, and fall back on the First Derivative Test the moment it is silent, or f prime of c does not exist.",
+          "show": "second test first; if silent, first test"
+        },
+        {
+          "say": "For x to the fourth minus four x cubed, the critical points are zero and three. At three, f double prime is thirty-six, so there is a local minimum at three, negative twenty-seven.",
+          "show": "\\( f''(3)=36>0 \\Rightarrow \\) min at \\( (3,-27) \\)"
+        },
+        {
+          "say": "At zero, f double prime is zero, so the test is silent. But f prime is negative on both sides of zero, so there is no extremum there. And zero is also an inflection point, because f double prime changes sign. A horizontal tangent can sit at an inflection point.",
+          "show": "\\( f'(x)=4x^2(x-3)<0 \\) on both sides of \\( 0 \\): no extremum"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "inflection points, the Second Derivative Test, and choosing between the two derivative tests",
+    "quick": [
+      "What is an inflection point?",
+      "How does the Second Derivative Test work?",
+      "When do I use the First Derivative Test instead?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "inflection",
+          "definition",
+          "concavity change"
+        ],
+        "a": "A point (c, f(c)) is an inflection point if f is defined at c and the concavity changes there: concave up on one side, concave down on the other. That needs f'' to change sign at c.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "candidate",
+          "f''=0",
+          "zero",
+          "x^4",
+          "confirm"
+        ],
+        "a": "f''(c) = 0 makes c only a candidate. For f(x) = x^4, f''(0) = 0 but the graph is concave up on both sides, so no inflection. Confirm with a sign chart, and give both coordinates (c, f(c))."
+      },
+      {
+        "k": [
+          "undefined",
+          "cube root",
+          "1/3",
+          "2/3",
+          "domain"
+        ],
+        "a": "f'' can change sign where it is undefined. x^(1/3) has an inflection point at (0, 0). x^(2/3) does not (f'' < 0 on both sides), and 1/x does not (0 is not in the domain, so no point on the curve)."
+      },
+      {
+        "k": [
+          "second derivative test",
+          "second test",
+          "min",
+          "max",
+          "classify"
+        ],
+        "a": "If f'(c) = 0: f''(c) > 0 gives a local minimum, f''(c) < 0 gives a local maximum, and f''(c) = 0 gives no information."
+      },
+      {
+        "k": [
+          "silent",
+          "inconclusive",
+          "fails",
+          "no information"
+        ],
+        "a": "When f''(c) = 0 the Second Derivative Test is silent: x^4 has a minimum, -x^4 a maximum, and x^3 neither, all with f'(0) = f''(0) = 0. Go back to the sign of f'."
+      },
+      {
+        "k": [
+          "which",
+          "choose",
+          "first derivative",
+          "cusp"
+        ],
+        "a": "Try the Second Derivative Test first for speed. Switch to the First Derivative Test when f''(c) = 0 or when f'(c) does not exist (a cusp or corner, like x^(2/3) at 0)."
+      },
+      {
+        "k": [
+          "cubic",
+          "center",
+          "symmetry"
+        ],
+        "a": "Every cubic ax^3 + bx^2 + cx + d (a not 0) has exactly one inflection point, at x = -b/(3a), because f'' = 6ax + 2b changes sign once. It is also the center of symmetry of the graph."
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "files": {
+    "11.01": "lesson-11.01-concavity-and-the-second-derivative",
+    "11.02": "lesson-11.02-inflection-points-and-the-second-derivative-test",
+    "11.03": "lesson-11.03-sketching-a-curve-from-its-derivatives",
+    "11.04": "lesson-11.04-matching-f-f-prime-and-f-double-prime"
+  },
+  "ask": {
+    "scope": "this module: concavity, inflection points, the Second Derivative Test, curve sketching, and matching the graphs of f, f-prime and f-double-prime",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview"
+        ],
+        "a": "Module 11 turns the second derivative into a picture: concavity, inflection points, the Second Derivative Test, a full curve-sketching checklist, and matching the graphs of f, f' and f''."
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 22 and Week 23 problem sets and quizzes, the Module 11 discussion (a post plus one reply), and the Module 11 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "sign",
+          "chart",
+          "candidate"
+        ],
+        "a": "Treat a zero of f' or f'' as a candidate, never a conclusion, and let sign charts decide. Check the domain before you name an inflection point, and use a graphing tool only to check work you have already done by hand."
+      }
+    ]
+  }
+}

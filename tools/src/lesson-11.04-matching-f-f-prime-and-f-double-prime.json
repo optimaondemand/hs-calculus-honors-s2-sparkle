@@ -1,0 +1,154 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "dictionary",
+      "title": "The Dictionary Between the Three Graphs",
+      "steps": [
+        {
+          "say": "Each graph is a record of the slopes of the one before it. The height of f prime is the slope of f. The height of f double prime is the slope of f prime. So a feature of one graph, read the right way, is a feature of the next.",
+          "show": "height of \\( f' \\) = slope of \\( f \\); &nbsp; height of \\( f'' \\) = slope of \\( f' \\)"
+        },
+        {
+          "say": "Two translation rules. A zero of f prime with a sign change is a peak or valley of f. A peak or valley of f prime is a zero of f double prime and an inflection point of f. The same move, one derivative down.",
+          "show": "zero of \\( f' \\) \\( \\to \\) peak or valley of \\( f \\); &nbsp; peak or valley of \\( f' \\) \\( \\to \\) inflection of \\( f \\)"
+        },
+        {
+          "say": "Where f is increasing, f prime is above the axis. Where f is concave up, f prime is rising, and f double prime is above the axis. Where f is concave down, f prime is falling and f double prime is below the axis.",
+          "show": "increasing: \\( f'>0 \\) &nbsp; concave up: \\( f'' >0 \\)"
+        },
+        {
+          "say": "For polynomials there is a sanity check. Each derivative lowers the degree by one. If f is a cubic, f prime is a parabola and f double prime is a line. A cubic cannot be the derivative of a line.",
+          "show": "cubic \\( \\to \\) parabola \\( \\to \\) line"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "matching",
+      "title": "Matching f, f′, and f″",
+      "steps": [
+        {
+          "say": "To match three scrambled graphs, find the graph whose height is zero where another graph has a turning point, and chain from there. The degree count also tells you the order before you analyze a single feature.",
+          "show": "find a zero where another graph turns; chain from there"
+        },
+        {
+          "say": "In Set one, a line is the derivative of a parabola, and a parabola is the derivative of a cubic. So the cubic is f, the parabola is f prime, and the line is f double prime.",
+          "show": "line \\( = f'' \\), parabola \\( = f' \\), cubic \\( = f \\)"
+        },
+        {
+          "say": "In Set two there is a quartic, a cubic, and a parabola. Read the local minima of f from the zeros of f prime where the sign goes from negative to positive. Count the inflection points of f from the sign changes of f double prime.",
+          "show": "minima: \\( f' \\) goes \\( - \\to + \\); &nbsp; inflections: \\( f'' \\) changes sign"
+        },
+        {
+          "say": "Then use a tool the right way. Sketch your predicted f prime on paper from a given f, and only then have the tool draw the true one. Every place your sketch differs is a rule that is not yet automatic.",
+          "show": "predict first, then check"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "exceptions",
+      "title": "Cusps, Corners, and Jumps",
+      "steps": [
+        {
+          "say": "The rules assume f is smooth. For x to the two-thirds, there is a cusp at zero. f prime is two-thirds times x to the negative one-third, which goes to positive infinity from the right and negative infinity from the left. A cusp in f is a vertical asymptote in f prime.",
+          "show": "\\( f'(x)=\\dfrac23x^{-1/3} \\): asymptote at \\( 0 \\)"
+        },
+        {
+          "say": "The second derivative of x to the two-thirds is negative on both sides of zero. The concavity never changes, so the cusp is not an inflection point.",
+          "show": "\\( f''(x)=-\\dfrac29x^{-4/3}<0 \\)"
+        },
+        {
+          "say": "Now x times the absolute value of x. Its first derivative, two times the absolute value of x, exists everywhere, with a corner at zero. Its second derivative jumps from negative two to positive two, and does not exist at zero.",
+          "show": "\\( f'(x)=2|x|,\\quad f''(x)=\\pm 2 \\)"
+        },
+        {
+          "say": "Yet the concavity changes from down to up, and the graph has a tangent line at the origin. So the origin is an inflection point even though f double prime of zero is undefined. The reliable test: does the concavity change, and is there a tangent line?",
+          "show": "\\( (0,0) \\) is an inflection point of \\( x|x| \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "matching the graphs of f, f-prime and f-double-prime, translating words into sketches, and the exceptions at cusps, corners and jumps",
+    "quick": [
+      "How do I tell which graph is f, f', or f''?",
+      "What are the two translation rules?",
+      "How do cusps and corners change the rules?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "translation",
+          "rule",
+          "dictionary",
+          "zero",
+          "peak",
+          "valley"
+        ],
+        "a": "(1) A zero of f' with a sign change is a peak or valley of f. (2) A peak or valley of f' is a zero of f'' and an inflection point of f. Each graph is a record of the slopes of the one before it.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "which",
+          "match",
+          "identify",
+          "scramble",
+          "order"
+        ],
+        "a": "Look for the graph whose height is zero where another graph has a turning point, and chain from there. Also count degrees: for polynomials, each derivative drops the degree by one, so a cubic is f, a parabola f', a line f''.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "concave",
+          "f' alone",
+          "rising",
+          "falling",
+          "hint"
+        ],
+        "a": "From the graph of f' alone, f is concave up where f' is rising (increasing), not where f' is positive. f' positive tells you f is increasing."
+      },
+      {
+        "k": [
+          "cusp",
+          "2/3",
+          "asymptote",
+          "sharp"
+        ],
+        "a": "A cusp in f shows up as a vertical asymptote in f', not a zero. For x^(2/3), f'' < 0 on both sides of 0, so the cusp is not an inflection point."
+      },
+      {
+        "k": [
+          "x|x|",
+          "abs",
+          "jump",
+          "corner",
+          "inflection"
+        ],
+        "a": "For f(x) = x|x|, f'(x) = 2|x| has a corner at 0, and f'' jumps from -2 to 2 (undefined at 0). Concavity changes and there is a tangent line at the origin, so (0, 0) is an inflection point even though f''(0) does not exist."
+      },
+      {
+        "k": [
+          "words",
+          "verbal",
+          "sketch",
+          "describe"
+        ],
+        "a": "Translate each phrase into a derivative fact: local min/max means f' = 0 with a sign change; concave up/down means the sign of f''; an inflection means f'' changes sign. Any sketch that respects every stated fact is correct."
+      },
+      {
+        "k": [
+          "graph",
+          "calculator",
+          "tool",
+          "desmos",
+          "ai"
+        ],
+        "a": "Sketch your predicted f' on paper from a given f, then have the tool draw the true one and compare. Every difference is a rule not yet automatic."
+      }
+    ]
+  }
+}

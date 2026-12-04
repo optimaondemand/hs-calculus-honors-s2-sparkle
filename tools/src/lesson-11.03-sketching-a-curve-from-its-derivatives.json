@@ -1,0 +1,155 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "checklist",
+      "title": "The Curve-Sketching Checklist",
+      "steps": [
+        {
+          "say": "A good sketch is an argument. Every curve segment is licensed by a sign chart and every landmark by a computation. The derivative turned sketching into a procedure: a checklist whose every step has a reason.",
+          "show": "a sketch is an argument, not a guess"
+        },
+        {
+          "say": "The checklist has seven lines. Domain. Intercepts. Symmetry. Asymptotes and end behavior. The first derivative and its sign chart. The second derivative and its sign chart. Then assemble.",
+          "show": "domain, intercepts, symmetry, asymptotes, \\( f' \\), \\( f'' \\), assemble"
+        },
+        {
+          "say": "Two habits make it work. Do the cheap evidence first: domain, asymptotes, and symmetry come from f itself. And let the two sign charts agree with each other.",
+          "show": "order of evidence; let the charts agree"
+        },
+        {
+          "say": "Four combinations of sign give four shapes. Plus and plus: rising and getting steeper. Plus and minus: rising and flattening. Minus and minus: falling and getting steeper. Minus and plus: falling and flattening.",
+          "show": "\\( (+,+),\\ (+,-),\\ (-,-),\\ (-,+) \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "polynomial",
+      "title": "A Polynomial, Step by Step",
+      "steps": [
+        {
+          "say": "Sketch x cubed minus six x squared plus nine x. Factor first: x times x minus three, squared. The intercepts are zero and three, and because of the square, the graph touches the axis at three and turns back.",
+          "show": "\\( f(x)=x(x-3)^2 \\)"
+        },
+        {
+          "say": "The derivatives are three times x minus one, times x minus three, and six times x minus two. The critical points are one and three. The second derivative changes sign at two only.",
+          "show": "\\( f'(x)=3(x-1)(x-3),\\quad f''(x)=6(x-2) \\)"
+        },
+        {
+          "say": "Put the two sign charts together. Rising and concave down up to one. Falling and concave down from one to two. Falling and concave up from two to three. Rising and concave up after three.",
+          "show": "\\( (-\\infty,1) \\): rising, down &nbsp; \\( (1,2) \\): falling, down &nbsp; \\( (2,3) \\): falling, up &nbsp; \\( (3,\\infty) \\): rising, up"
+        },
+        {
+          "say": "The landmarks follow: a local maximum at one, four. An inflection point at two, two. A local minimum at three, zero. Four points, all supplied by the derivatives, and a rule for the shape between them.",
+          "show": "max \\( (1,4) \\), inflection \\( (2,2) \\), min \\( (3,0) \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "rational",
+      "title": "A Rational Function and Its Asymptotes",
+      "steps": [
+        {
+          "say": "Sketch x squared over x squared minus four. The domain excludes two and negative two. The function is even, so the graph is mirrored across the y-axis. The limit at both ends is one, so y equals one is a horizontal asymptote.",
+          "show": "\\( f(x)=\\dfrac{x^2}{x^2-4} \\), &nbsp; \\( f(-x)=f(x) \\), &nbsp; \\( y=1 \\)"
+        },
+        {
+          "say": "Near two, the numerator is close to four and the denominator is close to zero. From the right, f goes to positive infinity. From the left, to negative infinity. By symmetry, the behavior at negative two mirrors it.",
+          "show": "\\( \\lim_{x\\to2^+}f=+\\infty,\\quad \\lim_{x\\to2^-}f=-\\infty \\)"
+        },
+        {
+          "say": "The first derivative is negative eight x over the square of x squared minus four. Its sign is the sign of negative eight x. The only critical point is zero, where the sign goes from plus to minus, a local maximum at the origin.",
+          "show": "\\( f'(x)=\\dfrac{-8x}{(x^2-4)^2} \\): local max at \\( (0,0) \\)"
+        },
+        {
+          "say": "The second derivative has a positive numerator, so its sign is the sign of x squared minus four. Concavity does change at two and negative two, but there are no inflection points, because f is not defined there. Check the domain before you name an inflection point.",
+          "show": "\\( f''(x)=\\dfrac{8(3x^2+4)}{(x^2-4)^3} \\): no inflection points"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the curve-sketching checklist, combining the signs of f-prime and f-double-prime, and sketching a polynomial and a rational function",
+    "quick": [
+      "What is the curve-sketching checklist?",
+      "How do the signs of f' and f'' make shapes?",
+      "Why are there no inflection points at the asymptotes?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "checklist",
+          "steps",
+          "procedure",
+          "order"
+        ],
+        "a": "Domain; intercepts; symmetry; asymptotes and end behavior; f' with its sign chart; f'' with its sign chart; then assemble. Do the cheap evidence first (domain, asymptotes, symmetry come from f itself).",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "four",
+          "shapes",
+          "combination",
+          "sign",
+          "rising",
+          "falling"
+        ],
+        "a": "+,+ rising and steepening; +,- rising and flattening; -,- falling and steepening; -,+ falling and flattening. The sketch is those four shapes joined at the landmarks.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "polynomial",
+          "x(x-3)",
+          "cubic",
+          "example 1"
+        ],
+        "a": "For f(x) = x(x-3)^2: f' = 3(x-1)(x-3), f'' = 6(x-2). Local max (1, 4), inflection (2, 2), local min (3, 0). It touches the x-axis at 3 because of the squared factor."
+      },
+      {
+        "k": [
+          "rational",
+          "asymptote",
+          "x^2/(x^2-4)",
+          "example 2",
+          "domain"
+        ],
+        "a": "For f(x) = x^2/(x^2 - 4): even, horizontal asymptote y = 1, vertical asymptotes x = +-2, local max at (0, 0). f'' changes sign across x = +-2, but f is not defined there, so there are no inflection points."
+      },
+      {
+        "k": [
+          "candidate",
+          "zero",
+          "conclusion",
+          "x^4",
+          "x^3",
+          "mistake",
+          "common"
+        ],
+        "a": "A zero of f' or f'' is a candidate, never a conclusion. For y = x^4, f''(0) = 0 but concavity never changes; for y = x^3, f'(0) = 0 but there is no extremum. Signs decide, not zeros."
+      },
+      {
+        "k": [
+          "surprise",
+          "x^4-4x^3",
+          "flat",
+          "inflection and critical"
+        ],
+        "a": "For x^4 - 4x^3, the point (0, 0) is a critical point and an inflection point: horizontal tangent, falling on both sides, concave up flipping to concave down. The other inflection point is (2, -16), and the minimum is (3, -27)."
+      },
+      {
+        "k": [
+          "graph",
+          "calculator",
+          "tool",
+          "desmos",
+          "ai"
+        ],
+        "a": "Use a graphing tool to check a sketch you have already reasoned out. If the tool and your sketch disagree, find out which one made the error. A poor window can hide an inflection point."
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "bend",
+      "title": "How a Curve Bends",
+      "steps": [
+        {
+          "say": "Concavity is a statement about the slope. A graph is concave up on an interval if f prime is increasing there. It is concave down if f prime is decreasing.",
+          "show": "concave up: \\( f' \\) increasing &nbsp;&nbsp; concave down: \\( f' \\) decreasing"
+        },
+        {
+          "say": "On the concave up side, the tangent lines rotate counterclockwise and the curve sits above every tangent, like a bowl. On the concave down side, the tangents rotate clockwise and the curve sits below them, like a dome.",
+          "show": "up: curve above tangents &nbsp;&nbsp; down: curve below tangents"
+        },
+        {
+          "say": "The Concavity Test: if f double prime is positive on an interval, f is concave up there. If f double prime is negative, f is concave down. The reason is one level up from Lesson eight point zero four: f double prime is the derivative of f prime.",
+          "show": "\\( f''>0 \\Rightarrow \\) concave up &nbsp;&nbsp; \\( f''<0 \\Rightarrow \\) concave down"
+        },
+        {
+          "say": "Concavity is not the same as going up or down. A slope can increase from negative five to negative one while the function is still falling. For the natural log, f prime is one over x, positive, and f double prime is negative one over x squared, negative. It rises, but ever more slowly.",
+          "show": "\\( f(x)=\\ln x:\\ f'=\\dfrac1x>0,\\ f''=-\\dfrac1{x^2}<0 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "chart",
+      "title": "Sign Charts for f″",
+      "steps": [
+        {
+          "say": "To find intervals of concavity, do what you did for f prime, one derivative up. Find f double prime and factor it. Mark every point where it is zero or undefined, and every break in the domain. Test one number in each interval.",
+          "show": "\\( f'' \\to \\) mark zeros and breaks \\( \\to \\) test points \\( \\to \\) signs"
+        },
+        {
+          "say": "For x to the fourth minus four x cubed, f double prime is twelve x times x minus two. It is zero at zero and at two.",
+          "show": "\\( f''(x)=12x(x-2) \\)"
+        },
+        {
+          "say": "Test negative one, one, and three. The values are thirty-six, negative twelve, and thirty-six. So f is concave up on negative infinity to zero, concave down on zero to two, and concave up on two onward.",
+          "show": "\\( f''(-1)=36,\\ f''(1)=-12,\\ f''(3)=36 \\)"
+        },
+        {
+          "say": "Now one over x. Its second derivative, two over x cubed, is never zero, but it is undefined at zero, and so is f. The break splits the line in two: concave down for x less than zero, and concave up for x greater than zero.",
+          "show": "\\( f''(x)=\\dfrac{2}{x^3} \\): down on \\( (-\\infty,0) \\), up on \\( (0,\\infty) \\)"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "estimate",
+      "title": "Concavity and Tangent-Line Estimates",
+      "steps": [
+        {
+          "say": "Concavity also tells you whether a tangent-line estimate runs high or low. If f is concave up near a, the graph lies above its tangent, so the tangent line underestimates. If f is concave down, the graph lies below its tangent, so the tangent line overestimates.",
+          "show": "concave up: \\( L(x) \\) underestimates &nbsp;&nbsp; concave down: \\( L(x) \\) overestimates"
+        },
+        {
+          "say": "The reason is the gap g of x equals f of x minus L of x. Both g of a and g prime of a are zero, and g double prime equals f double prime, because L is a line. If f double prime is positive, g falls to zero and then rises, so g is at least zero near a.",
+          "show": "\\( g=f-L,\\ g(a)=0,\\ g'(a)=0,\\ g''=f'' \\)"
+        },
+        {
+          "say": "Estimate the square root of four point one with the tangent line to the square root of x at four. The slope is one fourth, so L of four point one is two point zero two five.",
+          "show": "\\( L(4.1)=2+\\tfrac14(0.1)=2.025 \\)"
+        },
+        {
+          "say": "The second derivative of the square root is negative for every positive x, so the function is concave down and the tangent line overestimates. The true value is about two point zero two four eight five. You could announce the direction of the error before computing a single decimal.",
+          "show": "\\( f''(x)=-\\dfrac{1}{4x^{3/2}}<0 \\Rightarrow 2.025>\\sqrt{4.1}\\approx 2.02485 \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "concavity, the Concavity Test, sign charts for the second derivative, and concavity with tangent-line estimates",
+    "quick": [
+      "What is concavity?",
+      "How do I find intervals of concavity?",
+      "How do I know if a tangent-line estimate is too high or too low?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "concave",
+          "concavity",
+          "bowl",
+          "dome",
+          "definition"
+        ],
+        "a": "A graph is concave up on an interval if f' is increasing there (the curve sits above its tangent lines, like a bowl), and concave down if f' is decreasing (the curve sits below its tangents, like a dome).",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "test",
+          "f''",
+          "second derivative",
+          "sign"
+        ],
+        "a": "The Concavity Test: if f''(x) > 0 on an interval, f is concave up there; if f''(x) < 0, f is concave down. It works because f'' is the derivative of f', and a function with a positive derivative is increasing.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "sign chart",
+          "chart",
+          "interval",
+          "find"
+        ],
+        "a": "(1) Find f'' and factor it. (2) Mark every point where f'' = 0 or is undefined, and every point where f is not defined. (3) Test one number from each interval in f''. (4) Report the concavity on each interval, split at every break."
+      },
+      {
+        "k": [
+          "rising",
+          "falling",
+          "increasing",
+          "mix",
+          "mistake",
+          "common"
+        ],
+        "a": "Concavity and going up or down are different questions. f' answers the second; f'' answers the first. A slope can increase from -5 to -1 while the function is still falling: falling and concave up."
+      },
+      {
+        "k": [
+          "1/x",
+          "break",
+          "domain",
+          "undefined"
+        ],
+        "a": "For f(x) = 1/x, f''(x) = 2/x^3 is undefined at 0, and so is f. The break splits the line: concave down for x < 0, concave up for x > 0. Report concavity on intervals, split at every break."
+      },
+      {
+        "k": [
+          "tangent",
+          "estimate",
+          "over",
+          "under",
+          "high",
+          "low",
+          "linear approximation"
+        ],
+        "a": "Concave up near a: the graph lies above its tangent, so the tangent-line estimate is too low. Concave down: the graph lies below, so the estimate is too high. For sqrt(x), f'' < 0, so the tangent line overestimates."
+      },
+      {
+        "k": [
+          "graph",
+          "calculator",
+          "tool",
+          "desmos",
+          "ai"
+        ],
+        "a": "A graph is a check, not a proof. Find f'' and test its sign yourself first, then use a tool to confirm the picture agrees."
+      }
+    ]
+  }
+}

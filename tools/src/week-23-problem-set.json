@@ -1,0 +1,51 @@
+{
+  "canvas_id": 18664,
+  "kind": "pset",
+  "key": "calch-w23-ps",
+  "module": 11,
+  "module_title": "Concavity and Curve Sketching",
+  "checks": [
+    "I attempted every problem.",
+    "I showed my algebra step by step, kept my work neat and vertical, labeled each final answer, and kept my sketches large and labeled.",
+    "I wrote my reasoning in words as well as symbols on problems 3, 4, and 7.",
+    "My work is ready to upload as one PDF or image file with all pages."
+  ],
+  "ask": {
+    "scope": "the Week 23 problem set (I can point you to the right lesson, but I will not give answers)",
+    "quick": [
+      "How do I submit this?",
+      "Where do I start?",
+      "What counts for full credit?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "submit",
+          "upload",
+          "turn in",
+          "pdf",
+          "scan"
+        ],
+        "a": "Finish the Finish tab and download your PDF if you typed your work here, or work on paper and upload one PDF or image file with all pages through the Canvas assignment."
+      },
+      {
+        "k": [
+          "start",
+          "stuck",
+          "help",
+          "lesson"
+        ],
+        "a": "If you get stuck, revisit Lessons 11.03 and 11.04 and bring your question to office hours. Find the lesson example that looks most like your problem and copy its steps with your own numbers. Use the checklist from Lesson 11.03 and keep your sketches large and labeled."
+      },
+      {
+        "k": [
+          "credit",
+          "grade",
+          "score",
+          "points"
+        ],
+        "a": "This set is scored on completion and good-faith effort. Attempt every problem, show your algebra step by step, label each final answer, and write your reasoning where a problem asks for it."
+      }
+    ]
+  }
+}

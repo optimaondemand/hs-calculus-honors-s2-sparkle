@@ -145,6 +145,9 @@ def conv_el(el, ctx):
         return f'<p>{inner(el)}</p>'
     if el.name == 'h3':
         return f'<h3>{inner(el)}</h3>'
+    if el.name in ('ol', 'ul'):
+        items = ''.join(f'<li>{inner(li)}</li>' for li in el.find_all('li', recursive=False))
+        return f'<{el.name} class="plain">{items}</{el.name}>'
     if el.name == 'table':
         return f'<div class="tbl">{strip_style(el)}</div>'
     if el.name == 'details':
@@ -258,7 +261,7 @@ details.tryit .reveal{margin-top:10px;padding-top:10px;border-top:1px solid var(
 .vs-i{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 16px;font:19px/1.5 var(--serif);text-align:center;overflow-x:auto}
 .vs-i.small{font-size:16px}
 .lead{max-width:68ch}
-ul.plain{margin:0 0 12px;padding-left:20px}
+ul.plain,ol.plain{margin:0 0 12px;padding-left:22px}ol.plain li,ul.plain li{margin:0 0 6px}
 .steps-next .row{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
 .steps-next .bubble{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/30px var(--ui);text-align:center}
 .steps-next b{font-family:var(--ui)}
