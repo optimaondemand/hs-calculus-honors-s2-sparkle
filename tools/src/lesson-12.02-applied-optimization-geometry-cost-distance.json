@@ -1,0 +1,150 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "nearest",
+      "title": "The Point Nearest a Curve",
+      "steps": [
+        {
+          "say": "Which point on the parabola y equals x squared is closest to the point zero, three? The vertex is tempting. Predict before you compute.",
+          "show": "nearest point on \\( y=x^2 \\) to \\( (0,3) \\)"
+        },
+        {
+          "say": "A point on the curve has the form x, x squared, so the constraint is built in. The distance is the square root of x squared plus x squared minus three, squared. The square root is messy, so minimize the squared distance instead.",
+          "show": "\\( D^2(x)=x^2+(x^2-3)^2=x^4-5x^2+9 \\)"
+        },
+        {
+          "say": "That is legitimate because the square root is increasing and D is never negative, so D and D squared are smallest at the same x. Take the square root only at the very end.",
+          "show": "\\( D \\) and \\( D^2 \\) are smallest at the same \\( x \\)"
+        },
+        {
+          "say": "The derivative is two x times two x squared minus five. The critical points are zero and plus or minus the square root of five halves. The sign chart shows minima at the two outer points, and a local maximum of the distance at zero.",
+          "show": "\\( (D^2)'=2x(2x^2-5) \\), min at \\( x=\\pm\\sqrt{5/2} \\), max at \\( x=0 \\)"
+        },
+        {
+          "say": "The closest points are plus or minus the square root of five halves, comma, five halves, about one point six five eight units away. The vertex you guessed is the farthest point in its neighborhood.",
+          "show": "\\( D=\\dfrac{\\sqrt{11}}{2}\\approx 1.658 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "can",
+      "title": "A Can of Least Surface Area",
+      "steps": [
+        {
+          "say": "Johannes Kepler noticed that near the shape of greatest volume, small changes in shape change the volume very little. That is the geometric meaning of a derivative equal to zero.",
+          "show": "near the best shape, small changes barely matter"
+        },
+        {
+          "say": "A can must hold exactly one thousand cubic centimeters. The surface area is two pi r squared plus two pi r h. The volume constraint gives h as one thousand over pi r squared.",
+          "show": "\\( S=2\\pi r^2+2\\pi r h,\\quad \\pi r^2h=1000 \\)"
+        },
+        {
+          "say": "Substitute, and the surface area becomes two pi r squared plus two thousand over r, on the open domain r greater than zero. Its derivative is four pi r minus two thousand over r squared, so r cubed equals five hundred over pi.",
+          "show": "\\( S(r)=2\\pi r^2+\\dfrac{2000}{r},\\quad r^3=\\dfrac{500}{\\pi} \\)"
+        },
+        {
+          "say": "The second derivative is positive for every positive r, so the single critical point is the absolute minimum. The radius is about five point four two centimeters, and the height is exactly twice the radius.",
+          "show": "\\( S''>0 \\), \\( r\\approx 5.42 \\), \\( h=2r \\)"
+        },
+        {
+          "say": "Real cans are often taller and thinner, because surface area is not the only cost. Seams, rims, and stacking enter too. The calculus gave the best can for surface area, and a good mathematician says what the answer is the best for.",
+          "show": "state the assumptions of the model"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "cost",
+      "title": "Cost, Revenue, and Endpoints",
+      "steps": [
+        {
+          "say": "A pen of eighteen hundred square meters borders a river. The fence parallel to the river costs ten dollars a meter, and each end costs six. With y equal to eighteen hundred over x, the cost is twelve x plus eighteen thousand over x.",
+          "show": "\\( C(x)=12x+\\dfrac{18000}{x},\\quad x>0 \\)"
+        },
+        {
+          "say": "Set the derivative to zero and x squared is fifteen hundred, so x is ten root fifteen, about thirty-eight point seven three meters. The second derivative is positive, so this is the minimum, and the cost is about nine hundred twenty-nine dollars and fifty-two cents.",
+          "show": "\\( x=10\\sqrt{15},\\ C=240\\sqrt{15}\\approx \\$929.52 \\)"
+        },
+        {
+          "say": "Check that the rounded dimensions multiply to about eighteen hundred. A quick reasonableness check catches algebra slips.",
+          "show": "\\( 38.73\\times 46.48\\approx 1800 \\)"
+        },
+        {
+          "say": "Now the endpoint. A tour sells four hundred minus eight p tickets at price p, but the bus holds only one hundred twenty. Ignoring the bus, p equals twenty-five, but that would sell two hundred tickets.",
+          "show": "\\( R(p)=400p-8p^2 \\), critical point \\( p=25 \\)"
+        },
+        {
+          "say": "The bus limit puts p between thirty-five and fifty, and the critical point lies outside. Compare the endpoints: forty-two hundred dollars at thirty-five, zero at fifty. The honest answer sits at an endpoint, and a real-world limit belongs in the domain.",
+          "show": "domain \\( [35,50] \\), \\( R(35)=4200 \\)"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "optimization for distance, surface area, cost and revenue, including answers at an endpoint",
+    "quick": [
+      "Why can I minimize D squared instead of D?",
+      "Why is the can's height twice its radius?",
+      "When is the answer at an endpoint?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "distance",
+          "square",
+          "d^2",
+          "shortcut",
+          "closest",
+          "parabola"
+        ],
+        "a": "The square root is increasing and D is never negative, so D and D^2 are smallest at the same x. For y = x^2 and the point (0, 3), D^2 = x^4 - 5x^2 + 9, with minima at x = plus or minus sqrt(5/2). Take the square root at the end: D = sqrt(11)/2, about 1.658.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "trap",
+          "vertex",
+          "maximum",
+          "critical",
+          "sign chart"
+        ],
+        "a": "At x = 0 the derivative of D^2 is zero, but that point is a local maximum of the distance, not the closest point. A critical point can be a maximum when you are hunting a minimum, which is why the sign chart is not optional."
+      },
+      {
+        "k": [
+          "can",
+          "cylinder",
+          "surface",
+          "h=2r",
+          "1000",
+          "liter"
+        ],
+        "a": "S(r) = 2 pi r^2 + 2000/r, with r^3 = 500/pi, so r is about 5.42 cm. Because r^3 = 500/pi, h = 1000/(pi r^2) = 2r. The volume never appears in the shape: change it and the proportions stay h = 2r.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "cost",
+          "river",
+          "1800",
+          "10 sqrt",
+          "pen"
+        ],
+        "a": "C(x) = 12x + 18000/x, x = 10 sqrt(15), about 38.73 m, y = 12 sqrt(15), about 46.48 m, cost 240 sqrt(15), about $929.52. Check: 38.73 times 46.48 is about 1800."
+      },
+      {
+        "k": [
+          "endpoint",
+          "bus",
+          "tickets",
+          "revenue",
+          "capacity"
+        ],
+        "a": "The bus limit forces 400 - 8p <= 120, so p >= 35, and p <= 50. The critical point p = 25 is outside [35, 50], so compare endpoints: R(35) = 4200 and R(50) = 0. The maximum is $4200 at a price of $35.",
+        "w": 1.2
+      }
+    ]
+  }
+}

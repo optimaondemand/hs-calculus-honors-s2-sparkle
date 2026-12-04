@@ -1,0 +1,145 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "routine",
+      "title": "The Six-Move Routine",
+      "steps": [
+        {
+          "say": "The derivative cannot read words. It can only differentiate a formula in one variable. So an optimization problem is solved in the setup, and the differentiation at the end is the easy part.",
+          "show": "story \\( \\to \\) function of one variable \\( \\to \\) derivative"
+        },
+        {
+          "say": "Here are the six moves. Draw and label. Name the objective. Use the constraint to reach one variable. State the domain. Optimize and justify. Answer the question that was asked, in a sentence with units.",
+          "show": "draw, objective, constraint, domain, optimize and justify, answer"
+        },
+        {
+          "say": "Take a farmer with two hundred meters of fence and a rectangular pen. The constraint is two x plus two y equals two hundred, so y is one hundred minus x. The area is x times one hundred minus x, on the open interval from zero to one hundred.",
+          "show": "\\( A(x)=100x-x^2,\\quad 0<x<100 \\)"
+        },
+        {
+          "say": "The derivative is one hundred minus two x, which is zero at fifty. The second derivative is negative two, so fifty is a maximum, and the only critical point. The best pen is fifty meters by fifty meters, with area twenty-five hundred square meters.",
+          "show": "\\( A'(50)=0,\\ A''=-2<0,\\ A(50)=2500 \\)"
+        },
+        {
+          "say": "Now let a river be one side, so the fence goes on three sides. The constraint changes to two x plus y equals two hundred, and the answer changes with it: fifty meters wide, one hundred meters long, area five thousand. The shape of the optimum depends on the constraint.",
+          "show": "\\( A(x)=200x-2x^2,\\ x=50,\\ y=100,\\ A=5000 \\)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "domain",
+      "title": "The Domain Decides the Tool",
+      "steps": [
+        {
+          "say": "The domain you write in move four is not decoration. It tells you which justification tool you are allowed to use.",
+          "show": "the domain decides the tool"
+        },
+        {
+          "say": "If the domain is a closed interval, the Extreme Value Theorem guarantees a maximum and a minimum. Compare the objective at the critical points and at the endpoints.",
+          "show": "closed \\( [a,b] \\): compare critical points and endpoints"
+        },
+        {
+          "say": "The open-top box is the example. Cut a square of side x from each corner of a twelve-inch sheet. The volume is x times twelve minus two x, squared, on the closed interval from zero to six.",
+          "show": "\\( V(x)=x(12-2x)^2,\\quad 0\\le x\\le 6 \\)"
+        },
+        {
+          "say": "The derivative factors as twelve times x minus six, times x minus two. Compare the volume at zero, two, and six: zero, one hundred twenty-eight, and zero. Cutting two-inch squares gives the largest box, one hundred twenty-eight cubic inches.",
+          "show": "\\( V(0)=0,\\ V(2)=128,\\ V(6)=0 \\)"
+        },
+        {
+          "say": "When the domain is open or unbounded, there is no such guarantee. You justify with a sign chart or the Second Derivative Test, and you look at what the objective does near the ends of the domain.",
+          "show": "open or unbounded: sign chart or \\( f'' \\), check the ends"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "justify",
+      "title": "Justify and Answer",
+      "steps": [
+        {
+          "say": "Finding x equals fifty is not the end. Two disciplines turn a calculation into a solution: justify that the critical point is the extremum you want, and answer in the words and units of the story.",
+          "show": "justify, then answer in context"
+        },
+        {
+          "say": "With one critical point on an open interval, show it is a local extremum by a sign change of f prime or by the sign of f double prime. A local maximum that is the only critical point is the absolute maximum.",
+          "show": "one critical point: local extremum \\( \\Rightarrow \\) absolute extremum"
+        },
+        {
+          "say": "A critical point outside the domain is not an answer. It is a number to reject, and saying why is part of the solution. A pen of width negative four meters is not a pen.",
+          "show": "reject \\( x=-4 \\) when \\( x>0 \\), and say so"
+        },
+        {
+          "say": "A graphing tool can mark the peak in a second. It cannot decide that your constraint was written correctly, or that your domain matches the story. Use a tool afterward, to confirm a result you have already justified by hand.",
+          "show": "tool after the justification, never instead of it"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "the six-move routine for optimization problems, how the domain decides the justification tool, and justifying and answering in context",
+    "quick": [
+      "What are the six moves?",
+      "How does the domain decide the tool?",
+      "What do I do with a critical point outside the domain?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "six",
+          "moves",
+          "routine",
+          "steps",
+          "setup"
+        ],
+        "a": "Draw and label; name the objective; use the constraint to reach one variable; state the domain; optimize and justify; answer the question in a sentence with units.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "pen",
+          "fence",
+          "200",
+          "river",
+          "rectangle"
+        ],
+        "a": "With 200 m of fence on four sides, A(x) = x(100 - x) on 0 < x < 100, maximum at x = 50, area 2500 m^2. With a river on one side, A(x) = x(200 - 2x), x = 50, y = 100, area 5000 m^2."
+      },
+      {
+        "k": [
+          "domain",
+          "tool",
+          "closed",
+          "open",
+          "interval",
+          "endpoint"
+        ],
+        "a": "A closed interval lets you use the Closed Interval Method (compare critical points and endpoints). An open or unbounded domain needs a sign chart of f' or the Second Derivative Test, plus a look at the ends.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "box",
+          "cardboard",
+          "corner",
+          "volume",
+          "12"
+        ],
+        "a": "V(x) = x(12 - 2x)^2 on [0, 6], V'(x) = 12(x - 6)(x - 2). V(0) = 0, V(2) = 128, V(6) = 0, so x = 2 gives the largest box, 128 cubic inches."
+      },
+      {
+        "k": [
+          "reject",
+          "outside",
+          "negative",
+          "justify",
+          "answer",
+          "sentence"
+        ],
+        "a": "A critical point outside the domain is a number to reject, and you say why. Then answer the original question in a full sentence with units. A critical point is a candidate, not a verdict."
+      }
+    ]
+  }
+}

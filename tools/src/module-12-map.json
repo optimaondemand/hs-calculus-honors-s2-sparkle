@@ -1,0 +1,50 @@
+{
+  "files": {
+    "12.01": "lesson-12.01-applied-optimization-setting-up",
+    "12.02": "lesson-12.02-applied-optimization-geometry-cost-distance",
+    "12.03": "lesson-12.03-motion-along-a-line",
+    "12.04": "lesson-12.04-related-rates"
+  },
+  "ask": {
+    "scope": "this module: applied optimization, motion along a line, and related rates",
+    "quick": [
+      "What is this module about?",
+      "What do I turn in?",
+      "How do I succeed this module?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "module",
+          "about",
+          "overview",
+          "weeks"
+        ],
+        "a": "Module 12 runs three weeks: applied optimization in Week 24 (Lessons 12.01 and 12.02), motion along a line in Week 25 (Lesson 12.03), and related rates in Week 26 (Lesson 12.04). You build the function from a story, then let the derivative find the answer."
+      },
+      {
+        "k": [
+          "turn in",
+          "submit",
+          "assignment",
+          "problem set",
+          "quiz",
+          "challenge",
+          "discussion"
+        ],
+        "a": "You will turn in the Week 24, 25, and 26 problem sets and quizzes, the Module 12 discussion (a post plus one reply), and the Module 12 challenge."
+      },
+      {
+        "k": [
+          "succeed",
+          "tip",
+          "picture",
+          "draw",
+          "differentiate first",
+          "substitute"
+        ],
+        "a": "Most of the work happens before you take a derivative: draw the picture, name every quantity, and write the relationship. Check that a critical point really is the best case. In related rates, differentiate first and substitute the numbers afterward."
+      }
+    ]
+  }
+}

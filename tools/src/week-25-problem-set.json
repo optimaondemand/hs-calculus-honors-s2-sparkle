@@ -1,0 +1,51 @@
+{
+  "canvas_id": 18681,
+  "kind": "pset",
+  "key": "calch-w25-ps",
+  "module": 12,
+  "module_title": "Optimization, Motion, and Related Rates",
+  "checks": [
+    "I attempted every problem.",
+    "I showed my algebra step by step, kept my work neat and vertical, and labeled each final answer with its units.",
+    "I wrote my reasoning in words as well as symbols on problems 2, 5, 6, and 7.",
+    "My work is ready to upload as one PDF or image file with all pages."
+  ],
+  "ask": {
+    "scope": "the Week 25 problem set (I can point you to the right lesson, but I will not give answers)",
+    "quick": [
+      "How do I submit this?",
+      "Where do I start?",
+      "What counts for full credit?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "submit",
+          "upload",
+          "turn in",
+          "pdf",
+          "scan"
+        ],
+        "a": "Finish the Finish tab and download your PDF if you typed your work here, or work on paper and upload one PDF or image file with all pages through the Canvas assignment."
+      },
+      {
+        "k": [
+          "start",
+          "stuck",
+          "help",
+          "lesson"
+        ],
+        "a": "If you get stuck, revisit Lesson 12.03 and bring your question to office hours. Find the lesson example that looks most like your problem and copy its steps with your own numbers."
+      },
+      {
+        "k": [
+          "credit",
+          "grade",
+          "score",
+          "points"
+        ],
+        "a": "This set is scored on completion and good-faith effort. Attempt every problem, show your algebra step by step, label each final answer with its units, and write your reasoning where a problem asks for it."
+      }
+    ]
+  }
+}

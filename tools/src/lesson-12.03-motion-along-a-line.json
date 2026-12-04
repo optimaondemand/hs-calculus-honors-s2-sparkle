@@ -1,0 +1,144 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "slug": "signs",
+      "title": "Direction, Speed, and the Sign Chart",
+      "steps": [
+        {
+          "say": "Three questions cover almost every motion. Which way is it moving? Is it speeding up or slowing down? How far has it really gone?",
+          "show": "direction, speeding up or slowing down, how far"
+        },
+        {
+          "say": "Velocity carries a sign: positive is one direction, negative the other, zero is momentarily at rest. Speed is the absolute value of velocity. Acceleration is the rate of change of velocity.",
+          "show": "\\( v=s',\\quad \\text{speed}=|v|,\\quad a=v' \\)"
+        },
+        {
+          "say": "A particle speeds up when velocity and acceleration have the same sign, and slows down when the signs are opposite. At the instant velocity is zero, it is neither.",
+          "show": "same sign: speeding up. opposite signs: slowing down"
+        },
+        {
+          "say": "Take s of t equals t cubed minus nine t squared plus twenty-four t. The velocity is three times t minus two, times t minus four. The acceleration is six times t minus three.",
+          "show": "\\( v=3(t-2)(t-4),\\quad a=6(t-3) \\)"
+        },
+        {
+          "say": "Build the sign chart. Forward and slowing down on zero to two. Backward and speeding up on two to three. Backward and slowing down on three to four. Forward and speeding up on four to five.",
+          "show": "forward, backward, backward, forward"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "slug": "distance",
+      "title": "Total Distance Versus Displacement",
+      "steps": [
+        {
+          "say": "Displacement is the end position minus the start position, a signed number. Total distance is the sum of the lengths of the legs between turnarounds.",
+          "show": "displacement \\( =s(b)-s(a) \\)"
+        },
+        {
+          "say": "To find total distance, solve v equals zero inside the interval, cut the interval there, and add the absolute value of the change in position on each leg.",
+          "show": "cut at every time \\( v=0 \\), add the legs"
+        },
+        {
+          "say": "For our particle, the positions are zero, twenty, sixteen, and twenty at times zero, two, four, and five. The displacement is twenty feet.",
+          "show": "\\( s(0)=0,\\ s(2)=20,\\ s(4)=16,\\ s(5)=20 \\)"
+        },
+        {
+          "say": "The total distance is twenty plus four plus four, which is twenty-eight feet. The particle ends twenty feet from where it started, yet it covered twenty-eight feet of ground. The sign chart prevents the error.",
+          "show": "\\( 20+4+4=28 \\) ft"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "slug": "freefall",
+      "title": "Free Fall: A Model With Honest Limits",
+      "steps": [
+        {
+          "say": "Near Earth's surface the position, in meters, is negative four point nine t squared plus v naught t plus s naught. The acceleration is negative nine point eight the whole time, going up and coming down.",
+          "show": "\\( s(t)=-4.9t^2+v_0t+s_0,\\quad a=-9.8 \\)"
+        },
+        {
+          "say": "A stone is thrown up from a bridge at fourteen point seven meters per second, from nineteen point six meters up. The velocity is negative nine point eight t plus fourteen point seven, which is zero at t equals one point five.",
+          "show": "\\( v(t)=-9.8t+14.7,\\quad v(1.5)=0 \\)"
+        },
+        {
+          "say": "The peak is thirty point six two five meters. The stone hits the river when s is zero. Divide by negative four point nine, and t minus four times t plus one is zero. Reject negative one, and the stone lands at four seconds.",
+          "show": "\\( t^2-3t-4=0,\\quad t=4 \\)"
+        },
+        {
+          "say": "The impact velocity is negative twenty-four point five meters per second. The displacement is negative nineteen point six meters, but the total distance is eleven point zero two five up plus thirty point six two five down, forty-one point six five meters.",
+          "show": "\\( v(4)=-24.5,\\quad 11.025+30.625=41.65 \\) m"
+        },
+        {
+          "say": "This model ignores air resistance, so it fits a dense stone over a short fall and not a feather. State the assumption, constant acceleration, and check that your answer makes sense in the story.",
+          "show": "state the model's assumption"
+        }
+      ]
+    }
+  ],
+  "ask": {
+    "scope": "motion along a line: the sign chart for velocity, speeding up and slowing down, displacement versus total distance, and free fall",
+    "quick": [
+      "How do I tell speeding up from slowing down?",
+      "How do I find total distance?",
+      "What is the free-fall model?"
+    ],
+    "notes": [
+      {
+        "k": [
+          "speeding",
+          "slowing",
+          "sign",
+          "same",
+          "opposite",
+          "acceleration"
+        ],
+        "a": "A particle speeds up when v and a have the same sign and slows down when they have opposite signs. When v = 0 it is at rest, so it is neither. Speed is |v|.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "sign chart",
+          "chart",
+          "example 1",
+          "t^3",
+          "24t"
+        ],
+        "a": "For s(t) = t^3 - 9t^2 + 24t: v = 3(t - 2)(t - 4), a = 6(t - 3). On 0 < t < 2 forward and slowing; 2 < t < 3 backward and speeding up; 3 < t < 4 backward and slowing; 4 < t < 5 forward and speeding up."
+      },
+      {
+        "k": [
+          "distance",
+          "displacement",
+          "total",
+          "legs",
+          "turnaround"
+        ],
+        "a": "Displacement is s(b) - s(a). For total distance, find every time v = 0 inside the interval, cut there, and add the absolute value of the change in position on each leg. In the example the displacement is 20 ft and the total distance is 20 + 4 + 4 = 28 ft.",
+        "w": 1.2
+      },
+      {
+        "k": [
+          "free fall",
+          "stone",
+          "bridge",
+          "gravity",
+          "-4.9",
+          "9.8"
+        ],
+        "a": "s(t) = -4.9t^2 + v0 t + s0 with a = -9.8. For the stone: peak at t = 1.5 s (30.625 m), lands at t = 4 s with v = -24.5 m/s, displacement -19.6 m, total distance 41.65 m."
+      },
+      {
+        "k": [
+          "assumption",
+          "air",
+          "model",
+          "limit"
+        ],
+        "a": "The free-fall formula ignores air resistance, so it fits a dense stone over a short fall and not a feather. State the assumption, constant acceleration of -9.8 m/s^2, and check the answer against the story."
+      }
+    ]
+  }
+}

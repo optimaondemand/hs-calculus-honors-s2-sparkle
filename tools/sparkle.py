@@ -174,6 +174,8 @@ def conv_el(el, ctx):
             return f'<p>{inner(el)}</p>'
         # definition-style callout etc. with no label div
         return f'<div class="aside blue">{inner(el)}</div>'
+    if el.name == 'svg':   # bare figure (12.03 position graph); aria-label carries the description
+        return f'<figure class="figcard fig">{conv_color(str(el))}</figure>'
     raise SystemExit(f'unhandled element {el.name}: {str(el)[:120]}')
 
 def strip_style(tbl):
