@@ -40,6 +40,10 @@ def clip_texts():
         num = re.match(r'lesson-(\d+)\.(\d+)-', p.name)
         for c in j.get('clips', []):
             d[f'calch-{num[1]}-{num[2]}-{c["slug"]}'] = [s['say'] for s in c['steps']]
+    for p in SRC.glob('module-*-challenge.json'):
+        j = json.loads(p.read_text(encoding='utf8'))
+        if j.get('clip'):
+            d[f'{j["key"]}-{j["clip"]["slug"]}'] = [s['say'] for s in j['clip']['steps']]
     return d
 
 def words_for(text, dur):

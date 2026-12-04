@@ -48,5 +48,24 @@
         "a": "Reread the Module 16 lessons, find the example closest to each part, and work Part A first. State clearly where you are certain and where you are not."
       }
     ]
+  },
+  "clip": {
+    "part": 1,
+    "slug": "brief",
+    "title": "Before You Begin",
+    "steps": [
+      {
+        "say": "This is your fullest, most careful work of the year. The Challenge has four parts, and each one asks for a different kind of thinking.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Part A proves the Mean Value Theorem for Integrals and checks it on a parabola. Part B takes the region between two curves and asks for its area, the average distance between the curves, and the volume of the solid made by rotating it. Part C derives the volume of a sphere with disks, and finds the volume of a pyramid from its cross-sections. Part D examines a classmate's mistake about subtracting radii and subtracting areas.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Show every step, justify your reasoning in words where asked, and label your final answers. State clearly where you are certain and where you are not. It is graded on the Module Challenge Rubric, sixteen points.",
+        "show": "Module Challenge Rubric: 16 points"
+      }
+    ]
   }
 }

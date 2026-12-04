@@ -568,6 +568,15 @@ def nav(prev, nxt):
     n = f'<button class="btn" data-go="{nxt[0]}" type="button">Next: {html.escape(nxt[1])} &rarr;</button>' if nxt else '<span></span>'
     return f'<div class="next">{p}{n}</div>'
 
+def _assign_clips(src, key):
+    out = {}
+    if src.get('clip'):
+        cid = f'{key}-{src["clip"]["slug"]}'
+        wf = ROOT / 'tools' / 'audio_words' / (cid + '.json')
+        if wf.exists() and (ROOT / 'audio' / (cid + '.mp3')).exists():
+            out[cid] = {'audio': f'audio/{cid}.mp3', 'words': json.loads(wf.read_text(encoding='utf8'))}
+    return out
+
 def build_assign(name, force=False):
     src = json.loads((SRC / (name + '.json')).read_text(encoding='utf8'))
     d = fetch_assign(src['canvas_id'])
@@ -647,6 +656,7 @@ def build_assign(name, force=False):
         panels.append('<section class="panel" id="tab-begin" role="tabpanel"><div class="pset">'
                       '<div class="sec"><div class="sec-h"><span class="num">&#9679;</span><h2>Your Task</h2></div>'
                       f'<div class="prose lead"><p>{intro}</p></div></div>'
+                      + (vo_card(src['clip'], key, 0, None) if src.get('clip') else '') +
                       f'<div class="aside gold"><span class="label">How to work, and how it is graded</span>{how}</div>'
                       '<div class="aside"><span class="label">On this page</span><p>Each part has a box where you can type your solution. What you type is saved in this browser. '
                       'When you finish, the Finish tab makes a PDF of your typed work that you can upload. If you work on paper, upload a scan or photo.</p></div>'
@@ -671,7 +681,7 @@ def build_assign(name, force=False):
 </div></header>"""
     a = src['ask']
     ask = {'scope': a['scope'], 'quick': a['quick'], 'practice': '__PRACTICE__', 'guide': 'That is one of your graded problems, so I will not give the answer. Here are my questions instead. What is the problem asking for? Which lesson shows a worked example like it? What is your first step?', 'notes': a['notes']}
-    doc = assemble(page_title=f'{d["name"]} · Calculus Honors', key=key, cfg={'title': d['name']}, hero=hero, tabs=tabs, panels='\n'.join(panels), ask=ask,
+    doc = assemble(page_title=f'{d["name"]} · Calculus Honors', key=key, cfg={'title': d['name']}, hero=hero, tabs=tabs, panels='\n'.join(panels), ask=ask, clips_assets=_assign_clips(src, key),
                    footer=f'Optima Academy Online · Calculus Honors · {d["name"]}')
     doc = doc.replace('</style>', ASSIGN_CSS + '</style>', 1)
     doc = re.sub(r'"practice":\s*"__PRACTICE__"', r'practice: /\\b(problem|question|number|part)\\b|\\bsolve\\b|\\banswer\\b|\\d/i', doc)

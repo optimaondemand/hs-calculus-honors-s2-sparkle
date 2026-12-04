@@ -48,5 +48,24 @@
         "a": "Reread the Module 12 lessons, find the example closest to each part, and work Part A first. State clearly where you are certain and where you are not."
       }
     ]
+  },
+  "clip": {
+    "part": 1,
+    "slug": "brief",
+    "title": "Before You Begin",
+    "steps": [
+      {
+        "say": "This is your fullest, most careful work of the module. The Challenge has four parts, and each one asks for a different kind of thinking.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Part A proves that among all rectangles with a given perimeter, the square has the largest area, using two different methods. Part B finds the open-top box with a square base and a given volume that uses the least material. Part C is a related rates problem about a plane flying toward a radar station. Part D inscribes a rectangle in a circle and asks you to check the endpoints of the domain honestly.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Show every step, justify your reasoning in words where asked, and label your final answers. State clearly where you are certain and where you are not. It is graded on the Module Challenge Rubric, sixteen points.",
+        "show": "Module Challenge Rubric: 16 points"
+      }
+    ]
   }
 }

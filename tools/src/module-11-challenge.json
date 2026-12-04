@@ -48,5 +48,24 @@
         "a": "Reread the Module 11 lessons, find the example closest to each part, and work Part A first. State clearly where you are certain and where you are not."
       }
     ]
+  },
+  "clip": {
+    "part": 1,
+    "slug": "brief",
+    "title": "Before You Begin",
+    "steps": [
+      {
+        "say": "This is your fullest, most careful work of the module. The Challenge has four parts, and each one asks for a different kind of thinking.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Part A proves that when f double prime is positive, the graph lies above each of its tangent lines. Part B asks for a complete analysis of one rational function, from domain and asymptotes to concavity and inflection points. Part C asks you to find a cubic from its local maximum and local minimum. Part D uses the cube root and x to the fourth to show what an inflection point really requires.",
+        "show": "Prove · Apply · Extend · Reflect"
+      },
+      {
+        "say": "Show every step, justify your reasoning in words where asked, and label your final answers. State clearly where you are certain and where you are not. It is graded on the Module Challenge Rubric, sixteen points.",
+        "show": "Module Challenge Rubric: 16 points"
+      }
+    ]
   }
 }
