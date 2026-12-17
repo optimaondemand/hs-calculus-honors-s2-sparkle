@@ -342,6 +342,53 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style id="optima-workpad">
+/* Optima HS math: Show your work (optional), from the P&S W19 pilot pad */
+.g-note,.g-work-note{display:none;font:14px/1.5 var(--ui);color:var(--red);margin-top:10px}
+.g-note.show,.g-work-note.show{display:block}
+.g-work{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.g-work-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.g-work-h .label{margin:0}
+.g-work-st{font:13px/1.3 var(--ui);color:var(--red)}
+.g-work-st.has{color:var(--ok)}
+.g-work-btns{display:flex;flex-wrap:wrap;gap:8px}
+.g-pad{margin-top:10px}
+.g-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.g-tools button{border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font:600 13px/1 var(--ui)}
+.g-tools button:hover{border-color:var(--ink)}
+.g-tools button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.g-tools button[data-t="done"]{margin-left:auto}
+.g-pad canvas{display:block;width:100%;height:300px;border:1px solid var(--line2);border-radius:8px;cursor:crosshair;touch-action:none;background-color:#fff;
+  background-image:linear-gradient(#E3EBF4 1px,transparent 1px),linear-gradient(90deg,#E3EBF4 1px,transparent 1px);background-size:20px 20px}
+.g-pad canvas.erasing{cursor:cell}
+.g-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.g-thumbs:empty{display:none}
+.g-th{position:relative;display:inline-block;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0;overflow:hidden;line-height:0}
+.g-th img{display:block;height:110px;width:auto;max-width:100%}
+button.g-th-draw{cursor:pointer}
+button.g-th-draw:hover{border-color:var(--ink)}
+.g-rm{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);font:700 18px/1 var(--ui)}
+.g-rm:hover{background:var(--ink);color:#fff}
+@media (max-width:600px){
+  .g-tools button{padding:9px 10px}
+  .g-tools button[data-t="done"]{margin-left:0}
+}
+
+.g-work-how{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--blue);background:rgba(255,255,255,.75);border-radius:0 8px 8px 0;font:14.5px/1.5 var(--ui);color:var(--ink)}
+.g-pad-q{display:none}
+.g-pad.g-full{position:fixed;inset:0;z-index:1000;margin:0;padding:12px 16px 16px;background:#F7F9F5;overflow:auto;width:100%;height:100%}
+.g-pad.g-full .g-tools{position:sticky;top:-12px;z-index:2;background:#F7F9F5;margin:-12px 0 8px;padding:12px 0 8px}
+.g-pad.g-full .g-pad-q{display:block;font:600 14.5px/1.4 var(--ui);color:var(--ink);margin:0 0 8px}
+.g-tools button[data-t="full"][aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+html.g-padfull,html.g-padfull body{overflow:hidden}
+html.g-padfull .rail,html.g-padfull .g-rail,html.g-padfull .tabs{visibility:hidden}
+.g-work-host{margin:6px 0 18px}
+.g-work-host .g-work{margin-top:0;padding:12px 14px;border:1px dashed var(--line2);border-radius:8px;background:rgba(255,255,255,.6)}
+.g-work-st{color:var(--muted,#5b6472)}
+.g-work-st.has{color:var(--ok)}
+@media print{.g-work{display:none!important}}
+.g-work-pdf{margin:14px 0 22px}
+</style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -1143,6 +1190,307 @@ psetScore();
   function go(n){ if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([n]).catch(function(){}); } }
   var mo = new MutationObserver(function(ms){ ms.forEach(function(m){ var t = m.target.nodeType === 1 ? m.target : m.target.parentNode; if (t && t.closest && (t.closest('.fb') || t.closest('.letters'))) go(t.closest('.fb') || t.closest('.letters')); }); });
   mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script id="optima-workpad-js">
+/* Optima HS math: Show your work (optional). Ported from the P&S W19 pilot pad (kitA1 grade.js), without the grading gate.
+   A drawing pad (stylus, finger, mouse; Full screen) and photo upload on each worked problem. Kept on this device in IndexedDB
+   ('optima-work'), printed in the lesson PDF under "My written work". Worked problems:
+     Problem Set / method / test typed items (.mq), Calculus problem cards (.card with a work box),
+     and where a page has none, one pad per Try It group. data-work="0" opts an item out, data-work="1" opts one in. */
+(function(){
+  if (window.__optimaWorkpad) return; window.__optimaWorkpad = 1;
+  var D = document;
+  function $(s, r){ return (r || D).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function short(s, n){ s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
+  var PREFIX = 'wp:' + location.pathname + ':';
+
+  /* ---------- which problems get a pad ---------- */
+  function off(el){ return el.dataset.work === '0' || !!el.closest('[data-work="0"]:not(.mq):not(.mcq)'); }
+  function numOf(el, i){ var q = $('.qn', el) || $('.ph', el) || $('.tnum', el) || $('.t08-n', el); var t = q ? q.textContent.replace(/[^0-9A-Za-z.]/g, '') : ''; return t || String(i + 1); }
+  function stemOf(el){ var s = $('.stem', el) || $('.prompt', el) || $('.tbody', el) || $('.t08-b', el) || $('.q', el) || el; var c = s.cloneNode(true); $$('.qn,.mq-row,.mq-prev,.fb,.g-work,textarea,.opts,script,svg,figure', c).forEach(function(x){ x.remove(); }); $$('.ttl,.t08-t,.pn', c).forEach(function(x){ x.textContent = x.textContent + ' '; }); return short(c.textContent, 140); }
+  function runs(nums){
+    var out = [], i = 0;
+    while (i < nums.length) { var j = i; while (j + 1 < nums.length && /^\d+$/.test(nums[j]) && +nums[j + 1] === +nums[j] + 1) j++; out.push(j > i ? nums[i] + '\u2013' + nums[j] : nums[i]); i = j + 1; }
+    return out.length < 2 ? out.join('') : out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1];
+  }
+  var ITEMS = [];
+  (function find(){
+    var seen = [];
+    function add(el, i){ if (seen.indexOf(el) >= 0 || off(el)) return; seen.push(el); var n = numOf(el, i), ph = $('.ph', el);
+      ITEMS.push({ id: el.dataset.qid || ($('textarea', el) || {}).id || ('i' + ITEMS.length), num: n, many: false, el: el, host: (el.matches('.titem,.t08-item') && $('.tbody,.t08-b', el)) || el,
+        label: ph ? ph.textContent.trim() : 'Problem ' + n, q: (ph ? ph.textContent.trim() : 'Problem ' + n) + ': ' + stemOf(el) }); }
+    /* typed problems in the Problem Set, method problems, and items opted in */
+    $$('.pset .mq, .method-prob .mq, [data-work="1"]').forEach(add);
+    /* Calculus-style problem cards: a problem heading and a "work and final answer" box */
+    $$('.pset .card').forEach(function(c){ if ($('.ph', c) && $('textarea.jbox', c) && !$('.mq,.mcq', c)) add(c); });
+    /* tests and reviews with no Problem Set: every typed item outside the worked examples */
+    if (!$('.pset')) $$('.mq').forEach(function(el){ if (!el.closest('.ex-try')) add(el); });
+    /* paper-style tests and reviews: one pad per numbered item */
+    $$('.titem, .t08-item').forEach(add);
+    if (ITEMS.length) return;
+    /* no worked problems at all (e.g. Calculus lessons): one pad per Try It group */
+    var groups = [];
+    $$('.ex-try').forEach(function(g){ if ($('.mq,.mcq', g)) groups.push(g); });
+    $$('h2,h3').forEach(function(h){
+      if (!/^\s*Try It\b/i.test(h.textContent)) return;
+      var top = h.closest('.sec-h') || h, sec = top.parentNode, items = [], el = top.nextElementSibling;
+      while (el && !/^H[23]$/.test(el.tagName)) { if (el.matches('.mq,.mcq')) items.push(el); else items = items.concat($$('.mq,.mcq', el)); el = el.nextElementSibling; }
+      if (items.length && groups.indexOf(sec) < 0) groups.push({ h: h, items: items });
+    });
+    /* still none: one pad per Problem Set card of choice items, else one per written-answer card */
+    if (!groups.length) $$('.pset .card').forEach(function(c){ var it = $$('.mq,.mcq', c); if (it.length) groups.push({ h: null, items: it, title: 'Problem Set' }); });
+    if (!groups.length) { var hosts = []; $$('main textarea.jbox, .panel textarea.jbox').forEach(function(tx){ var c = tx.closest('.card') || tx.closest('.field'); if (!c || c.closest('.drawer') || hosts.indexOf(c) >= 0) return; hosts.push(c);
+      var q = ($('.q', c) || $('.label', c) || {}).textContent || tx.dataset.label || 'Your work';
+      ITEMS.push({ id: tx.id || ('c' + ITEMS.length), num: '', many: false, el: c, host: c, label: short(q, 80), q: short(q, 140) }); }); }
+    groups.forEach(function(g, gi){
+      var items = g.items || $$('.mq,.mcq', g), last = items[items.length - 1], host = D.createElement('div');
+      host.className = 'g-work-host'; last.parentNode.insertBefore(host, last.nextSibling);
+      var nums = items.map(function(x, i){ return numOf(x, i); }), title = g.h ? g.h.textContent.replace(/\s+/g, ' ').trim() : (g.title || 'Your turn');
+      var many = items.length > 1, num = many ? runs(nums) : nums[0];
+      ITEMS.push({ id: 'grp-' + (items[0].dataset.qid || gi), num: num, many: many, el: host, host: host,
+        label: short(title, 80) + (many ? ', problems ' + num : ''), q: short(title, 80) + (many ? ': problems ' + num : '') });
+    });
+  })();
+  if (!ITEMS.length) return;
+
+  /* one line of instructions, above the first pad's problem set */
+  (function(){
+    var first = ITEMS[0].el, box = first.closest('.pset') || first.closest('.method-prob') || null, p = D.createElement('p');
+    p.className = 'g-work-how';
+    p.innerHTML = '<b>Show your work</b> (optional). Write directly on the screen with a stylus or your finger. On a computer, use a mouse or trackpad. You can also add a photo of work done on paper. Your work prints in your PDF.';
+    if (box) { var k = $('.mq-keys', box), top = $('.pset-top', box); if (top) top.parentNode.insertBefore(p, top.nextSibling); else if (k && k.parentNode === box) box.insertBefore(p, k.nextSibling); else box.insertBefore(p, box.firstChild); }
+    else first.parentNode.insertBefore(p, first);
+  })();
+
+  var WORK = {}, DB = null, idbOK = true, LW = 800, PADS = [];
+  function rec(id){ return WORK[id] || (WORK[id] = { s: [], H: 0, p: [] }); }
+  function strokeTo(c, k, st){
+    c.globalCompositeOperation = st.e ? 'destination-out' : 'source-over';
+    c.strokeStyle = '#0E1C42'; c.lineWidth = st.w * k; c.lineCap = 'round'; c.lineJoin = 'round';
+    var p = st.p; c.beginPath(); c.moveTo(p[0] * k, p[1] * k);
+    if (p.length === 2) c.lineTo(p[0] * k + 0.01, p[1] * k);
+    for (var i = 2; i < p.length; i += 2) c.lineTo(p[i] * k, p[i + 1] * k);
+    c.stroke(); c.globalCompositeOperation = 'source-over';
+  }
+  function calcInk(id){
+    var R = rec(id);
+    if (!R.s.some(function(st){ return !st.e; })) return false;
+    if (!R.s.some(function(st){ return st.e; })) return true;
+    var k = 240 / LW, c = D.createElement('canvas'); c.width = 240; c.height = Math.max(1, Math.round((R.H || 300) * k));
+    var x = c.getContext('2d'); R.s.forEach(function(st){ strokeTo(x, k, st); });
+    var d = x.getImageData(0, 0, c.width, c.height).data;
+    for (var i = 3; i < d.length; i += 4) if (d[i] > 24) return true;
+    return false;
+  }
+  function hasInk(id){ var R = rec(id); if (R.ink === undefined) R.ink = calcInk(id); return !!R.ink; }
+  function wput(id, fail){
+    if (!DB) return;
+    var R = WORK[id], v = { s: R.s, H: R.H, p: R.p };
+    try { var tx = DB.transaction('w', 'readwrite'); tx.objectStore('w').put(v, PREFIX + id); tx.onabort = tx.onerror = function(){ if (fail) fail(); }; } catch(e){ if (fail) fail(); }
+  }
+  function png(id){
+    var R = rec(id); if (!hasInk(id)) return '';
+    var maxY = 0; R.s.forEach(function(st){ if (st.e) return; for (var i = 1; i < st.p.length; i += 2) if (st.p[i] > maxY) maxY = st.p[i]; });
+    var Hh = Math.min(R.H || 300, Math.ceil(maxY) + 24), k = 1000 / LW;
+    var a = D.createElement('canvas'); a.width = 1000; a.height = Math.max(40, Math.round(Hh * k));
+    var ac = a.getContext('2d'); R.s.forEach(function(st){ strokeTo(ac, k, st); });
+    var b = D.createElement('canvas'); b.width = a.width; b.height = a.height;
+    var bc = b.getContext('2d'); bc.fillStyle = '#fff'; bc.fillRect(0, 0, b.width, b.height); bc.drawImage(a, 0, 0);
+    return b.toDataURL('image/png');
+  }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onerror = function(){ cb(null); };
+    fr.onload = function(){
+      var im = new Image();
+      im.onerror = function(){ cb(null); };
+      im.onload = function(){
+        var m = Math.max(im.naturalWidth, im.naturalHeight), k = m > 1400 ? 1400 / m : 1;
+        var c = D.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        try { cb(c.toDataURL('image/jpeg', 0.8)); } catch(e){ cb(null); }
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  function workUI(it){
+    var id = it.id, N = esc(it.num), PW = it.many ? 'problems ' : 'problem ', box = D.createElement('div');
+    box.className = 'g-work';
+    box.innerHTML = '<div class="g-work-h"><span class="label">Show your work' + (it.many ? ' for problems ' + N : '') + '</span><span class="g-work-st"></span></div>' +
+      '<div class="g-work-btns"><button type="button" class="btn ghost small" data-w="pad">Write on screen</button><button type="button" class="btn ghost small" data-w="photo">Add a photo</button>' +
+      '<input type="file" accept="image/*" multiple hidden aria-label="Photo of your work for ' + PW + N + '"></div>' +
+      '<div class="g-pad" hidden><div class="g-tools" role="toolbar" aria-label="Drawing tools for ' + PW + N + '">' +
+      '<button type="button" data-t="pen" class="on" aria-pressed="true">Pen</button><button type="button" data-t="erase" aria-pressed="false">Eraser</button>' +
+      '<button type="button" data-t="undo">Undo</button><button type="button" data-t="clear">Clear</button><button type="button" data-t="more">More space</button><button type="button" data-t="full" aria-pressed="false">Full screen</button><button type="button" data-t="done">Done</button></div>' +
+      '<div class="g-pad-q"></div><canvas aria-label="Work area for ' + PW + N + '. Write with a stylus, a finger, or a mouse."></canvas></div>' +
+      '<div class="g-thumbs"></div><div class="g-work-note" aria-live="polite"></div>';
+    it.host.appendChild(box);
+    var st = $('.g-work-st', box), pad = $('.g-pad', box), cv = $('canvas', box), ctx = cv.getContext('2d'), file = $('input[type=file]', box),
+        thumbs = $('.g-thumbs', box), wnote = $('.g-work-note', box), padBtn = $('[data-w="pad"]', box),
+        tools = $('.g-tools', box), fullBtn = $('[data-t="full"]', box), padQ = $('.g-pad-q', box);
+    var tool = 'pen', cur = null, pid = null, penSeen = false, undoClear = null, isFull = false, wentNative = false, viewH = 0;
+    padQ.textContent = it.q;
+    function fsEl(){ return D.fullscreenElement || D.webkitFullscreenElement || null; }
+    function setFull(on){
+      if (on === isFull) return;
+      end(); isFull = on; wentNative = false;
+      pad.classList.toggle('g-full', on); D.documentElement.classList.toggle('g-padfull', on);
+      fullBtn.textContent = on ? 'Exit full screen' : 'Full screen'; fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) { var rq = pad.requestFullscreen || pad.webkitRequestFullscreen; if (rq) { try { var pr = rq.call(pad); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} } }
+      else if (fsEl() === pad) { var ex = D.exitFullscreen || D.webkitExitFullscreen; if (ex) { try { var px = ex.call(D); if (px && px.catch) px.catch(function(){}); } catch(e){} } }
+      size(); setTimeout(size, 150);
+      if (!on) box.scrollIntoView({ block: 'center' });
+      fullBtn.focus();
+    }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function(n){ D.addEventListener(n, function(){
+      if (fsEl() === pad) wentNative = true; else if (isFull && wentNative) setFull(false);
+      setTimeout(size, 60);
+    }); });
+    D.addEventListener('keydown', function(e){ if (isFull && e.key === 'Escape') setFull(false); });
+    function wsay(t){ wnote.textContent = t || ''; wnote.classList.toggle('show', !!t); }
+    function full(){ wsay('That picture could not be saved on this device. Download your PDF before you leave this page.'); }
+    function saveNow(){ rec(id).ink = calcInk(id); wput(id, full); status(); }
+    function status(){
+      var R = rec(id), parts = [];
+      if (hasInk(id)) parts.push('written work');
+      if (R.p.length) parts.push(R.p.length + (R.p.length === 1 ? ' photo' : ' photos'));
+      st.textContent = parts.length ? 'Saved: ' + parts.join(', ') : '';
+      st.classList.toggle('has', parts.length > 0);
+      padBtn.textContent = hasInk(id) ? 'Edit written work' : 'Write on screen';
+    }
+    function draw(){
+      var R = rec(id), h = '';
+      if (pad.hidden && hasInk(id)) h += '<button type="button" class="g-th g-th-draw" data-th="pad"><img src="' + png(id) + '" alt="Your written work for ' + PW + N + '"></button>';
+      R.p.forEach(function(src, i){ h += '<span class="g-th"><img src="' + src + '" alt="Photo ' + (i + 1) + ' of your work for ' + PW + N + '"><button type="button" class="g-rm" data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></span>'; });
+      thumbs.innerHTML = h; status();
+    }
+    function size(){
+      if (pad.hidden) return;
+      var w = cv.clientWidth; if (!w) return;
+      var R = rec(id); if (!R.H) R.H = w < 500 ? Math.round(LW * 260 / w) : 300;
+      viewH = R.H;
+      if (isFull) viewH = Math.max(R.H, Math.floor((pad.clientHeight - tools.offsetHeight - padQ.offsetHeight - 44) * LW / w));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), hpx = Math.round(w * viewH / LW);
+      cv.style.height = hpx + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(hpx * dpr);
+      redraw();
+    }
+    function redraw(){ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); var k = cv.width / LW; rec(id).s.forEach(function(s){ strokeTo(ctx, k, s); }); }
+    function pos(e){ var r = cv.getBoundingClientRect(), k = LW / r.width; return [Math.round((e.clientX - r.left) * k * 10) / 10, Math.round((e.clientY - r.top) * k * 10) / 10, k]; }
+    function open(){ pad.hidden = false; draw(); size(); if (!idbOK) wsay('This browser will not keep pictures after you leave the page. Download your PDF before you close it.'); }
+    function close(){ end(); if (isFull) setFull(false); pad.hidden = true; draw(); }
+    function end(){
+      if (!cur) return;
+      var R = rec(id), my = 0; for (var i = 1; i < cur.p.length; i += 2) if (cur.p[i] > my) my = cur.p[i];
+      if (!cur.e && my + 24 > R.H) R.H = Math.min(Math.max(viewH, R.H), Math.ceil(my) + 40);
+      R.s.push(cur); cur = null; pid = null; undoClear = null; saveNow();
+    }
+    cv.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'pen') penSeen = true;
+      if (e.pointerType === 'touch' && penSeen) return;
+      if (e.button > 0 || cur) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch(x){}
+      var p = pos(e); pid = e.pointerId;
+      cur = { e: tool === 'erase' ? 1 : 0, w: Math.round((tool === 'erase' ? 20 : 2.4) * p[2] * 10) / 10, p: [p[0], p[1]] };
+      strokeTo(ctx, cv.width / LW, cur);
+    });
+    cv.addEventListener('pointermove', function(e){
+      if (!cur || e.pointerId !== pid) return;
+      e.preventDefault();
+      var ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!ev.length) ev = [e];
+      var k = cv.width / LW;
+      ev.forEach(function(m){ var p = pos(m), n = cur.p.length; strokeTo(ctx, k, { e: cur.e, w: cur.w, p: [cur.p[n - 2], cur.p[n - 1], p[0], p[1]] }); cur.p.push(p[0], p[1]); });
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ cv.addEventListener(n, function(e){ if (cur && e.pointerId === pid) end(); }); });
+    tools.addEventListener('click', function(e){
+      var b = e.target.closest('[data-t]'); if (!b) return;
+      var t = b.dataset.t, R = rec(id);
+      if (t === 'pen' || t === 'erase') { tool = t; $$('[data-t="pen"],[data-t="erase"]', box).forEach(function(x){ var on = x.dataset.t === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); cv.classList.toggle('erasing', t === 'erase'); }
+      else if (t === 'undo') { if (undoClear) { R.s = undoClear; undoClear = null; } else R.s.pop(); redraw(); saveNow(); }
+      else if (t === 'clear') { if (R.s.length) { undoClear = R.s; R.s = []; redraw(); saveNow(); } }
+      else if (t === 'more') { R.H = Math.min(2400, Math.max(R.H || 300, isFull ? viewH : 0) + 160); size(); saveNow(); if (isFull) pad.scrollTop = pad.scrollHeight; }
+      else if (t === 'full') setFull(!isFull);
+      else if (t === 'done') { close(); padBtn.focus(); }
+    });
+    $('.g-work-btns', box).addEventListener('click', function(e){
+      var b = e.target.closest('[data-w]'); if (!b) return;
+      if (b.dataset.w === 'pad') { if (pad.hidden) open(); else close(); }
+      else { wsay(''); file.click(); }
+    });
+    file.addEventListener('change', function(){
+      var fs = Array.prototype.slice.call(file.files || []), R = rec(id), room = 3 - R.p.length;
+      file.value = '';
+      if (!fs.length) return;
+      if (room <= 0) { wsay('Three photos is the limit here. Remove one to add another.'); return; }
+      var over = fs.length > room; fs = fs.slice(0, room);
+      var left = fs.length, failed = 0;
+      fs.forEach(function(f){ shrink(f, function(src){
+        if (src) R.p.push(src); else failed++;
+        if (!--left) { draw(); saveNow(); wsay(failed ? 'That file is not a picture this page can read. Try a JPG or PNG.' : over ? 'Three photos is the limit here.' : ''); }
+      }); });
+    });
+    thumbs.addEventListener('click', function(e){
+      var r = e.target.closest('[data-rm]');
+      if (r) { rec(id).p.splice(+r.dataset.rm, 1); draw(); saveNow(); return; }
+      if (e.target.closest('[data-th="pad"]')) open();
+    });
+    PADS.push({ size: size, draw: draw });
+    draw();
+  }
+  var rsz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rsz); rsz = setTimeout(function(){ PADS.forEach(function(p){ p.size(); }); }, 150); });
+  D.addEventListener('click', function(e){ if (e.target.closest('.tab,.next,[data-go]')) setTimeout(function(){ PADS.forEach(function(p){ p.size(); }); }, 60); }, true);
+
+  /* ---------- the PDF: append "My written work" to the page's own report ---------- */
+  function workHtml(){
+    var h = '';
+    ITEMS.forEach(function(it){
+      var R = rec(it.id), d = png(it.id);
+      if (!d && !R.p.length) return;
+      h += '<div style="break-inside:avoid;page-break-inside:avoid;margin:0 0 14px"><p style="font-weight:600;margin:0 0 6px">' + esc(it.q) + '</p>';
+      if (d) h += '<img src="' + d + '" alt="Written work" style="display:block;max-width:100%;max-height:8.5in;border:1px solid #ccc;margin:0 0 6px">';
+      R.p.forEach(function(src){ h += '<img src="' + src + '" alt="Photo of work" style="display:block;max-width:100%;max-height:8.5in;border:1px solid #ccc;margin:0 0 6px">'; });
+      h += '</div>';
+    });
+    return h ? '<h2>My written work</h2>' + h : '';
+  }
+  if (typeof window.pdfHtml === 'function') {
+    var orig = window.pdfHtml;
+    window.pdfHtml = function(){ var h = orig.apply(this, arguments); try { h += workHtml(); } catch(e){} return h; };
+  }
+
+  /* ---------- load saved work, then draw the pads ---------- */
+  function boot(){
+    ITEMS.forEach(workUI);
+    /* a page with pads but no PDF button of its own (Calculus lessons, Precalculus paper tests) gets the kit's PDF bar under its last pad */
+    if (!$('button[data-pdf]') && typeof window.openPrint === 'function') {
+      var last = ITEMS[ITEMS.length - 1].host, bar = D.createElement('div');
+      bar.className = 'pdfbar g-work-pdf';
+      bar.innerHTML = '<button class="btn" data-pdf type="button">Download my work (PDF)</button><span class="hint">Includes your written work and photos.</span><span class="print-note"></span>';
+      last.parentNode.insertBefore(bar, last.nextSibling);
+      $('button', bar).addEventListener('click', function(){ window.openPrint(); });
+    }
+  }
+  function load(){
+    var left = ITEMS.length;
+    ITEMS.forEach(function(it){
+      var q;
+      try { q = DB.transaction('w').objectStore('w').get(PREFIX + it.id); } catch(e){ if (!--left) boot(); return; }
+      q.onsuccess = function(){ var v = q.result; if (v && v.s && v.p) WORK[it.id] = v; if (!--left) boot(); };
+      q.onerror = function(){ if (!--left) boot(); };
+    });
+  }
+  try {
+    var rq = window.indexedDB.open('optima-work', 1);
+    rq.onupgradeneeded = function(){ if (!rq.result.objectStoreNames.contains('w')) rq.result.createObjectStore('w'); };
+    rq.onsuccess = function(){ DB = rq.result; load(); };
+    rq.onerror = function(){ idbOK = false; boot(); };
+  } catch(e){ idbOK = false; boot(); }
 })();
 </script>
 </body>
